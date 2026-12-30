@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-// Modal "Desconectar Thiago Miranda XP": fundo escurecido em preto e branco, Reiniciar, Log Off e Cancelar.
+// Modal "Desconectar Thiago Miranda XP": fundo escurecido em preto e branco, Reiniciar, Sair e Cancelar.
 export default function DialogoDesligar({ aoReiniciar, aoLogoff, aoCancelar }) {
   const caixa = useRef(null);
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function DialogoDesligar({ aoReiniciar, aoLogoff, aoCancelar }) {
           </button>
           <button type="button" className="dd-opcao" onClick={aoLogoff}>
             <img src="/assets/xp/menu/sair.png" alt="" width="48" height="48" />
-            <span>Log Off</span>
+            <span>Sair</span>
           </button>
         </div>
         <div className="dd-base">

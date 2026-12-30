@@ -276,8 +276,7 @@
 .case-device-screen .ah-root .ah-poster-img img { width: 160px; height: 232px; max-width: none; object-fit: cover; }
 .case-document .ah-root p { max-width: none; margin: 0; }
 .case-document .ah-root p.ah-meta { margin: 0; font: 400 12px/16px "Urbanist", system-ui, sans-serif; color: var(--n50); }
-.case-document .ah-root p.ah-root .ad-status { z-index: 4; }
-.ah-desc { white-space: pre-line; width: 366px; margin: 6px auto 0; font: 400 16px/24px "Urbanist", system-ui, sans-serif; color: var(--n10); }
+.case-document .ah-root p.ah-desc { width: 366px; margin: 6px auto 0; text-align: center; font: 400 16px/24px "Urbanist", system-ui, sans-serif; color: var(--n10); }
 .case-document .ah-root p.ah-h2 { font: 600 22px/30px "Urbanist", system-ui, sans-serif; color: var(--n10); }
 .case-document .ah-root p.ah-cont-titulo { font: 600 18px/22px "Urbanist", system-ui, sans-serif; color: var(--n0); }
 .case-document .ah-root p.ah-poster-nome { font: 700 14px/17px "Urbanist", system-ui, sans-serif; color: var(--n0); }

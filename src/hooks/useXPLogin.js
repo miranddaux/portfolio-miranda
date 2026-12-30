@@ -3,7 +3,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const LOGON_SOUND = "/assets/audio/windows-xp-logon.mp3";
 export const WELCOME_DURATION = 2400;
 
-export default function useXPLogin(shouldShowEntry) {
+function alreadyEntered() {
+  try {
+    return sessionStorage.getItem("miranda-entered") === "true";
+  } catch {
+    return false;
+  }
+}
+
+export default function useXPLogin(shouldShowEntry, shouldGreet) {
   const [phase, setPhase] = useState(() =>
     shouldShowEntry() ? "profile" : "portfolio",
   );
@@ -25,6 +33,28 @@ export default function useXPLogin(shouldShowEntry) {
     // Preload only on the entry screen; loading never starts playback.
     if (phase === "profile") getAudio()?.load();
   }, [phase]);
+
+  // Entrada direta: o navegador só libera áudio depois de um gesto. O som de logon toca
+  // uma vez por sessão, no primeiro clique, toque ou tecla, sem segurar a navegação.
+  useEffect(() => {
+    if (phaseRef.current !== "portfolio" || !shouldGreet() || alreadyEntered()) return;
+    const events = ["click", "keydown"];
+    const stop = () => events.forEach((e) => document.removeEventListener(e, greet, true));
+    function greet() {
+      const audio = getAudio();
+      if (!audio) return stop();
+      // Teclas como Esc não liberam áudio: nesse caso, espera o próximo gesto.
+      audio.play()?.then(() => {
+        stop();
+        try {
+          sessionStorage.setItem("miranda-entered", "true");
+        } catch {}
+      }).catch(() => {});
+    }
+    getAudio()?.load();
+    events.forEach((e) => document.addEventListener(e, greet, true));
+    return stop;
+  }, []);
 
   useEffect(
     () => () => {

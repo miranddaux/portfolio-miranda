@@ -734,6 +734,11 @@
   text-shadow: 0 1px 2px rgb(0 20 60 / 55%);
   pointer-events: none;
   user-select: none;
+  transition: opacity 0.2s;
+}
+/* O balão e o aviso do Messenger usam o mesmo canto: a dica espera a vez dela. */
+body:has(.balao, .msn-aviso) .aviso-tela-cheia {
+  opacity: 0;
 }
 .aviso-tela-cheia strong {
   font-size: 16px;

@@ -54,9 +54,9 @@ const INTENCOES = [
     acao: { rotulo: "Abrir Dribbble", link: "https://dribbble.com/thiagouidesign" },
   },
   {
-    chaves: ["projet", "case", "portfolio", "trabalhos", "navaja", "ciao"],
-    respostas: ["O case disponível atualmente é o ANIMAE. Navaja e CIAO estão em construção."],
-    acao: { rotulo: "Abrir o case ANIMAE", rota: "/cases/animae" },
+    chaves: ["projet", "case", "portfolio", "trabalhos", "navaja", "ciao", "ultragrip", "loja", "e-commerce", "ecommerce", "shopify"],
+    respostas: ["São três cases: ANIMAE, produto próprio, e as lojas Ultragrip e CIAO for Men, feitas na Agência DISCO. O Navaja está em construção."],
+    acao: { rotulo: "Abrir Meus projetos", abrir: "cases" },
   },
   {
     chaves: ["animae", "anime", "app"],

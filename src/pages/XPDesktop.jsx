@@ -3,6 +3,7 @@ import DesktopAlerts from "../components/DesktopAlerts";
 import BarraDeTarefas from "../components/BarraDeTarefas";
 import MenuIniciar from "../components/MenuIniciar";
 import AvisoTelaCheia from "../components/AvisoTelaCheia";
+import BarraEpocas from "../components/BarraEpocas";
 import DialogoDesligar, { TelaReiniciando } from "../components/DialogoDesligar";
 import { somAbrir, somClique, somDesligar, somFechar, somMinimizar, ultimoSomJanela } from "../lib/sons";
 import JanelaXP from "../components/JanelaXP";
@@ -22,9 +23,11 @@ import { MsnAviso, MsnContatos, MsnConversa } from "../components/Msn";
 import JanelaEmail from "../components/JanelaEmail";
 import ProjectsExplorer, { ProjectsToolbar } from "../components/ProjectsExplorer.jsx";
 import CaseDocument from "../components/CaseDocument.jsx";
+import { projectLinkAction } from "../data/caseStudies.js";
 const APPS = [
   {
     id: "sobre",
+    barraIcone: "/assets/xp/painel/painel-icone.png",
     name: "Sobre mim",
     title: "Sobre Mim - Miranda",
     icon: "profile",
@@ -36,7 +39,7 @@ const APPS = [
     icon: "folder",
   },
   { id: "contato", name: "Entre em contato", title: "Entre em contato comigo", icon: "mail" },
-  { id: "curriculo", name: "Meu currículo", title: "Meu currículo", icon: "document" },
+  { id: "curriculo", name: "Meu currículo", title: "Meu currículo", icon: "document", barraIcone: "/assets/xp/area/curriculo.png" },
   { id: "msn", name: "Messenger", title: "Messenger", icon: "mail" },
   { id: "msnchat", name: "Thiago Bot", title: "Conversa com Thiago Bot", icon: "mail" },
   { id: "player", name: "Reprodutor de mídia", title: "Reprodutor de mídia", icon: "media" },
@@ -44,14 +47,14 @@ const APPS = [
   { id: "prompt", name: "Prompt de Comando", title: "Prompt de Comando", icon: "app", barraIcone: "/assets/xp/apps/prompt.png" },
   { id: "visualizador", name: "Visualizador de imagens", title: "Visualizador de imagens", icon: "app", barraIcone: "/assets/xp/figma/minhas-imagens.png" },
   { id: "minas", name: "Campo minado", title: "Campo minado", icon: "app", barraIcone: "/assets/xp/apps/campo-minado.png" },
-  { id: "paint", name: "Paint", title: "Paint", icon: "app", barraIcone: "/assets/xp/figma/paint.png" },
+  { id: "paint", name: "Paint", title: "sem título - Paint", icon: "app", barraIcone: "/assets/xp/figma/paint.png" },
   { id: "pinball", name: "Pinball", title: "3D Pinball", icon: "app", barraIcone: "/assets/xp/apps/pinball.png" },
   { id: "doom", name: "DOOM", title: "DOOM (1993)", icon: "app", barraIcone: "/assets/xp/menu-icons/doom.png" },
-  { id: "case", name: "Case", title: "Case", icon: "document" },
+  { id: "case", name: "Case", title: "Case", icon: "document", barraIcone: "/assets/xp/figma/pasta.png" },
 ];
 const APPS_JANELAS = [
   { ...APPS.find(a => a.id === "sobre"), janelaIcone: "/assets/xp/painel/painel-icone.png", largura: 1000, altura: 704, cascata: 0 },
-  { ...APPS.find(a => a.id === "cases"), janelaIcone: "/assets/xp/area/projetos.png", largura: 960, altura: 600, cascata: 1 },
+  { ...APPS.find(a => a.id === "cases"), janelaIcone: "/assets/xp/figma/pasta.png", largura: 960, altura: 600, cascata: 1 },
   { ...APPS.find(a => a.id === "contato"), janelaIcone: "/assets/xp/area/contato.png", largura: 560, altura: 464, cascata: 2, minLargura: 400, semStatus: true },
   { ...APPS.find(a => a.id === "curriculo"), janelaIcone: "/assets/xp/area/curriculo.png", largura: 600, altura: 768, cascata: 1 },
   { ...APPS.find(a => a.id === "msn"), janelaIcone: "/assets/xp/msn/logo-32.png", largura: 336, altura: 728, alinhar: "direita", topo: 16, minLargura: 288, minAltura: 400, semStatus: true },
@@ -79,8 +82,9 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
     somDesligar();
     timerReinicio.current = setTimeout(() => { setEnergia(null); onShowWelcome(); }, 3400);
   };
-  const apps = APPS.map((a) => a.id === "case" && project ? { ...a, name: project.title, title: `${project.title} — Case` } : a);
-  const appWindows = APPS_JANELAS.map((a) => a.id === "case" && project ? { ...a, name: project.title, title: `${project.title} — Case` } : a);
+  const caseTitulo = project && (project.aviso ? project.title : `${project.title} — Case`);
+  const apps = APPS.map((a) => a.id === "case" && project ? { ...a, name: project.title, title: caseTitulo } : a);
+  const appWindows = APPS_JANELAS.map((a) => a.id === "case" && project ? { ...a, name: project.title, title: caseTitulo } : a);
   useEffect(() => {
     if (project) {
       setWindows((w) => ({ ...w, case: "open" }));
@@ -250,7 +254,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
                 app.id === "curriculo"
                   ? "Clique para ampliar e arraste para visualizar outras áreas."
                   : app.id === "cases" ? ""
-                    : app.id === "case" ? "Case de Product Design · Thiago Miranda" : undefined
+                    : app.id === "case" ? project?.aviso ? "" : "Case de Product Design · Thiago Miranda" : undefined
               }
               statusDireita={
                 app.id === "curriculo" ? (
@@ -289,7 +293,14 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
               {app.id === "cases" && <ProjectsExplorer onNavigate={onNavigate} />}
               {app.id === "case" && project && <>
                 <ProjectsToolbar title={project.title} onBack={() => onNavigate("/#cases")} />
-                <div className="case-document-scroll"><CaseDocument project={project} onNavigate={onNavigate} /></div>
+                <div className="case-document-scroll">{project.aviso
+                  ? <section className="case-unavailable">
+                      <img src="/assets/xp/figma/pasta.png" alt="" width="48" height="48" />
+                      <h1>{project.title}</h1>
+                      <p>{project.aviso}</p>
+                      <a className="xp-button" href="/#cases" onClick={(e) => projectLinkAction(e, onNavigate, "/#cases")}>Ver os projetos</a>
+                    </section>
+                  : <CaseDocument project={project} onNavigate={onNavigate} />}</div>
               </>}
               {app.id === "contato" && <JanelaEmail />}
               {app.id === "prompt" && <AppPrompt />}
@@ -297,7 +308,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
               {app.id === "minas" && <AppCampoMinado />}
               {app.id === "paint" && <AppPaint />}
               {app.id === "pinball" && (ehMobile
-                ? <AvisoSoDesktop nome="3D Pinball" icone="/assets/xp/apps/pinball.png" texto="O Pinball usa as teclas Shift, barra de espaço e Z/. para as aletas — não dá para jogar com o toque." />
+                ? <AvisoSoDesktop nome="3D Pinball" icone="/assets/xp/apps/pinball.png" texto="O Pinball usa os botões esquerdo e direito do mouse nas aletas e a barra de espaço para lançar a bola. Não dá para jogar com o toque." />
                 : <AppPinball />)}
               {app.id === "doom" && (ehMobile
                 ? <AvisoSoDesktop nome="DOOM (1993)" icone="/assets/xp/menu-icons/doom.png" texto="O DOOM precisa de teclado para andar e atirar, e o motor do jogo é pesado para o celular." />
@@ -308,6 +319,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
         )}
       </div>
       <AvisoTelaCheia />
+      <BarraEpocas oculta={start || Boolean(energia)} />
       <div className="ruido-tv" aria-hidden="true">
         <span className="ruido-tv-grao" />
         <span className="ruido-tv-faixa" />

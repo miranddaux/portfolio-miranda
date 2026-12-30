@@ -37,7 +37,7 @@ export const ANIMAE_COPY = {
         { type: "p", text: "A proposta do ANIMAE é reunir em um mesmo lugar a descoberta de animes, o acompanhamento de episódios e a interação entre fãs." },
         { type: "p", text: "O usuário pode organizar sua lista, acompanhar o progresso, descobrir o que outros usuários estão assistindo e participar de atividades dentro da comunidade." },
         { type: "p", text: "A ideia é simples: fazer com que assistir a um anime seja o começo de uma experiência que também envolve acompanhar, descobrir e compartilhar." },
-        { type: "trio", label: "Home, Minha Lista e Perfil do ANIMAE", images: [{ ...IMG.home, demo: "home" }, { ...IMG.lista, demo: "lista" }, IMG.perfil] },
+        { type: "trio", label: "Home, Minha Lista e Perfil do ANIMAE", images: [{ ...IMG.home, demo: "home" }, { ...IMG.lista, demo: "lista" }, { ...IMG.perfil, demo: "perfil" }] },
       ],
     },
     {
@@ -112,7 +112,7 @@ export const ANIMAE_COPY = {
     {
       id: "solucao", title: "A solução: como o ANIMAE funciona",
       blocks: [
-        { type: "item", h3: "Descoberta de animes", images: [{ ...IMG.home, demo: "home" }, IMG.hub], blocks: [
+        { type: "item", h3: "Descoberta de animes", images: [IMG.home, IMG.hub], blocks: [
           { type: "p", text: "A home utiliza um banner rotativo para apresentar títulos em destaque." },
           { type: "p", text: "Os dados do catálogo vêm de APIs públicas. Comecei utilizando a AniList e depois adicionei a Jikan para complementar as informações disponíveis." },
           { type: "p", text: "Da home, o usuário pode acessar a página de cada anime, consultar seus detalhes, acompanhar o progresso e encontrar indicações de onde assistir." },
@@ -124,7 +124,7 @@ export const ANIMAE_COPY = {
           { type: "p", text: "Cada título mostra o progresso de episódios, permitindo retomar o acompanhamento sem precisar procurar essa informação em outra tela." },
           { type: "p", text: "Aqui, o foco do UI Design foi manter uma leitura simples, com hierarquia, contraste e estados visuais consistentes." },
         ] },
-        { type: "item", h3: "Feed: transformar acompanhamento em conversa", images: [{ ...IMG.feedAmigos, demo: "feed" }, IMG.feedComunidade], blocks: [
+        { type: "item", h3: "Feed: transformar acompanhamento em conversa", images: [{ ...IMG.feedAmigos, demo: "feed" }, { ...IMG.feedComunidade, demo: "comunidade" }], blocks: [
           { type: "p", text: "O feed conecta o acompanhamento dos animes ao lado social do aplicativo." },
           { type: "p", text: "A proposta é que avaliações, conclusões e discussões sirvam como ponto de partida para conversas entre amigos e outros fãs." },
           { type: "p", text: "Em vez de separar completamente a lista pessoal da comunidade, quis aproximar essas duas experiências." },

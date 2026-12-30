@@ -1,0 +1,28 @@
+/* Tags de época: aparecem na entrada e quando o mouse chega ao topo da tela. */
+.epocas { position: fixed; top: 0; left: 50%; z-index: 9000; display: grid; justify-items: center; gap: 8px; opacity: 0; visibility: hidden; transform: translate(-50%, -8px); transition: opacity 0.5s, transform 0.5s, visibility 0s 0.5s; pointer-events: none; }
+.epocas.is-visivel { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 0.5s, transform 0.5s; }
+.epocas.is-visivel .epocas-trilho { pointer-events: auto; }
+.epocas-trilho { position: relative; display: flex; padding: 0; background: rgba(4, 20, 72, 0.72) border-box; backdrop-filter: blur(10px); border: 4px solid transparent; border-radius: 0 0 8px 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 8px 24px rgba(2, 12, 48, 0.32); }
+.epocas button { position: relative; z-index: 1; min-height: 24px; padding: 0 16px; border: 0; border-radius: 4px; background: none; color: #f0f4ff; font-family: "Segoe UI", Tahoma, sans-serif; font-size: var(--text-16); font-weight: 600; line-height: 24px; letter-spacing: 0.06em; cursor: pointer; transition: color 0.28s, background-color 0.2s; }
+.epocas button:hover:not(.is-atual) { background: rgba(255, 255, 255, 0.14); }
+.epocas button.is-atual { color: #002697; font-weight: 700; }
+.epocas button:focus-visible { outline: 2px solid #ffd24a; outline-offset: 0; }
+.epocas-pilula { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.94); transition: transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1), width 0.34s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.epocas-pilula { background-size: 100% 100%; }
+.epocas-pilula.is-2006 { background: linear-gradient(#fbe3f3, #e58bc6 50%, #d968b3 51%, #f3b4dc); }
+.epocas-pilula.is-2016 { background: linear-gradient(100deg, #ffb35c, #ff5f9e 48%, #8f5bff); }
+.epocas-pilula.is-2026 { background: #0b0b10; box-shadow: 0 0 0 1px #ffffff52; }
+.epocas-pilula.is-20xx { background: repeating-linear-gradient(#0a3d1c 0 2px, #062a13 2px 4px); }
+.epocas button.is-2006 { color: #4a0d35; }
+.epocas button.is-2016 { color: #1d0733; }
+.epocas button.is-2026 { color: #fff; }
+.epocas button.is-20xx { color: #6dff8f; font-family: "Courier New", monospace; }
+.epocas-aviso { margin: 0; padding: 0 16px; border-radius: 8px; background: rgba(4, 20, 72, 0.88); color: #fff; font-size: var(--text-14); line-height: 24px; white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
+.epocas-aviso.is-visivel { opacity: 1; }
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .epocas { top: auto; bottom: calc(var(--barra-altura, 30px) + 8px); align-items: end; transform: translate(-50%, 8px); }
+  .epocas-aviso { order: -1; }
+  .epocas-trilho { border-radius: 8px; }
+  .epocas button { min-height: 40px; padding: 0 8px; letter-spacing: 0.02em; }
+}
+@media (prefers-reduced-motion: reduce) { .epocas, .epocas-pilula, .epocas button { transition: none; } }

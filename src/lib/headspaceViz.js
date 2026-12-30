@@ -1,6 +1,8 @@
-// Visualizações da Headspace. Todas leem as frequências e a onda reais do AnalyserNode.
+// Visualizações da Headspace, no espírito dos players de 2000 (WMP, Winamp): poucos pixels, cor chapada e sem brilho neon.
+// Todas leem as frequências e a onda reais do AnalyserNode.
 export const MODOS = ["Barras de espectro", "Ondas circulares", "MilkDrop retrô", "Osciloscópio"];
 
+const TAU = Math.PI * 2;
 const media = (dados, de, ate) => {
   let s = 0;
   for (let i = de; i < ate; i++) s += dados[i];
@@ -15,88 +17,125 @@ const faixas = (dados, n) => {
   }
   return out;
 };
+// Amostra da onda entre -1 e 1.
+const amostra = (onda, k) => (onda[Math.floor(k * (onda.length - 1))] - 128) / 128;
+
+// Tela pequena que se realimenta: o quadro anterior volta ampliado e mais escuro, como nos visualizadores da época.
+function criarEco() {
+  const criar = () => { const c = document.createElement("canvas"); return { c, x: c.getContext("2d") }; };
+  const frente = criar(), copia = criar();
+  return function eco(w, h, { zoom, giro, apagar }) {
+    if (frente.c.width !== w || frente.c.height !== h) {
+      for (const t of [frente, copia]) { t.c.width = w; t.c.height = h; t.x.fillStyle = "#000"; t.x.fillRect(0, 0, w, h); }
+    }
+    copia.x.drawImage(frente.c, 0, 0);
+    const x = frente.x;
+    x.save();
+    x.translate(w / 2, h / 2); x.rotate(giro); x.scale(zoom, zoom);
+    x.drawImage(copia.c, -w / 2, -h / 2);
+    x.restore();
+    x.fillStyle = `rgba(0, 0, 0, ${apagar})`; x.fillRect(0, 0, w, h);
+    return frente;
+  };
+}
 
 export function criarVisualizador() {
-  const picos = new Array(48).fill(0);
-  let giro = 0, tom = 120;
-  return function desenhar(modo, ctx, w, h, freq, onda) {
-    desenharModo(modo, ctx, w, h, freq, onda);
-    if (modo === 2) return;
-    // vinheta suave: escurece as bordas para o visor parecer um tubo de vidro
-    const vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.75);
-    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.45)");
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
-  };
-  function desenharModo(modo, ctx, w, h, freq, onda) {
-    if (modo === 0) {
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#2b0d00"); g.addColorStop(1, "#050100");
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      const n = 40, b = faixas(freq, n), largura = w / n;
-      const cor = ctx.createLinearGradient(0, h, 0, 0);
-      cor.addColorStop(0, "#8a2c00"); cor.addColorStop(0.55, "#ff8a00"); cor.addColorStop(1, "#ffe45c");
-      for (let i = 0; i < n; i++) {
-        const alt = Math.max(2, b[i] * h * 0.95);
-        picos[i] = Math.max(alt, picos[i] - h * 0.006);
-        ctx.fillStyle = cor;
-        ctx.fillRect(i * largura + 1, h - alt, largura - 2, alt);
-        ctx.fillStyle = "#ffe9a0";
-        ctx.fillRect(i * largura + 1, h - picos[i] - 2, largura - 2, 2);
+  const COLUNAS = 24, LINHAS = 20;
+  const niveis = new Array(COLUNAS).fill(0), picos = new Array(COLUNAS).fill(0), espera = new Array(COLUNAS).fill(0);
+  const ecoCirculos = criarEco(), ecoMilk = criarEco();
+  let fase = 0, quadro = 0;
+
+  // 1. Espectro de LED: blocos verdes, amarelos e vermelhos, com o pico que segura e cai.
+  function barras(ctx, w, h, freq) {
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+    const b = faixas(freq, COLUNAS), mx = w * 0.06, my = h * 0.1;
+    const cw = (w - mx * 2) / COLUNAS, ch = (h - my * 2) / LINHAS;
+    for (let i = 0; i < COLUNAS; i++) {
+      const alvo = Math.min(LINHAS, Math.round(b[i] * LINHAS * 1.1));
+      niveis[i] = alvo > niveis[i] ? alvo : Math.max(alvo, niveis[i] - 0.6);
+      if (niveis[i] >= picos[i]) { picos[i] = niveis[i]; espera[i] = 24; }
+      else if (espera[i] > 0) espera[i]--;
+      else picos[i] = Math.max(0, picos[i] - 0.22);
+      const x = Math.round(mx + i * cw), lw = Math.max(1, Math.round(cw) - 2), pico = Math.round(picos[i]);
+      for (let j = 0; j < LINHAS; j++) {
+        const aceso = j < Math.round(niveis[i]), zona = j >= 17 ? 2 : j >= 13 ? 1 : 0;
+        ctx.fillStyle = pico > 0 && j === pico - 1 && !aceso ? "#d8d8c8"
+          : aceso ? ["#18c020", "#e8d020", "#e83018"][zona] : ["#06200a", "#262206", "#280a06"][zona];
+        ctx.fillRect(x, Math.round(h - my - (j + 1) * ch), lw, Math.max(1, Math.round(ch) - 2));
       }
-    } else if (modo === 1) {
-      ctx.fillStyle = "rgba(2, 18, 6, 0.28)"; ctx.fillRect(0, 0, w, h);
-      const cx = w / 2, cy = h / 2, base = Math.min(w, h) * 0.5, graves = media(freq, 1, 12), medios = media(freq, 12, 120);
-      giro += 0.004 + graves * 0.03;
-      ctx.lineCap = "round"; ctx.shadowColor = "#37ff6a"; ctx.shadowBlur = 8;
-      const raios = 56, b = faixas(freq, raios);
-      for (let i = 0; i < raios; i++) {
-        const a = giro + (i / raios) * Math.PI * 2, r0 = base * 0.22, r1 = r0 + b[i] * base * 0.78;
-        ctx.strokeStyle = `rgba(80, 255, 120, ${0.35 + b[i] * 0.65})`; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
-      }
-      [0.3, 0.52, 0.78].forEach((k, j) => {
-        ctx.strokeStyle = `rgba(120, 255, 150, ${0.4 + medios * 0.6})`; ctx.lineWidth = 1 + graves * 3;
-        ctx.beginPath(); ctx.arc(cx, cy, base * k * (1 + (j === 0 ? graves : medios) * 0.25), 0, Math.PI * 2); ctx.stroke();
-      });
-      ctx.shadowBlur = 0;
-    } else if (modo === 2) {
-      const cx = w / 2, cy = h / 2, graves = media(freq, 1, 10), agudos = media(freq, 80, 300);
-      ctx.save();
-      ctx.globalAlpha = 0.92; ctx.translate(cx, cy); ctx.rotate(0.012 + graves * 0.03); ctx.scale(1.012 + graves * 0.03, 1.012 + graves * 0.03);
-      ctx.drawImage(ctx.canvas, -cx, -cy, w, h);
-      ctx.restore();
-      ctx.fillStyle = "rgba(0, 0, 12, 0.06)"; ctx.fillRect(0, 0, w, h);
-      tom = (tom + 0.6 + agudos * 8) % 360;
-      ctx.globalCompositeOperation = "lighter"; ctx.lineWidth = 2; ctx.lineCap = "round";
-      ctx.strokeStyle = `hsla(${tom}, 100%, 60%, 0.9)`;
-      ctx.beginPath();
-      for (let i = 0; i < onda.length; i += 8) {
-        const x = (i / onda.length) * w, y = cy + ((onda[i] - 128) / 128) * h * 0.4;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      ctx.strokeStyle = `hsla(${(tom + 140) % 360}, 100%, 60%, ${0.3 + graves})`; ctx.lineWidth = 1 + graves * 4;
-      ctx.beginPath(); ctx.arc(cx, cy, 8 + graves * Math.min(w, h) * 0.4, 0, Math.PI * 2); ctx.stroke();
-      ctx.globalCompositeOperation = "source-over";
-    } else {
-      ctx.fillStyle = "rgba(0, 17, 10, 0.35)"; ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = "rgba(60, 255, 130, 0.14)"; ctx.lineWidth = 1;
-      for (let x = 0; x <= w; x += w / 10) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let y = 0; y <= h; y += h / 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-      ctx.shadowColor = "#37ff6a"; ctx.shadowBlur = 10; ctx.lineWidth = 2; ctx.strokeStyle = "#7dffa6";
-      ctx.beginPath();
-      for (let i = 0; i < onda.length; i += 2) {
-        const x = (i / onda.length) * w, y = h / 2 + ((onda[i] - 128) / 128) * h * 0.45;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(160, 200, 255, 0.55)"; ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let i = 0; i < onda.length; i += 4) {
-        const j = (i + 120) % onda.length, x = (i / onda.length) * w, y = h / 2 - ((onda[j] - 128) / 128) * h * 0.3;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.stroke(); ctx.shadowBlur = 0;
     }
   }
+
+  // 2. Ondas circulares: a própria onda fechada em anel; cada quadro empurra os anteriores para fora.
+  function circulos(ctx, w, h, freq, onda) {
+    const W = Math.max(80, Math.round(w / 2)), H = Math.max(60, Math.round(h / 2)), graves = media(freq, 1, 12);
+    const { c, x } = ecoCirculos(W, H, { zoom: 1.022 + graves * 0.02, giro: 0.003, apagar: 0.022 });
+    fase += 0.01;
+    const base = Math.min(W, H) * (0.13 + graves * 0.12);
+    // Um anel novo a cada 7 quadros: as ondas saem separadas, como na água.
+    if (quadro++ % 7 === 0) {
+      x.beginPath();
+      for (let i = 0; i <= 128; i++) {
+        const k = i / 128, junta = Math.min(1, (1 - k) * 8); // suaviza a emenda do anel
+        const r = base * (1 + (amostra(onda, k * 0.5) * junta + amostra(onda, 0) * (1 - junta)) * 0.4), a = k * TAU;
+        if (i === 0) x.moveTo(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r); else x.lineTo(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r);
+      }
+      x.strokeStyle = ["#7ab648", "#c9c24a", "#4a9a8c"][Math.floor(quadro / 42) % 3]; x.lineWidth = 2; x.stroke();
+    }
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, w, h); ctx.imageSmoothingEnabled = true;
+  }
+
+  // 3. MilkDrop: túnel espelhado em quatro, com a cor passando devagar pela paleta.
+  function milk(ctx, w, h, freq, onda) {
+    const W = Math.max(80, Math.round(w / 2)), H = Math.max(60, Math.round(h / 2)), graves = media(freq, 1, 10);
+    const { c, x } = ecoMilk(W, H, { zoom: 1.03 + graves * 0.04, giro: 0.012 * Math.sin(fase * 0.5), apagar: 0.05 });
+    fase += 0.012;
+    // Paleta de protetor de tela: vai do laranja ao azul e volta, sem passar pelo roxo neon.
+    const tom = 115 + Math.sin(fase * 0.35 + 2.4) * 90;
+    x.lineWidth = 2;
+    if (quadro++ % 3 === 0)
+    [[1, 1, 0], [-1, -1, 0], [1, -1, 48], [-1, 1, 48]].forEach(([sx, sy, d]) => {
+      x.save(); x.translate(W / 2, H / 2); x.rotate(fase * 0.4); x.scale(sx, sy);
+      x.strokeStyle = `hsl(${tom - d}, 62%, ${44 + graves * 16}%)`;
+      x.beginPath();
+      for (let i = 0; i <= 64; i++) {
+        const k = i / 64, px = k * W * 0.32, py = H * 0.06 + Math.sin(k * Math.PI) * H * 0.14 + amostra(onda, k) * H * 0.3;
+        if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+      }
+      x.stroke(); x.restore();
+    });
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, w, h); ctx.imageSmoothingEnabled = true;
+  }
+
+  // 4. Osciloscópio de fósforo: grade com marcações, um traço só e o rastro que apaga aos poucos.
+  function osciloscopio(ctx, w, h, onda) {
+    ctx.fillStyle = "rgba(4, 20, 12, 0.32)"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#12402a";
+    const px = Math.round(w / 2), py = Math.round(h / 2);
+    for (let i = 1; i < 10; i++) ctx.fillRect(Math.round((w / 10) * i), 0, 1, h);
+    for (let i = 1; i < 8; i++) ctx.fillRect(0, Math.round((h / 8) * i), w, 1);
+    ctx.fillStyle = "#236b46";
+    ctx.fillRect(px, 0, 1, h); ctx.fillRect(0, py, w, 1);
+    for (let i = 1; i < 50; i++) ctx.fillRect(Math.round((w / 50) * i), py - 2, 1, 5);
+    for (let i = 1; i < 40; i++) ctx.fillRect(px - 2, Math.round((h / 40) * i), 5, 1);
+    // Começa sempre numa subida pelo zero, para o traço não tremer de um lado para o outro.
+    const metade = onda.length >> 1;
+    let ini = 0;
+    for (let i = 1; i < metade; i++) if (onda[i - 1] < 128 && onda[i] >= 128) { ini = i; break; }
+    ctx.beginPath();
+    for (let i = 0; i < metade; i += 2) {
+      const x = (i / (metade - 2)) * w, y = h / 2 - ((onda[ini + i] - 128) / 128) * h * 0.42;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(48, 176, 96, 0.4)"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.strokeStyle = "#a8f0b8"; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+
+  return function desenhar(modo, ctx, w, h, freq, onda) {
+    if (modo === 0) barras(ctx, w, h, freq);
+    else if (modo === 1) circulos(ctx, w, h, freq, onda);
+    else if (modo === 2) milk(ctx, w, h, freq, onda);
+    else osciloscopio(ctx, w, h, onda);
+  };
 }

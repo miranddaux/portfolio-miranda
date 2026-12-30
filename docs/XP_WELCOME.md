@@ -93,3 +93,11 @@ preferência silenciosa, mute durante reprodução, bloqueio/retry e cleanup, al
 da regressão dos modos, cases e janelas. `ffprobe` validou o MP3 local (4,127 s,
 estéreo/44,1 kHz). Reprodução audível e sincronismo no navegador real continuam
 sem verificação nesta sessão devido à indisponibilidade do controle de navegador.
+
+## Entrada direta — 29/12/2026
+
+Decisão do Miranda: a tela de contas era um passo a mais para o recrutador com pouco tempo.
+A raiz abre direto no desktop, com Sobre mim. Sair, Reiniciar e `/?entrada=1` ainda levam à tela.
+O logon toca uma vez por sessão, no primeiro clique ou tecla, porque o navegador bloqueia som sem gesto.
+Antes desse gesto, os sons do balão e do MSN ficam mudos, para não tocarem acumulados depois.
+Esta seção prevalece sobre os trechos acima que falam da tela na primeira visita.

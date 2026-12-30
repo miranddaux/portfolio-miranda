@@ -5,7 +5,7 @@
   --entry-divider-width: 2px;
   --entry-background: var(--color-xp-mid);
   --entry-band: var(--color-xp-deep);
-  --entry-text: var(--color-neutral-50);
+  --entry-text: #fff;
   min-height: 100svh;
   display: grid;
   grid-template-rows:

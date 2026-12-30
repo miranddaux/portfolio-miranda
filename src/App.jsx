@@ -17,19 +17,14 @@ function initialMode() {
   if (recarregou || (rota() === '/' && location.hash)) history.replaceState(null, '', '/');
   return "xp";
 }
+// A Home abre direto no desktop. A tela de contas só aparece em Sair, Reiniciar ou ?entrada=1.
 function initialWelcome() {
-  if (rota() !== "/" || location.hash) return false;
-  if (new URLSearchParams(location.search).get("entrada") === "1") return true;
-  try {
-    return sessionStorage.getItem("miranda-entered") !== "true";
-  } catch {
-    return true;
-  }
+  return rota() === "/" && new URLSearchParams(location.search).get("entrada") === "1";
 }
 export default function App() {
   useAtalhoTelaCheia();
   const [mode, setMode] = useState(initialMode);
-  const login = useXPLogin(initialWelcome);
+  const login = useXPLogin(initialWelcome, () => rota() === "/");
   const showWelcome = login.phase !== "portfolio";
   const [path, setPath] = useState(rota);
   useEffect(() => {
@@ -42,8 +37,11 @@ export default function App() {
     setPath(rota());
   }
   const project = CASES.find((c) => path === `/cases/${c.id}`);
-  const study = getCaseStudy(project?.id);
-  const xpHome = mode === "xp" && (path === "/" || Boolean(study));
+  // Todo endereço abre dentro do desktop. Sem case pronto (ou sem página), a janela mostra um aviso.
+  const study = getCaseStudy(project?.id)
+    || (project ? { id: project.id, title: project.title, aviso: "Este case está em construção." }
+      : path !== "/" ? { id: "404", title: "Página não encontrada", aviso: "Este endereço não existe no portfólio." } : undefined);
+  const xpHome = mode === "xp";
   useEffect(() => {
     if (path === "/") {
       applySeo(pageFor("/"));

@@ -27,12 +27,18 @@ function carregarApi() {
   return promessaApi;
 }
 
+// Endereço normal e, se ele falhar, o de reserva. Só depois dos dois o vídeo é dado como indisponível.
+const HOSTS = ["https://www.youtube-nocookie.com", "https://www.youtube.com"];
+const ESPERA_MAXIMA = 12000;
+
+// 101 e 150 também aparecem quando a página é aberta por IP (http://127.0.0.1:5173): o YouTube recusa o endereço,
+// não o vídeo. No computador, abra por http://localhost:5173.
 const ERROS = {
   2: "Este vídeo não pôde ser carregado.",
   5: "O navegador não conseguiu reproduzir este vídeo.",
   100: "Este vídeo não está mais disponível.",
-  101: "O dono do vídeo não permite exibi-lo aqui.",
-  150: "O dono do vídeo não permite exibi-lo aqui.",
+  101: "O YouTube não liberou este vídeo neste endereço.",
+  150: "O YouTube não liberou este vídeo neste endereço.",
 };
 
 // Mesma interface do useMediaPlayer, mas controlando um vídeo do YouTube pela API oficial.
@@ -42,6 +48,7 @@ export function useYouTubePlayer({ videoId, autoPlay = false }) {
   const player = useRef(null);
   const pronto = useRef(false);
   const quer = useRef({ autoPlay });
+  const [reserva, setReserva] = useState(null); // id do vídeo que está na segunda tentativa
   const [estado, setEstado] = useState({ tocando: false, atual: 0, duracao: 0, volume: 1, mudo: false, carregando: Boolean(videoId), erro: null, terminou: false, titulo: "" });
   const mesclar = useCallback((p) => setEstado((e) => ({ ...e, ...p })), []);
   quer.current.autoPlay = autoPlay;
@@ -51,6 +58,15 @@ export function useYouTubePlayer({ videoId, autoPlay = false }) {
     if (!videoId || !caixa.current) return undefined;
     let vivo = true;
     let timer;
+    let limite;
+    let mudoSeParado;
+    const segundaVez = reserva === videoId;
+    const falhar = (erro) => {
+      if (!vivo) return;
+      clearTimeout(limite);
+      if (segundaVez) mesclar({ carregando: false, tocando: false, erro });
+      else setReserva(videoId);
+    };
     pronto.current = false;
     mesclar({ tocando: false, atual: 0, duracao: 0, carregando: true, erro: null, terminou: false, titulo: "" });
     const alvo = document.createElement("div");
@@ -71,42 +87,52 @@ export function useYouTubePlayer({ videoId, autoPlay = false }) {
       } catch { /* o player pode estar sendo recriado */ }
     };
 
+    limite = setTimeout(() => { if (!pronto.current) falhar("O YouTube demorou para responder."); }, ESPERA_MAXIMA);
     carregarApi().then((YT) => {
       if (!vivo) return;
       player.current = new YT.Player(alvo, {
         videoId,
-        host: "https://www.youtube-nocookie.com",
+        host: HOSTS[segundaVez ? 1 : 0],
         playerVars: { controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, autoplay: quer.current.autoPlay ? 1 : 0, origin: window.location.origin },
         events: {
           onReady: (e) => {
             pronto.current = true;
+            clearTimeout(limite);
             ler();
             mesclar({ carregando: false });
-            if (quer.current.autoPlay) e.target.playVideo();
+            if (quer.current.autoPlay) {
+              e.target.playVideo();
+              // Se o navegador bloquear o início com som, começa sem som em vez de ficar na tela preta.
+              mudoSeParado = setTimeout(() => {
+                if (vivo && [-1, 5].includes(e.target.getPlayerState())) { e.target.mute(); e.target.playVideo(); mesclar({ mudo: true }); }
+              }, 3000);
+            }
           },
           onStateChange: (e) => {
             const s = e.data; // -1 não iniciado, 0 fim, 1 tocando, 2 pausado, 3 carregando, 5 pronto
             ler();
-            if (s === 1) mesclar({ tocando: true, carregando: false, terminou: false });
+            if (s === 1) mesclar({ tocando: true, carregando: false, terminou: false, erro: null });
             else if (s === 2) mesclar({ tocando: false });
             else if (s === 3) mesclar({ carregando: true });
             else if (s === 0) mesclar({ tocando: false, terminou: true });
             else if (s === 5 || s === -1) mesclar({ tocando: false, carregando: false });
           },
-          onError: (e) => mesclar({ carregando: false, tocando: false, erro: ERROS[e.data] || ERROS[2] }),
+          onError: (e) => falhar(ERROS[e.data] || ERROS[2]),
         },
       });
-    }).catch(() => vivo && mesclar({ carregando: false, erro: "Não foi possível carregar o player do YouTube." }));
+    }).catch(() => falhar("Não foi possível carregar o player do YouTube."));
 
     timer = setInterval(ler, 250);
     return () => {
       vivo = false;
       clearInterval(timer);
+      clearTimeout(limite);
+      clearTimeout(mudoSeParado);
       try { player.current?.destroy?.(); } catch { /* ignorado */ }
       player.current = null;
       pronto.current = false;
     };
-  }, [videoId, mesclar]);
+  }, [videoId, reserva, mesclar]);
 
   const com = (fn) => { const p = player.current; if (p && pronto.current) fn(p); };
   const tocar = useCallback(() => com((p) => p.playVideo()), []);

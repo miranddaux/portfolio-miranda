@@ -4,6 +4,8 @@ export function playChime() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+    // Sem gesto do usuário, não enfileira o som para tocar atrasado.
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
     ctx = ctx || new AC();
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     const t0 = ctx.currentTime + 0.02;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BANDAS, ROTULO_BANDAS, criarFaixaDemo, criarMotor, formatarTempo } from "../../lib/headspaceAudio.js";
 import { criarReproducao } from "../../lib/headspacePlayback.js";
 import { MODOS, criarVisualizador } from "../../lib/headspaceViz.js";
+import PREVIAS from "../../data/previasHeadspace.json";
 import "../../styles/headspace.css";
 
 // Headspace (skin do Windows Media Player 7). Imagens reconstruídas a partir de capturas de tela (não são os arquivos originais da Microsoft).
@@ -23,13 +24,13 @@ const CATALOGO = [
   ["Since U Been Gone", "Kelly Clarkson"], ["Complicated", "Avril Lavigne"], ["Sk8er Boi", "Avril Lavigne"],
   ["Mr. Brightside", "The Killers"], ["Seven Nation Army", "The White Stripes"], ["Do I Wanna Know?", "Arctic Monkeys"], ["Take Me Out", "Franz Ferdinand"],
   ["In the End", "Linkin Park"], ["Numb", "Linkin Park"], ["Bring Me to Life", "Evanescence"], ["My Immortal", "Evanescence"],
-  ["American Idiot", "Green Day"], ["Boulevard of Broken Dreams", "Green Day"], ["Welcome to the Black Parade", "My Chemical Romance"],
+  ["Basket Case", "Green Day"], ["Holiday", "Green Day"], ["Welcome to the Black Parade", "My Chemical Romance"],
   ["Sugar, We're Goin Down", "Fall Out Boy"], ["I Write Sins Not Tragedies", "Panic! At The Disco"], ["Dani California", "Red Hot Chili Peppers"],
   ["Feel Good Inc.", "Gorillaz"], ["Clocks", "Coldplay"], ["Viva la Vida", "Coldplay"], ["Chasing Cars", "Snow Patrol"],
   ["Everytime We Touch", "Cascada"], ["Dragostea Din Tei", "O-Zone"], ["Sandstorm", "Darude"], ["Blue (Da Ba Dee)", "Eiffel 65"],
   ["Barbie Girl", "Aqua"], ["Wannabe", "Spice Girls"], ["I Want It That Way", "Backstreet Boys"], ["Bye Bye Bye", "*NSYNC"],
   ["Hung Up", "Madonna"], ["Titanium", "David Guetta"], ["Levels", "Avicii"],
-].map(([titulo, artista]) => ({ id: `cat-${artista}-${titulo}`, titulo, artista, url: "", duracao: 30, origem: "catalogo" }));
+].map(([titulo, artista]) => ({ id: `cat-${artista}-${titulo}`, titulo, artista, url: PREVIAS[`${artista} - ${titulo}`] || "", duracao: 30, origem: "catalogo" }));
 
 const PlayVidro = () => (
   <svg className="hs-play-glifo" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -66,6 +67,8 @@ export default function HeadspacePlayer({ onClose, onMinimize, onDragStart }) {
   const [aviso, setAviso] = useState("");
   const [buscando, setBuscando] = useState(false);
   const reproducao = useRef(null);
+  const proximaRef = useRef(null);
+  const falhasSeguidas = useRef(0);
   const demoIniciada = useRef(null);
   const prepararRef = useRef(null);
   const arquivosImportados = useRef([]);
@@ -123,6 +126,7 @@ export default function HeadspacePlayer({ onClose, onMinimize, onDragStart }) {
     carregar(i);
   }, [faixas, atual, aleatorio, repetir, carregar]);
 
+  proximaRef.current = proxima;
   const anterior = () => {
     if (audio.current && audio.current.currentTime > 3) { audio.current.currentTime = 0; return; }
     if (faixas.length) carregar((atual - 1 + faixas.length) % faixas.length);
@@ -132,28 +136,38 @@ export default function HeadspacePlayer({ onClose, onMinimize, onDragStart }) {
 
   // Elemento de áudio e eventos
   useEffect(() => {
+    let espera, pular;
     const el = new Audio();
     el.crossOrigin = "anonymous"; // necessário para o analisador ler o áudio das prévias
     el.preload = "metadata";
     audio.current = el;
-    const controle = criarReproducao({ audio: el, preparar: () => prepararRef.current?.(), estado: ({ aviso, buscando }) => { setAviso(aviso); setBuscando(buscando); } });
+    const controle = criarReproducao({ audio: el, preparar: () => prepararRef.current?.(), estado: ({ aviso, buscando }) => { setAviso(aviso); setBuscando(buscando); }, aoDesistir: () => {
+      // Uma música fora do ar não trava o player: passa para a próxima, no máximo três vezes seguidas.
+      if (++falhasSeguidas.current > 3) return;
+      pular = setTimeout(() => { if (el.paused) proximaRef.current?.(false); }, 1600);
+    } });
     reproducao.current = controle;
     const aoTempo = () => { if (!arrastando.current) setTempo(el.currentTime); };
     const aoMeta = () => setDuracao(Number.isFinite(el.duration) ? el.duration : 0);
     const aoPlay = () => setTocando(true);
-    const aoPausa = () => setTocando(false);
+    const aoTocar = () => { clearTimeout(espera); falhasSeguidas.current = 0; };
+    const aoEsperar = () => { clearTimeout(espera); espera = setTimeout(() => controle.travou(), 7000); };
+    const aoPausa = () => { clearTimeout(espera); setTocando(false); };
     const aoErro = () => { setTocando(false); controle.erro(); };
     el.addEventListener("timeupdate", aoTempo);
     el.addEventListener("loadedmetadata", aoMeta);
     el.addEventListener("durationchange", aoMeta);
     el.addEventListener("play", aoPlay);
+    el.addEventListener("playing", aoTocar);
+    el.addEventListener("waiting", aoEsperar);
     el.addEventListener("pause", aoPausa);
     el.addEventListener("error", aoErro);
     return () => {
+      clearTimeout(espera); clearTimeout(pular);
       controle.fechar(); reproducao.current = null;
       el.pause(); el.removeAttribute("src"); el.load();
       el.removeEventListener("timeupdate", aoTempo); el.removeEventListener("loadedmetadata", aoMeta); el.removeEventListener("durationchange", aoMeta);
-      el.removeEventListener("play", aoPlay); el.removeEventListener("pause", aoPausa); el.removeEventListener("error", aoErro);
+      el.removeEventListener("play", aoPlay); el.removeEventListener("playing", aoTocar); el.removeEventListener("waiting", aoEsperar); el.removeEventListener("pause", aoPausa); el.removeEventListener("error", aoErro);
       motor.current?.fechar(); motor.current = null;
     };
   }, []);

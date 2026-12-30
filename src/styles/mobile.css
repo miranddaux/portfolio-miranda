@@ -459,14 +459,16 @@
   .projects-folders { gap: 16px; }
   .project-folder-icon img { width: 64px; height: 64px; }
   .case-document { padding: 16px; }
-  .case-tags { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
-  .case-tags li { flex-shrink: 0; }
+  .case-tags { flex-wrap: wrap; row-gap: 8px; }
   .case-document > .case-draco-banner { margin-top: 32px; }
   .case-document > .case-overview-card { gap: 16px; padding: 16px; }
   .case-stage-body .case-decisions { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .case-stage-body .case-decision { grid-template-columns: 24px minmax(0,1fr); gap: 8px; padding: 16px; }
   .case-stage-body .case-decision p { font-size: var(--text-16); line-height: 24px; }
   .case-frame:is(.is-trio,.is-story,.is-stagger,.is-pair) { display: grid; grid-template-columns: minmax(0,1fr); height: auto; overflow: visible; padding: 0; gap: 16px; background: none; border: 0; }
+  /* Sem altura fixa: o segundo celular do par aparece inteiro. */
+  .case-frame.is-story.is-stagger { height: auto; }
+  .case-frame.is-story.is-stagger .case-media:nth-child(2) { margin-top: 0; }
   .case-frame:is(.is-trio,.is-story,.is-stagger,.is-pair) .case-media { margin: 0; padding: 16px; background: var(--case-surface); border: 1px solid var(--case-line); border-radius: var(--raio-medio); }
   .case-frame .is-phone .case-device { width: min(100%, 248px); margin: 0 auto; }
   .case-frame .case-device-screen, .case-flow-shot { aspect-ratio: auto; height: auto; }
@@ -554,4 +556,21 @@
   .painel-contato .painel-redes--social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .painel-redes--social > li, .painel-redes--social > li:nth-child(n+4) { grid-column: auto; }
   .painel-redes--social > li:last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- Pente fino (30/12): alvos de toque ---------- */
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .botao-barra { height: var(--barra-altura); background-size: 100% 24px; }
+  .bandeja { gap: 0; }
+  .bandeja-msn, .bandeja-info { display: grid; place-items: center; width: 32px; height: var(--barra-altura); }
+  .app-ms-menu, .app-ms-menu-item > button { height: 40px; }
+  .app-ms-menu-item > button { padding-inline: 16px; }
+  .app-ms-menu-lista { top: 40px; }
+  .app-ms-menu-lista button { height: 40px; }
+}
+/* Campo minado: as casas crescem até a largura da tela, para acertar com o dedo. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .app-ms { --casa: min(40px, calc((100vw - 56px) / 9)); }
+  .app-ms-tabuleiro { grid-template-columns: repeat(9, var(--casa)); }
+  .app-ms-casa { width: var(--casa); height: var(--casa); }
 }

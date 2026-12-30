@@ -68,9 +68,72 @@ function Mini({ icone, rotulo, aoClicar, href, breve }) {
 }
 const Divisor = ({ mini }) => <div className={mini ? "mi-mini-divisor" : "mi-divisor"} aria-hidden="true" />;
 
+const Cabecalho = ({ usuario }) => (
+  <div className="mi-cabecalho">
+    <img className="mi-avatar" src="/assets/xp/msn/fotos/thiago-retro.webp" alt="" width="48" height="48" />
+    <strong>{usuario}</strong>
+  </div>
+);
+const Rodape = ({ aoFazerLogoff, aoSair }) => (
+  <div className="mi-rodape">
+    <button type="button" className="mi-acao" onClick={aoFazerLogoff}>
+      <img src={`${XP}/menu/sair.png`} alt="" width="32" height="32" />
+      <span>Sair</span>
+    </button>
+    <button type="button" className="mi-acao" onClick={aoSair}>
+      <img src={`${XP}/menu/desligar.png`} alt="" width="32" height="32" />
+      <span>Desligar</span>
+    </button>
+  </div>
+);
+
+// Celular: uma coluna com o essencial, redes em 2×2 e os demais programas em um segundo nível.
+function MenuCompacto({ menuRef, usuario, redes, aoAbrir, aoFazerLogoff, aoSair }) {
+  const [todos, setTodos] = useState(false);
+  const item = (id, icone, rotulo, sub) => <Linha icone={img(`${MI}/${icone}.png`)} rotulo={rotulo} sub={sub} aoClicar={() => aoAbrir(id)} />;
+  return (
+    <nav className="menu-iniciar mi mi-compacto" ref={menuRef} id="menu-iniciar" aria-label="Menu Iniciar">
+      <Cabecalho usuario={usuario} />
+      <div className="mi-rolagem" key={todos ? "todos" : "inicio"}>
+        {todos ? (
+          <div className="mi-coluna mi-esquerda" role="menu" aria-label="Todos os programas">
+            {item("player", "player", "Reprodutor de mídia")}
+            {item("minas", "campo-minado", "Campo Minado")}
+            {item("paint", "paint", "Paint")}
+            {item("prompt", "prompt", "Prompt de Comando")}
+            <Divisor />
+            {item("pinball", "pinball", "Pinball", "Só no computador")}
+            {item("doom", "doom", "DOOM", "Só no computador")}
+            <Linha icone={img(`${MI}/headspace.png`)} rotulo="Headspace" sub="Só no computador" breve />
+          </div>
+        ) : (
+          <>
+            <div className="mi-coluna mi-esquerda" role="menu" aria-label="Programas">
+              {item("cases", "projetos", "Meus Projetos", "Veja meu trabalho")}
+              {item("contato", "contato", "Fale comigo", "Envie-me uma mensagem")}
+              {item("sobre", "sobre", "Sobre mim")}
+              {item("curriculo", "curriculo", "Meu Currículo")}
+              {item("msn", "msn", "Messenger")}
+            </div>
+            <div className="mi-coluna mi-direita" role="menu" aria-label="Redes">
+              {redes.map((r) => <Linha key={r.nome} icone={imgRede(r)} rotulo={r.nome} href={r.href} />)}
+            </div>
+          </>
+        )}
+      </div>
+      <button type="button" className={`mi-todos ${todos ? "is-voltar" : ""}`} onClick={() => setTodos(!todos)}>
+        <span>{todos ? "Voltar" : "Todos os programas"}</span>
+        <SetaVerde />
+      </button>
+      <Rodape aoFazerLogoff={aoFazerLogoff} aoSair={aoSair} />
+    </nav>
+  );
+}
+
 // Menu Iniciar: atalhos à esquerda, redes e aplicativos à direita, Sair e Desligar no rodapé.
 export default function MenuIniciar({ menuRef, usuario = "Thiago Miranda", aoAbrir, aoFazerLogoff, aoSair }) {
   const mobile = useMediaQuery("(max-width:760px), (max-width:1024px) and (pointer:coarse)");
+  const compacto = useMediaQuery("(max-width:760px), (max-height:560px) and (pointer:coarse)");
   const [sub, setSub] = useState(null); // "todos" | "recente" | null
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -82,12 +145,10 @@ export default function MenuIniciar({ menuRef, usuario = "Thiago Miranda", aoAbr
     if (e.key === "ArrowLeft" && sub === id) { e.preventDefault(); setSub(null); }
   };
   const redes = REDES_PRINCIPAIS.map((id) => REDES_SOCIAIS[id]).filter((r) => r?.href);
+  if (compacto) return <MenuCompacto {...{ menuRef, usuario, redes, aoAbrir, aoFazerLogoff, aoSair }} />;
   return (
     <nav className="menu-iniciar mi" ref={menuRef} id="menu-iniciar" aria-label="Menu Iniciar">
-      <div className="mi-cabecalho">
-        <img className="mi-avatar" src="/assets/xp/msn/fotos/thiago-retro.webp" alt="" width="48" height="48" />
-        <strong>{usuario}</strong>
-      </div>
+      <Cabecalho usuario={usuario} />
       <div className="mi-colunas">
         <div className="mi-coluna mi-esquerda" role="menu" aria-label="Programas">
           <Linha icone={img(`${MI}/projetos.png`)} rotulo="Meus Projetos" sub="Veja meu trabalho" aoClicar={() => aoAbrir("cases")} />
@@ -151,16 +212,7 @@ export default function MenuIniciar({ menuRef, usuario = "Thiago Miranda", aoAbr
           <Linha icone={img(`${MI}/doom.png`)} rotulo="DOOM" aoClicar={() => aoAbrir("doom")} />
         </div>
       </div>
-      <div className="mi-rodape">
-        <button type="button" className="mi-acao" onClick={aoFazerLogoff}>
-          <img src={`${XP}/menu/sair.png`} alt="" width="32" height="32" />
-          <span>Sair</span>
-        </button>
-        <button type="button" className="mi-acao" onClick={aoSair}>
-          <img src={`${XP}/menu/desligar.png`} alt="" width="32" height="32" />
-          <span>Desligar</span>
-        </button>
-      </div>
+      <Rodape aoFazerLogoff={aoFazerLogoff} aoSair={aoSair} />
     </nav>
   );
 }

@@ -27,10 +27,11 @@ async def main():
    await page.locator('[aria-labelledby="sobre-title"] button[aria-label^="Minimizar"]').click()
    center=await page.locator('.desktop-shortcut').evaluate_all('(es)=>{let a=es[0].getBoundingClientRect(),b=es.at(-1).getBoundingClientRect();return (a.top+b.bottom)/2}');assert abs(center-(844-30)/2)<2,center
    await page.screenshot(path=str(OUT/f'home-{w}.png'))
-   await page.locator('.botao-iniciar').click();hs=page.get_by_role('menuitem',name='Headspace',exact=False);assert await hs.get_attribute('aria-disabled')=='true';assert await page.locator('.mi-avatar').evaluate('(e)=>e.getBoundingClientRect().width')==56
+   await page.locator('.botao-iniciar').click();assert await page.locator('.mi-compacto .mi-linha').evaluate_all('(es)=>es.every(e=>{const t=e.querySelector("strong");return e.getBoundingClientRect().height>=48 && t.scrollWidth<=t.clientWidth})')
+   await page.get_by_role('button',name='Todos os programas',exact=True).click();hs=page.get_by_role('menuitem',name='Headspace',exact=False);assert await hs.get_attribute('aria-disabled')=='true';assert await page.locator('.mi-avatar').evaluate('(e)=>e.getBoundingClientRect().width')==56
    await hs.click(force=True);assert await page.locator('.janela-headspace').count()==0
    assert await page.get_by_role('menuitem',name='Purble Place',exact=False).count()==0
-   await page.get_by_role('button',name='Todos os programas',exact=True).click();assert 'Purble Place' not in await page.locator('#menu-iniciar').inner_text()
+   await page.get_by_role('button',name='Voltar',exact=True).click();assert await page.get_by_role('menuitem',name='Meus Projetos',exact=False).count()==1
    await page.locator('.botao-iniciar').click();await page.locator('#shortcut-contato').click();await page.locator('[aria-labelledby="sobre-title"] button[aria-label^="Minimizar"]').click()
    await page.locator('.botao-iniciar').click();await page.get_by_role('menuitem',name='Messenger',exact=True).click();await page.screenshot(path=str(OUT/f'msn-{w}.png'))
    assert await page.evaluate('document.body.scrollWidth<=innerWidth');assert not errors,errors

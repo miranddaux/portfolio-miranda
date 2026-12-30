@@ -9,8 +9,8 @@ Site de produção: https://portfolio-miranda-tawny.vercel.app/.
 A versão pública está publicada na Vercel. Alterações entram por branch e PR,
 com prévia para verificação antes da publicação.
 
-XP é a experiência pública. A entrada abre Sobre mim; o ANIMAE é o case completo,
-com URL própria e janela XP. Navaja e CIAO permanecem em construção.
+XP é a experiência pública. A entrada abre Sobre mim; ANIMAE, Ultragrip e CIAO for Men
+são os cases completos, com URL própria e janela XP. Navaja permanece em construção.
 Playground foi removido. Sobre tem navegação por abas, busca real e links sociais;
 Medium permanece inativo. O desktop inclui currículo PT/EN, MSN, mídia e jogos.
 
@@ -47,7 +47,10 @@ Nenhum arquivo proprietário de fonte é distribuído.
 
 ## Tela de entrada — rodada 09/11
 
-A primeira visita à raiz abre a tela de boas-vindas inspirada no XP. Selecione
+**Desde 29/12/2026 a raiz abre direto no desktop.** A tela de contas aparece só em Sair,
+Reiniciar ou `/?entrada=1`. O som de logon toca uma vez por sessão, no primeiro clique ou tecla.
+
+Na tela de contas, selecione
 **Thiago Miranda · Product Designer** para entrar.
 O espaço do avatar permanece vazio. Hover e foco usam azul escuro e amarelo.
 Após o clique, uma tela “Bem-vindo” em Segoe UI itálico aparece por 2,4 segundos
@@ -101,8 +104,8 @@ abertura e a experiência XP, sem animação ou bloqueio de cliques.
 - `src/styles/`: base, tokens, layout e camada XP.
 - `public/assets/retro/`: dez SVGs locais criados para esta implementação.
 
-Rotas: `/cases/animae`, `/cases/navaja`, `/cases/oficina-do-tenista` e
-`/cases/ultragrip`. A hospedagem deve servir `index.html` para rotas da aplicação
+Rotas: `/cases/animae`, `/cases/ultragrip` e `/cases/ciao`.
+No computador, abra por `http://localhost:5173`: em `127.0.0.1` o YouTube recusa os vídeos do Reprodutor de mídia (erro 150). A hospedagem deve servir `index.html` para rotas da aplicação
 que não correspondam a arquivos estáticos. Vite já faz isso no desenvolvimento.
 
 ## Validação e pendências

@@ -2,8 +2,7 @@
 // robots.txt e sitemap.xml. O texto estático é fallback sem JavaScript; não aparece antes da interface XP.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { PAGES, SITE_URL, SITE_NAME, absolute } from "../src/data/seo.js";
-import { getCaseStudy } from "../src/data/caseStudies.js";
-import { ANIMAE_COPY, ANIMAE_WEB_URL } from "../src/data/animaeCase.js";
+import { CASE_STUDIES, getCaseStudy } from "../src/data/caseStudies.js";
 import { ADICIONAL, CONTATO, EXPERIENCIAS } from "../src/data/perfil.js";
 import { BIO_PERFIL } from "../src/data/perfilSearch.js";
 
@@ -43,26 +42,28 @@ function blocksHtml(blocks) {
       case "p": return `<p>${rich(b.text)}</p>`;
       case "ul": return `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
       case "ol": return `<ol>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
-      case "trio": return b.images.map((m) => `<img src="${m.src}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" />`).join("");
+      case "listas": return b.items.map(([t, itens]) => `<h3>${esc(t)}</h3><ul>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`).join("");
+      case "trio": case "larga": return b.images.map((m) => `<img src="${m.src}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" />`).join("");
       case "journey": return `<ol>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
-      case "facts": case "kpis": return `<ul>${b.items.map(([k, v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join("")}</ul>`;
+      case "facts": case "kpis": case "numeros": return `<ul>${b.items.map(([k, v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join("")}</ul>`;
       case "decision": return `<h3>${esc(b.h3)}</h3>${blocksHtml(b.blocks)}${(b.images || []).map((m) => `<img src="${m.src}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" />`).join("")}`;
-      case "item": case "flow": return `<h3>${esc(b.h3)}</h3>${blocksHtml(b.blocks)}${b.images.map((m) => `<img src="${m.src}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" />`).join("")}`;
+      case "item": case "flow": return `<h3>${esc(b.h3)}</h3>${blocksHtml(b.blocks)}${(b.images || b.larga || b.videos).map((m) => `<img src="${m.src}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" />`).join("")}`;
       default: return "";
     }
   }).join("\n");
 }
 
-function animaeBody() {
-  const c = ANIMAE_COPY;
+function caseBody(id) {
+  const { editorial: c, links } = getCaseStudy(id);
+  const ctas = [[links.web, c.ctaWeb], [links.prototype, c.ctaPrototype], [links.site, links.siteLabel]].filter(([href]) => href);
   return `<main><article>
 <h1>${esc(c.h1)}</h1>
 <p><strong>${esc(c.tagline)}</strong></p>
 <p>${esc(c.intro)}</p>
-<p><a href="${ANIMAE_WEB_URL}" target="_blank" rel="noopener noreferrer">${esc(c.ctaWeb)}</a> · <a href="${esc(getCaseStudy("animae").links.prototype)}" target="_blank" rel="noopener noreferrer">${esc(c.ctaPrototype)}</a></p>
+<p>${ctas.map(([href, label]) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(" · ")}</p>
 ${c.overview.map(([l, list]) => `<p><strong>${esc(l)}:</strong> ${esc(list.join(", "))}</p>`).join("\n")}
-<p><strong>Período:</strong> ${esc(c.period)}</p>
-<p><strong>Status:</strong> ${esc(c.status)}</p>
+<p><strong>${esc(c.periodLabel || "Período")}:</strong> ${esc(c.period)}</p>
+${c.status ? `<p><strong>Status:</strong> ${esc(c.status)}</p>` : ""}
 ${c.sections.map((s) => `<section><h2>${esc(s.title)}</h2>\n${blocksHtml(s.blocks)}</section>`).join("\n")}
 <p><a href="/">Portfólio de Thiago Miranda</a></p>
 </article></main>`;
@@ -71,7 +72,7 @@ ${c.sections.map((s) => `<section><h2>${esc(s.title)}</h2>\n${blocksHtml(s.block
 function homeBody() {
   return `<main><h1>Thiago Miranda — Product Designer pleno</h1><section><h2>Sobre mim</h2><p>${esc(BIO_PERFIL)}</p></section>
 <section><h2>Experiência</h2>${EXPERIENCIAS.map(x => `<article><h3>${esc(x.cargo)} · ${esc(x.empresa)}</h3><p>${esc(x.periodo)}</p><p>${esc(x.texto)}</p></article>`).join('')}</section>
-<section><h2>Projetos e prêmios</h2><p><a href="/cases/animae">Case ANIMAE — Aplicativo social de anime</a></p>${ADICIONAL.map(x => `<article><h3>${esc(x.cargo)}</h3><p>${esc(x.texto)}</p></article>`).join('')}</section>
+<section><h2>Projetos e prêmios</h2>${CASE_STUDIES.map((c) => `<p><a href="/cases/${c.id}">Case ${esc(c.editorial.h1)}</a></p>`).join("")}${ADICIONAL.map(x => `<article><h3>${esc(x.cargo)}</h3><p>${esc(x.texto)}</p></article>`).join('')}</section>
 <section><h2>Contato e currículo</h2><p><a href="mailto:${CONTATO.email}">${esc(CONTATO.email)}</a> · <a href="${CONTATO.linkedin}">LinkedIn</a></p><p><a href="/assets/cv/thiago-miranda-curriculo-pt.pdf">Currículo em português</a> · <a href="/assets/cv/thiago-miranda-resume-en.pdf">Resume in English</a></p></section></main>`;
 }
 
@@ -80,7 +81,7 @@ for (const page of PAGES) {
     .replace(/<title>.*?<\/title>/s, `<title>${esc(page.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/, `<meta name="description" content="${esc(page.description)}" />`)
     .replace("</head>", `  ${head(page)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root"></div><noscript id="static-fallback"><style>#root { display: none; }</style>${page.path === "/" ? homeBody() : animaeBody()}</noscript>`);
+    .replace('<div id="root"></div>', `<div id="root"></div><noscript id="static-fallback"><style>#root { display: none; }</style>${page.path === "/" ? homeBody() : caseBody(page.path.split("/").pop())}</noscript>`);
   const dir = new URL(page.path === "/" ? "./" : `.${page.path}/`, dist);
   mkdirSync(dir, { recursive: true });
   writeFileSync(new URL("index.html", dir), html);

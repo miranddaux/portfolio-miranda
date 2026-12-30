@@ -193,3 +193,17 @@ como se fosse uma tela do ANIMAE.
 Atualização posterior de 23/11: a integração remota Purble/Scratch foi retirada;
 o SVG aparece apenas no item inativo do menu. A moldura mobile do WMP é CSS,
 com glifos, thumbs e bandeira existentes. Ver [continuação mobile](REFINEMENT-MOBILE-2026-11-23.md).
+
+## Cases de loja e demos do ANIMAE — 30/12
+
+| Asset local | Origem e uso |
+| --- | --- |
+| `cases/ultragrip-*.webp` | Capturas próprias da loja pública https://www.ultragrip.com.br/ em 30/12/2026 (celular 430×932 a 2x; computador 1440×900). Case Ultragrip. |
+| `cases/ciao-*.webp` | Capturas próprias da loja pública https://ciaoformen.com/ em 30/12/2026, nas mesmas medidas. Case CIAO for Men. |
+| `cases/animae-perfil-topo.webp` | Recorte de `animae-perfil-xp.webp`, topo da demo do Perfil. |
+| `cases/animae-thumb-draco.webp`, `animae-thumb-jujutsu.webp`, `animae-thumb-solo.webp` | Recortes de `animae-feed-comunidade.webp`, usados na demo da enquete. |
+| `cases/ultragrip-arte-*.webp`, `cases/ciao-arte-*.webp` | Artes do Thiago, do portfólio https://thiagomiranda-design.vercel.app (originais 2240×1200, reduzidas para 1680×900). As da CIAO tiveram o fundo bege removido e são WebP com transparência; `ciao-arte-interface.webp` foi aparada para 1624×1038. |
+| `cases/ultragrip-plp-*.webp`, `ultragrip-assinatura-alta.webp`, `ultragrip-videos-alta.webp`, `ciao-plp-linho.webp`, `ciao-pdp.webp`, `ciao-looks.webp`, `ciao-loja-fisica.webp` (foto da própria CIAO, recortada) | Capturas altas das lojas públicas (1440 px de largura) em 30/12/2026. |
+| `cases/ultragrip-capa-*.webp`, `cases/video/ultragrip-*.mp4`, `cases/ultragrip-atleta-*.webp`, `cases/ultragrip-mini-*.webp`, `cases/ciao-video-*.webp`, `cases/ciao-campanha.webp`, `cases/video/ciao-*.mp4` | Material das próprias lojas (ultragrip.com.br e ciaoformen.com), cortado em 6 a 10 s, sem áudio, para mostrar o projeto nos cases. |
+| `src/data/previasHeadspace.json` | Endereços das prévias públicas de 30 s da iTunes Search API, consultados em 30/12/2026. Nenhuma música fica hospedada no site. |
+| `src/components/apps/paintIcones.jsx` | Ícones do Paint desenhados em código para este projeto, inspirados no Paint do XP. Nenhum arquivo da Microsoft. |
