@@ -104,7 +104,7 @@ export const CIAO_COPY = {
         p("Deixei as fotos grandes e as cores visíveis na grade pra facilitar a comparação. No topo, os atalhos permitem ir de uma coleção a outra sem abrir o menu de novo."),
       ], larga: [pc("ciao-plp-linho", 1440, "Página de camisas de linho da CIAO, com atalhos por tipo, filtro e fotos grandes")] },
       { type: "item", h3: "A diferença entre a M e a G", blocks: [
-        p("Na St. Tropez de manga longa, a G é **3 cm mais comprida no corpo** que a M. A manga tem o mesmo comprimento nas duas."),
+        p("Na St. Tropez de manga longa, a G é **2 cm mais comprida no corpo e na manga** que a M."),
         p("Coloquei a tabela de medidas junto dos tamanhos. Dá pra pegar uma camisa que você já tem em casa e comparar a manga, o ombro e o comprimento."),
         p("Ao lado das fotos ficam a composição do tecido, os cuidados com a lavagem e o prazo de entrega. Se ainda restar dúvida, o WhatsApp da loja está ali mesmo."),
       ], larga: [pc("ciao-pdp", 1330, "Página de produto da CIAO, com galeria, cores, tamanhos, tabela de medidas e prazo de entrega")] },
