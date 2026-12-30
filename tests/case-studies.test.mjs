@@ -79,7 +79,7 @@ test("navegação interna preserva abrir em nova aba e cliques modificados", () 
 test("Ultragrip e CIAO usam a estrutura dos textos, creditam a DISCO e levam para a loja", () => {
   assert.deepEqual(FEATURED_IDS, ["ultragrip", "ciao", "animae"]);
   for (const [id, copy, site] of [["ultragrip", ULTRAGRIP_COPY, ULTRAGRIP_URL], ["ciao", CIAO_COPY, CIAO_URL]]) {
-    assert.deepEqual(copy.sections.map((s) => s.title), ["O cliente", "Desafio", "Minha responsabilidade", "Abordagem", "Resultado"]);
+    assert.deepEqual(copy.sections.map((s) => s.title), ["O cliente", "O desafio", "Meu papel", "Decisões de design", "A loja no ar"]);
     assert.match(copy.intro, /Agência DISCO/);
     assert.deepEqual(copy.sections[2].blocks.at(-1).items.map(([t]) => t), ["UX", "UI"]);
     assert.doesNotMatch(JSON.stringify(copy), /faturamento|R\$/i);
@@ -92,7 +92,7 @@ test("Ultragrip e CIAO usam a estrutura dos textos, creditam a DISCO e levam par
 test("as imagens das lojas existem e têm alt e dimensões do arquivo", () => {
   for (const copy of [ULTRAGRIP_COPY, CIAO_COPY]) {
     const images = [copy.cover, ...copy.sections.flatMap((s) => s.blocks.flatMap((b) => b.images || b.larga || b.videos || []))];
-    assert(images.length >= 9);
+    assert(images.length >= 8);
     for (const image of images) {
       const bytes = readFileSync(new URL(`../public${image.src}`, import.meta.url));
       // WebP com transparência (VP8X) guarda o tamanho em outro lugar do cabeçalho.

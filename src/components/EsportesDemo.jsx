@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Réplica da seção "Escolha seu esporte" da loja Ultragrip: um esporte aberto por vez, com vídeo.
+// Réplica da seção "Escolha seu esporte" da loja UltraGrip: um esporte aberto por vez, com vídeo.
 // Roda sozinha em looping, como um vídeo, sem interação (mesmo padrão das demos do ANIMAE).
 const ESPORTES = ["goleiros", "crossfit", "pole"].map((id) => ({
   id, nome: id[0].toUpperCase() + id.slice(1),

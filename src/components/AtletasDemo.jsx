@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Réplica da seção "Eles provaram e aprovaram" da loja Ultragrip: vídeos sem som com o produto da cena embaixo.
+// Réplica da seção "Eles provaram e aprovaram" da loja UltraGrip: vídeos sem som com o produto da cena embaixo.
 // Roda sozinha em looping, como um vídeo, sem interação (mesmo padrão das demos do ANIMAE).
 // A cada volta: a fila anda, o cartão do primeiro produto sobe com "Comprar agora", o botão é tocado e o cartão desce.
 // Preços da loja em 30/12/2026.
 const ATLETAS = [
-  { id: "luvas", rotulo: "Para luvas", mini: "luvas", nome: "Ultragrip para luvas 120 ml", antes: "99,90", preco: "84,90" },
-  { id: "raquete", rotulo: "Gel aderente", mini: "gel", nome: "Ultragrip gel aderente 100 g, raquetes", antes: "79,90", preco: "67,90" },
-  { id: "pro", rotulo: "Luvas PRO", mini: "pro", nome: "Ultragrip luvas PRO 100 ml", antes: "119,90", preco: "101,90" },
-  { id: "gel", rotulo: "Gel aderente", mini: "gel", nome: "Ultragrip gel aderente 100 g, cross", antes: "79,90", preco: "67,90" },
-  { id: "furo", rotulo: "Furo zero", mini: "furo", nome: "Ultragrip furo zero", antes: "59,90", preco: "50,90" },
+  { id: "luvas", rotulo: "Para luvas", mini: "luvas", nome: "UltraGrip para luvas 120 ml", antes: "99,90", preco: "84,90" },
+  { id: "raquete", rotulo: "Gel aderente", mini: "gel", nome: "UltraGrip gel aderente 100 g, raquetes", antes: "79,90", preco: "67,90" },
+  { id: "pro", rotulo: "Luvas PRO", mini: "pro", nome: "UltraGrip luvas PRO 100 ml", antes: "119,90", preco: "101,90" },
+  { id: "gel", rotulo: "Gel aderente", mini: "gel", nome: "UltraGrip gel aderente 100 g, cross", antes: "79,90", preco: "67,90" },
+  { id: "furo", rotulo: "Furo zero", mini: "furo", nome: "UltraGrip furo zero", antes: "59,90", preco: "50,90" },
 ];
 const N = ATLETAS.length;
 const SOBE = 900, TOCA = 2500, DESCE = 3100, ANDA = 3700;

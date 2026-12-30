@@ -42,7 +42,7 @@
 .case-stage-kicker { display: flex; align-items: baseline; gap: var(--space-1); margin: 0; }
 .case-stage-number { font-size: var(--text-24); font-weight: 700; line-height: var(--space-4); color: var(--case-accent); }
 .case-stage-head h2 { margin: 0; font-size: var(--text-24); line-height: var(--space-4); max-width: var(--case-measure); }
-.case-stage-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+.case-stage-body { --case-gap-stage: var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--case-gap-stage); min-width: 0; }
 .case-stage-body > *, .case-stories > * { min-width: 0; }
 .case-stage-body > p, .case-landing > p, .case-state-lead { margin: 0; max-width: var(--case-measure); }
 .case-stage-body h3 { margin: 0 0 var(--space-1); }
@@ -386,8 +386,8 @@
 .case-story-wide .case-story-text { max-width: var(--case-measure); }
 .case-story-wide .case-story-text .case-copy-list { font-size: var(--text-16); }
 
-/* Cases de loja: uma linha em branco entre parágrafos, também dentro das etapas */
-.theme-loja .case-story-text { gap: var(--space-3); }
+/* Texto corrido: 8 px entre parágrafos, igual em todos os cases. O espaço maior da etapa fica só entre blocos. */
+.case-stage-body > :is(p, h3) + p { margin-top: calc(var(--space-1) - var(--case-gap-stage)); }
 .theme-loja .case-story-text p { margin: 0; }
 .theme-loja .case-story-wide { gap: var(--space-4); }
 /* Números conferidos do projeto */

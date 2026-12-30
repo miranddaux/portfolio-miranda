@@ -20,11 +20,11 @@ export const PAGES = [
   },
   {
     path: "/cases/ultragrip",
-    title: "Ultragrip — Case de e-commerce, UX e UI | Thiago Miranda",
-    description: "Nova loja online da Ultragrip, com menu por esporte, página de produto com assinatura e carrinho com frete grátis. UX e UI por Thiago Miranda, na Agência DISCO.",
+    title: "UltraGrip — Case de e-commerce, UX e UI | Thiago Miranda",
+    description: "Nova loja online da UltraGrip, com menu por esporte, um modelo de página para cada modalidade e assinatura na página do produto. UX e UI por Thiago Miranda, na Agência DISCO.",
     ogType: "article",
     image: "/assets/cases/ultragrip-home-desktop.webp",
-    imageAlt: "Página inicial da loja Ultragrip no computador",
+    imageAlt: "Página inicial da loja UltraGrip no computador",
   },
   {
     path: "/cases/ciao",

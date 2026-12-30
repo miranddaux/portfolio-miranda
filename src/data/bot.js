@@ -55,7 +55,7 @@ const INTENCOES = [
   },
   {
     chaves: ["projet", "case", "portfolio", "trabalhos", "navaja", "ciao", "ultragrip", "loja", "e-commerce", "ecommerce", "shopify"],
-    respostas: ["São três cases: ANIMAE, produto próprio, e as lojas Ultragrip e CIAO for Men, feitas na Agência DISCO. O Navaja está em construção."],
+    respostas: ["São três cases: ANIMAE, produto próprio, e as lojas UltraGrip e CIAO for Men, feitas na Agência DISCO. O Navaja está em construção."],
     acao: { rotulo: "Abrir Meus projetos", abrir: "cases" },
   },
   {

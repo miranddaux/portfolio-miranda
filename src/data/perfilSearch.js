@@ -11,7 +11,7 @@ export const ABAS_PERFIL = [
 ];
 
 export const BIO_PERFIL = "Sou Product Designer morando em São José do Rio Preto. De dia desenho e-commerces na Shopify pela Agência Disco. À noite, crio pequenos projetos inusitados na interseção entre tecnologia e design.";
-export const RESUMO_PROJETOS = "ANIMAE (produto próprio, com contexto, decisões e interfaces). Ultragrip e CIAO for Men (lojas online feitas na Agência DISCO). Navaja está em construção.";
+export const RESUMO_PROJETOS = "ANIMAE (produto próprio, com contexto, decisões e interfaces). UltraGrip e CIAO for Men (lojas online feitas na Agência DISCO). Navaja está em construção.";
 
 const experiencias = (itens, prefixo) => itens.map((item, i) => ({
   id: `perfil-${prefixo}-${i}`,

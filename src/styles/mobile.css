@@ -316,7 +316,7 @@
   }
   /* Ritmo do texto: parágrafos mais próximos, seções ainda separadas */
   .case-stage-body {
-    gap: var(--space-3);
+    --case-gap-stage: var(--space-3);
   }
   .case-stories {
     gap: var(--space-5);

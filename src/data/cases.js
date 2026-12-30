@@ -9,7 +9,7 @@ export const CASES = [
     icon: "✦",
     kicker: "PRODUTO / DESIGN SYSTEM",
     summary:
-      "Criei uma comunidade para fãs de anime: descoberta, listas e conversas, com UX, UI e design system do Figma ao código.",
+      "Transformei uma ideia de streaming em um app social pra fãs de anime. Desenhei as telas no Figma e desenvolvi o ANIMAE com apoio de IA.",
     problem:
       "Como ajudar fãs de anime a acompanhar o que assistem e compartilhar descobertas sem depender de um catálogo de streaming?",
     role: "Fundador · Product Design · UI · Design System",
@@ -20,18 +20,18 @@ export const CASES = [
       "Criar um sistema visual consistente entre as telas de Figma e a implementação.",
     ],
     learning:
-      "A melhor decisão de produto às vezes é abandonar a primeira solução para preservar o problema que importa.",
+      "O que eu queria preservar do CinéRoom era a conversa entre amigos que assistiram ao mesmo anime em dias diferentes.",
   },
   {
     id: "ultragrip",
-    title: "Ultragrip",
+    title: "UltraGrip",
     type: "Loja online · Agência DISCO",
     group: "E-commerce",
     number: "02",
     tone: "lavender",
     icon: "◆",
     kicker: "E-COMMERCE / UX E UI",
-    summary: "Nova loja da Ultragrip, marca brasileira de produtos de aderência testados por atletas.",
+    summary: "Nova loja da UltraGrip, marca brasileira de produtos de aderência testados por atletas.",
     problem: "A loja antiga era difícil de navegar, mostrava mal os produtos e cada lançamento dava trabalho.",
     role: "UX · UI",
     status: "Loja no ar",
@@ -52,7 +52,7 @@ export const CASES = [
     role: "UX · UI",
     status: "Loja no ar",
     decisions: [],
-    learning: "A nova loja está no ar: mais rápida, estável e com a identidade da CIAO.",
+    learning: "A nova loja está no ar, e o time da CIAO publica páginas por conta própria.",
   },
   {
     id: "navaja",
