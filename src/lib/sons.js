@@ -3,6 +3,8 @@ let ctx;
 function contexto() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
+  // Antes do primeiro gesto o áudio fica suspenso e os sons acumulados tocariam todos juntos depois.
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
   ctx = ctx || new AC();
   if (ctx.state === "suspended") ctx.resume().catch(() => {});
   return ctx;

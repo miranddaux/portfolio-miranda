@@ -3,6 +3,10 @@ import { ChevronLeft } from "lucide-react";
 import AnimaeListaDemo from "./AnimaeListaDemo.jsx";
 import AnimaeHomeDemo from "./AnimaeHomeDemo.jsx";
 import AnimaeFeedDemo from "./AnimaeFeedDemo.jsx";
+import AnimaePerfilDemo from "./AnimaePerfilDemo.jsx";
+import AnimaeComunidadeDemo from "./AnimaeComunidadeDemo.jsx";
+import EsportesDemo from "./EsportesDemo.jsx";
+import AtletasDemo from "./AtletasDemo.jsx";
 import PrototypeModal, { prototypeEmbedUrl } from "./PrototypeModal.jsx";
 import { nextCaseStudy, projectLinkAction } from "../data/caseStudies.js";
 import { useMediaQuery } from "../lib/useEhMobile.js";
@@ -69,7 +73,9 @@ class DemoSegura extends Component {
   render() { return this.state.falhou ? null : this.props.children; }
 }
 
-const DEMOS = { lista: AnimaeListaDemo, home: AnimaeHomeDemo, feed: AnimaeFeedDemo };
+const DEMOS = { lista: AnimaeListaDemo, home: AnimaeHomeDemo, feed: AnimaeFeedDemo, perfil: AnimaePerfilDemo, comunidade: AnimaeComunidadeDemo };
+
+const VITRINES = { esportes: EsportesDemo, atletas: AtletasDemo };
 
 export function Shot({ media, phone }) {
   const reduzirMovimento = useMediaQuery("(prefers-reduced-motion: reduce)");
@@ -81,11 +87,29 @@ export function Shot({ media, phone }) {
       {animar && <DemoSegura><Demo /></DemoSegura>}
     </span></div>
   </figure>;
+  const Vitrine = VITRINES[media.demo];
+  if (Vitrine && animar) return <figure className="case-media is-wide"><Vitrine alt={media.alt} /></figure>;
   return <figure className={`case-media ${phone ? "is-phone" : "is-wide"}`}>
-    <div className={phone ? "case-device" : "case-shot"}>
+    <div className={phone ? "case-device" : `case-shot${media.recorte ? " is-recorte" : ""}`}>
       <span className={phone ? "case-device-screen" : "case-image"}><img src={media.src} alt={media.alt} width={media.width} height={media.height} loading="eager" decoding="async" /></span>
     </div>
   </figure>;
+}
+
+// Vídeos curtos da loja, sem som. Tocam só quando aparecem na tela; com movimento reduzido, fica a imagem.
+function VideosLoja({ items, label }) {
+  const reduzirMovimento = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const raiz = useRef(null);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach(({ target, isIntersecting }) => { if (isIntersecting) target.play().catch(() => {}); else target.pause(); }), { threshold: 0.25 });
+    raiz.current.querySelectorAll("video").forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, [reduzirMovimento]);
+  return <div ref={raiz} className="case-videos" role="group" aria-label={label}>
+    {items.map((m) => reduzirMovimento
+      ? <img key={m.src} className={m.width > m.height ? "is-deitado" : undefined} src={m.src} alt={m.alt} width={m.width} height={m.height} />
+      : <video key={m.src} className={m.width > m.height ? "is-deitado" : undefined} src={m.video} poster={m.src} aria-label={m.alt} width={m.width} height={m.height} muted loop playsInline preload="metadata" />)}
+  </div>;
 }
 
 // Containers de imagem: wide (1), pair (2), trio (3) e mosaic (1 grande + linhas de até 3).
@@ -102,7 +126,8 @@ export function Frame({ layout, items, phone, label }) {
   }
   const shot = layout === "story" ? "264px" : undefined;
   const stagger = layout === "story" && items.length === 2 ? " is-stagger" : "";
-  return <div className={`case-frame is-${layout}${stagger}`} style={shot ? { "--shot": shot } : undefined} role="group" aria-label={label}>
+  const sangria = items.every((m) => m.recorte === "sangria") ? " is-sangria" : "";
+  return <div className={`case-frame is-${layout}${stagger}${sangria}`} style={shot ? { "--shot": shot } : undefined} role="group" aria-label={label}>
     {items.map((m) => <Shot key={m.src} media={m} phone={phone} />)}
   </div>;
 }
@@ -172,8 +197,11 @@ function Blocks({ blocks }) {
       case "trio": return <div key={i}>
         <Frame layout="trio" items={b.images} phone label={b.label} />
       </div>;
+      case "larga": return <Frame key={i} layout="wide" items={b.images} phone={false} label={b.images[0].alt} />;
+      case "listas": return <div key={i} className="case-lists">{b.items.map(([titulo, itens]) => <section key={titulo}><h3>{titulo}</h3><ul className="case-copy-list">{itens.map((t) => <li key={t}>{t}</li>)}</ul></section>)}</div>;
       case "journey": return <div key={i} className="case-journeys"><div className="case-journey"><ol>{b.items.map((t, n) => <li key={t}><span className="case-journey-step" aria-hidden="true">{String(n + 1).padStart(2, "0")}</span><span>{t}</span></li>)}</ol></div></div>;
       case "ol": return <ol key={i} className="case-copy-list is-ordered">{b.items.map((t) => <li key={t}>{t}</li>)}</ol>;
+      case "numeros": return <ul key={i} className="case-numeros" aria-label="Números do projeto">{b.items.map(([k, v]) => <li key={k}><strong>{k}</strong><span>{v}</span></li>)}</ul>;
       case "facts": return <dl key={i} className="case-research-facts">{b.items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
       case "kpis": return <ul key={i} className="case-kpis" aria-label="Métricas propostas, ainda sem resultados publicados">{b.items.map(([k, v]) => <li key={k}><span className="case-kpi-status">A medir</span><strong>{k}</strong><span>{v}</span></li>)}</ul>;
       default: return null;
@@ -181,15 +209,16 @@ function Blocks({ blocks }) {
   });
 }
 
-function EditorialSection({ index, section }) {
+function EditorialSection({ number, section, caseId }) {
+  const id = `case-${caseId}-${section.id}`;
   const decisions = section.blocks.filter((b) => b.type === "decision");
   const items = section.blocks.filter((b) => b.type === "item" || b.type === "flow");
   const rest = section.blocks.filter((b) => !["decision", "item", "flow"].includes(b.type));
   let solutionIndex = 0;
-  return <section className="case-stage" id={`case-animae-${section.id}`} aria-labelledby={`case-animae-${section.id}-title`}>
+  return <section className="case-stage" id={id} aria-labelledby={`${id}-title`}>
     <header className="case-stage-head">
-      <p className="case-stage-kicker"><span className="case-stage-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></p>
-      <h2 id={`case-animae-${section.id}-title`}>{section.title}</h2>
+      {number && <p className="case-stage-kicker"><span className="case-stage-number" aria-hidden="true">{String(number).padStart(2, "0")}</span></p>}
+      <h2 id={`${id}-title`}>{section.title}</h2>
     </header>
     <div className="case-stage-body">
       <Blocks blocks={rest} />
@@ -207,6 +236,12 @@ function EditorialSection({ index, section }) {
               </ol>
             </section>
           </article>
+        : it.larga || it.videos
+        ? <article key={it.h3} className="case-story-wide">
+            <div className="case-story-text"><h3>{it.h3}</h3><Blocks blocks={it.blocks} /></div>
+            {it.videos && <VideosLoja items={it.videos} label={it.h3} />}
+            {(it.larga || []).map((m) => <Frame key={m.src} layout="wide" items={[m]} phone={false} label={m.alt} />)}
+          </article>
         : <article key={it.h3} className={`case-story ${solutionIndex++ % 2 ? "is-reverse" : ""}`}>
             <div className="case-story-text"><h3>{it.h3}</h3><Blocks blocks={it.blocks} /></div>
             <Frame layout="story" items={it.images} phone label={it.h3} />
@@ -217,6 +252,7 @@ function EditorialSection({ index, section }) {
 
 function EditorialCase({ project, onNavigate }) {
   const c = project.editorial;
+  const numbers = c.sections.map((s, i) => (s.semNumero ? null : c.sections.slice(0, i + 1).filter((x) => !x.semNumero).length));
   const title = useRef(null);
   const root = useRef(null);
   const next = nextCaseStudy(project.id);
@@ -235,16 +271,16 @@ function EditorialCase({ project, onNavigate }) {
       <CaseLinks links={project.links} projectTitle={project.title} screens={tourScreens} />
     </header>
 
-    <div className="case-draco-banner">
+    {c.cover ? <Frame layout="wide" items={[c.cover]} phone={false} label={`${project.title} em destaque`} /> : <div className="case-draco-banner">
       <img src="/assets/cases/animae-draco-mao.webp" alt="Mão laranja do Draco, o mascote do ANIMAE, segurando um celular com a tela inicial do aplicativo" width="1200" height="1353" decoding="async" fetchPriority="high" />
-    </div>
+    </div>}
 
     <dl className="case-overview-card" aria-label="Visão geral do projeto">
       {c.overview.map(([label, list]) => <div key={label}><dt>{label}</dt><dd><ul className="case-chips">{list.map((r) => <li key={r}>{r}</li>)}</ul></dd></div>)}
-      <div><dt>Período</dt><dd className="case-year"><span>{c.period}</span></dd></div>
+      <div><dt>{c.periodLabel || "Período"}</dt><dd className="case-year"><span>{c.period}</span></dd></div>
     </dl>
 
-    {c.sections.map((section, i) => <EditorialSection key={section.id} index={i} section={section} />)}
+    {c.sections.map((section, i) => <EditorialSection key={section.id} number={numbers[i]} section={section} caseId={project.id} />)}
 
     <footer className="case-document-footer">
       <a className="xp-button xp-button--back" href="/#cases" onClick={(e) => projectLinkAction(e, onNavigate, "/#cases")}><ChevronLeft size={16} aria-hidden="true" />Meus projetos</a>

@@ -18,6 +18,22 @@ export const PAGES = [
     image: "/assets/cases/animae-home.webp",
     imageAlt: "Tela inicial do ANIMAE com destaque, botão de adicionar e amigos online",
   },
+  {
+    path: "/cases/ultragrip",
+    title: "UltraGrip — Case de e-commerce, UX e UI | Thiago Miranda",
+    description: "Nova loja online da UltraGrip, com menu por esporte, um modelo de página para cada modalidade e assinatura na página do produto. UX e UI por Thiago Miranda, na Agência DISCO.",
+    ogType: "article",
+    image: "/assets/cases/ultragrip-home-desktop.webp",
+    imageAlt: "Página inicial da loja UltraGrip no computador",
+  },
+  {
+    path: "/cases/ciao",
+    title: "CIAO for Men — Case de e-commerce, UX e UI | Thiago Miranda",
+    description: "Migração da loja online da CIAO for Men, moda masculina com inspiração italiana: menu, produto, carrinho e blocos editáveis. UX e UI por Thiago Miranda, na Agência DISCO.",
+    ogType: "article",
+    image: "/assets/cases/ciao-home-desktop.webp",
+    imageAlt: "Página inicial da loja CIAO for Men no computador",
+  },
 ];
 
 export const pageFor = (path) => PAGES.find((p) => p.path === path);

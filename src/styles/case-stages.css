@@ -42,7 +42,7 @@
 .case-stage-kicker { display: flex; align-items: baseline; gap: var(--space-1); margin: 0; }
 .case-stage-number { font-size: var(--text-24); font-weight: 700; line-height: var(--space-4); color: var(--case-accent); }
 .case-stage-head h2 { margin: 0; font-size: var(--text-24); line-height: var(--space-4); max-width: var(--case-measure); }
-.case-stage-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+.case-stage-body { --case-gap-stage: var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--case-gap-stage); min-width: 0; }
 .case-stage-body > *, .case-stories > * { min-width: 0; }
 .case-stage-body > p, .case-landing > p, .case-state-lead { margin: 0; max-width: var(--case-measure); }
 .case-stage-body h3 { margin: 0 0 var(--space-1); }
@@ -373,3 +373,87 @@
 }
 
 .case-frame-dica { display: none; }
+
+/* Cases de loja: responsabilidades em duas colunas e capa larga */
+.case-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-3); }
+.case-lists > section { padding: var(--space-3); background: var(--case-surface); border: 1px solid var(--case-line); border-radius: var(--raio-medio); }
+.case-document > .case-frame.is-wide { margin-top: var(--space-5); }
+.case-document > .case-frame.is-wide + .case-overview-card { margin-top: var(--space-4); }
+/* As telas das lojas não têm barra de status: sem o recorte da câmera, que cobriria o logo */
+.theme-loja .case-device::after { display: none; }
+/* Etapa contada com telas de computador: texto em cima e imagens largas embaixo */
+.case-story-wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.case-story-wide .case-story-text { max-width: var(--case-measure); }
+.case-story-wide .case-story-text .case-copy-list { font-size: var(--text-16); }
+
+/* Texto corrido: 8 px entre parágrafos, igual em todos os cases. O espaço maior da etapa fica só entre blocos. */
+.case-stage-body > :is(p, h3) + p { margin-top: calc(var(--space-1) - var(--case-gap-stage)); }
+.theme-loja .case-story-text p { margin: 0; }
+.theme-loja .case-story-wide { gap: var(--space-4); }
+/* Números conferidos do projeto */
+.case-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: 0; margin: 0; list-style: none; }
+.case-numeros li { display: grid; gap: var(--space-1); align-content: start; padding: var(--space-3); background: var(--case-surface); border: 1px solid var(--case-line); border-radius: var(--raio-medio); }
+.case-numeros strong { color: var(--case-accent); font-size: var(--text-24); line-height: var(--space-4); }
+.case-numeros span { font-size: var(--text-16); line-height: var(--space-3); }
+/* Artes com fundo transparente: sem cartão atrás; com sangria, a imagem vai até a borda do quadro */
+.case-frame .case-shot.is-recorte { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.case-frame.is-wide.is-sangria { padding: 0; overflow: hidden; }
+/* Vídeos verticais da loja */
+.case-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: var(--space-3); background: var(--case-surface); border: 1px solid var(--case-line); border-radius: var(--raio-medio); }
+.case-videos video, .case-videos img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--raio-medio); }
+.case-videos .is-deitado { grid-column: 1 / -1; aspect-ratio: 838 / 480; }
+/* Demos das lojas: tocam sozinhas, sem clique nem mouse */
+.atletas, .esportes { cursor: default; pointer-events: none; user-select: none; }
+/* Eles provaram e aprovaram (Ultragrip): vídeos de atletas em fila contínua */
+.atletas { --cartao: 224px; padding: var(--space-3) 0 var(--space-3) var(--space-3); overflow: hidden; background: #0000f5; color: #fff; border-radius: var(--raio-medio); box-shadow: 0 8px 24px #1b243622; }
+.atletas .esportes-topo { padding-right: var(--space-3); }
+.atletas .esportes-setas > span { background: #fff; color: #0000f5; }
+.atletas-janela { overflow: hidden; }
+.atletas-trilho { display: flex; gap: var(--space-2); width: max-content; padding: 0; margin: 0; list-style: none; transform: translateX(calc(var(--i) * -1 * (var(--cartao) + var(--space-2)))); transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.atletas-trilho.sem-animacao { transition: none; }
+.atleta { position: relative; width: var(--cartao); height: 480px; margin: 0; overflow: hidden; border-radius: var(--space-1); }
+.atleta video { display: block; width: 100%; height: 100%; object-fit: cover; background: #10131c; }
+.atleta-rotulo { position: absolute; top: var(--space-2); left: var(--space-2); font-family: Consolas, "Courier New", monospace; font-size: var(--text-14); font-weight: 700; line-height: var(--space-3); text-transform: uppercase; text-shadow: 0 1px 4px #000c; }
+.atleta-produto { position: absolute; right: 0; bottom: 0; left: 0; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--space-1); align-items: center; padding: var(--space-2); background: #e8ecf5; color: #0000f5; border-radius: var(--space-1); font-family: Consolas, "Courier New", monospace; }
+.atleta-produto img { width: 48px; height: 48px; object-fit: contain; }
+.atleta-info { display: grid; gap: var(--space-1); font-size: var(--text-14); font-weight: 700; line-height: var(--space-2); }
+.atleta-info b { font-size: var(--text-12); font-weight: 400; line-height: var(--space-2); text-transform: uppercase; }
+.atleta-info s { font-size: var(--text-12); font-weight: 400; }
+/* O cartão sobe: a linha do botão vai de zero à altura cheia */
+.atleta-compra { display: grid; grid-column: 1 / -1; grid-template-rows: 0fr; opacity: 0; transform: translateY(8px); transition: grid-template-rows 0.5s ease, opacity 0.5s ease, transform 0.5s ease; }
+.atleta-compra > span { min-height: 0; overflow: hidden; }
+.atleta-compra i { display: block; margin-top: var(--space-2); padding: var(--space-1); background: #0000f5; color: #fff; border-radius: var(--space-3); font-size: var(--text-14); font-style: normal; font-weight: 700; line-height: var(--space-3); text-align: center; text-transform: uppercase; }
+.atleta.is-aberto .atleta-compra { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.atleta-compra i { transition: transform 0.2s, background-color 0.2s; }
+.atleta.is-tocado .atleta-compra i { background: #0000a8; transform: scale(0.95); }
+.sem-animacao .atleta-compra { transition: none; }
+/* Escolha seu esporte (Ultragrip): um cartão aberto por vez */
+.esportes { padding: var(--space-3); background: #f4f6fb; color: #0000f5; border-radius: var(--raio-medio); box-shadow: 0 8px 24px #1b243622; }
+.esportes-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.esportes-topo strong { font-family: Consolas, "Courier New", monospace; font-size: var(--text-32); line-height: var(--space-5); text-transform: uppercase; }
+.esportes-setas { display: flex; gap: var(--space-1); }
+.esportes-setas > span { display: grid; place-items: center; width: var(--space-4); height: var(--space-4); padding: 0; border: 0; border-radius: 50%; background: #0000f5; color: #fff; }
+.esportes-trilho { display: flex; gap: var(--space-2); height: 480px; }
+.esporte { position: relative; flex: 1 1 0; min-width: 0; padding: 0; overflow: hidden; border: 0; border-radius: var(--space-1); background: #10131c; transition: flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.esporte.is-aberto { flex-grow: 4; }
+.esporte img, .esporte video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.esporte video { opacity: 0; transition: opacity 0.4s; }
+.esporte.is-aberto video { opacity: 1; }
+.esporte::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, #000a); }
+.esporte-nome { position: absolute; z-index: 1; left: var(--space-3); bottom: var(--space-3); color: #fff; font-family: Consolas, "Courier New", monospace; font-size: var(--text-16); font-weight: 700; line-height: var(--space-3); text-transform: uppercase; }
+@media (max-width: 760px) {
+  .case-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
+  .case-numeros li { padding: var(--space-2); }
+  .case-numeros strong { font-size: var(--text-16); }
+  .case-videos { gap: var(--space-1); padding: var(--space-2); }
+  .atletas { --cartao: 184px; padding: var(--space-2) 0 var(--space-2) var(--space-2); }
+  .atletas .esportes-topo { padding-right: var(--space-2); }
+  .atleta { height: 416px; }
+  .atleta-produto { padding: var(--space-1); }
+  .esportes { padding: var(--space-2); }
+  .esportes-topo { margin-bottom: var(--space-2); }
+  .esportes-topo strong { font-size: var(--text-16); line-height: var(--space-3); }
+  .esportes-trilho { gap: var(--space-1); height: 320px; }
+  .esporte-nome { left: var(--space-2); bottom: var(--space-2); }
+  .esporte:not(.is-aberto) .esporte-nome { left: 50%; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); }
+}

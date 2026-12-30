@@ -50,10 +50,10 @@ async def main():
                 await pending(page, f'{label}-{width}-before-js')
                 gate.set()
                 if label == 'home':
-                    await page.locator('.xp-entry-profile').wait_for()
-                    assert await page.evaluate('document.documentElement.dataset.screen') == 'welcome'
-                    await page.locator('.xp-entry-profile').click()
+                    # A Home abre direto no desktop, sem tela de contas.
                     await page.locator('#sobre-title').wait_for(state='visible')
+                    assert await page.locator('.xp-entry-profile').count() == 0
+                    assert await page.evaluate('document.documentElement.dataset.screen') == 'portfolio'
                     # Mesmo com o script novamente atrasado, refresh não pinta o fallback.
                     gate.clear()
                     await page.reload(wait_until='commit')

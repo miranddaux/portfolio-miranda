@@ -50,7 +50,7 @@ export default function ProjectsExplorer({ onNavigate, embedded = false }) {
         if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); toggleSearch(); }
       }}>
         <label htmlFor={`${searchId}-input`}>Nome ou categoria</label>
-        <input ref={searchRef} id={`${searchId}-input`} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ANIMAE, Navaja, e-commerce…" />
+        <input ref={searchRef} id={`${searchId}-input`} type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ANIMAE, CIAO, e-commerce…" />
         <button type="button" className="xp-button" onClick={toggleSearch}>Fechar busca</button>
       </form>}
       <div className="projects-filter" role="group" aria-label="Filtrar projetos">
@@ -66,13 +66,13 @@ export default function ProjectsExplorer({ onNavigate, embedded = false }) {
             const content = <>
               <span className="project-folder-icon">
                 <img src={FOLDER} alt="" width="64" height="64" draggable="false" />
-                {p.available && <span className={`project-folder-mark is-${p.id}`} aria-hidden="true">{"A"}</span>}
+                {p.available && <span className={`project-folder-mark is-${p.id}`} aria-hidden="true">{p.title[0]}</span>}
               </span>
               <span className="project-folder-caption">
                 <span className="project-folder-name">{p.title === "ANIMAE" ? "Animae" : p.title}</span>
                 {!p.available && <span className="project-folder-pending" aria-hidden="true">Em construção</span>}
               </span>
-              {p.available && <span className="project-folder-category">Web app • Comunidade • Anime</span>}
+              {p.available && <span className="project-folder-category">{p.folder}</span>}
             </>;
             return <li key={p.id}>
               {p.available ? <a className="project-folder" href={`/cases/${p.id}`} onClick={(e) => projectLinkAction(e, onNavigate, `/cases/${p.id}`)}>{content}</a>

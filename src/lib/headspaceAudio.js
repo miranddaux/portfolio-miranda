@@ -29,7 +29,7 @@ export function criarMotor(audio) {
   return {
     ctx,
     analisador,
-    retomar: () => (ctx.state === "suspended" ? ctx.resume() : Promise.resolve()),
+    retomar: () => (ctx.state !== "running" && ctx.state !== "closed" ? ctx.resume() : Promise.resolve()),
     banda: (i, db) => { filtros[i].gain.value = db; },
     volume: (v) => { ganho.gain.value = v; },
     balance: (b) => { if (pan) pan.pan.value = b; },

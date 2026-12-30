@@ -78,6 +78,14 @@ export default function WindowsMediaPlayer({ src, playlist, poster, title, autoP
     if (indice < lista.length - 1) { setIniciar(true); setIndice(indice + 1); }
     else if (loop) { setIniciar(true); setIndice(0); }
   }, [p.terminou]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Um vídeo que falhou nas duas tentativas não trava o player: segue para o próximo que ainda não falhou.
+  const falhos = useRef(new Set());
+  useEffect(() => {
+    if (p.tocando) falhos.current.clear();
+    if (!p.erro || !varios) return;
+    falhos.current.add(indice);
+    if (falhos.current.size < lista.length) setIndice((indice + 1) % lista.length);
+  }, [p.erro, p.tocando]); // eslint-disable-line react-hooks/exhaustive-deps
   const irParaFaixa = (i) => { setIniciar(true); setIndice((i + lista.length) % lista.length); };
 
   const frac = p.duracao > 0 ? Math.min(1, p.atual / p.duracao) : 0;
@@ -130,10 +138,10 @@ export default function WindowsMediaPlayer({ src, playlist, poster, title, autoP
             onClick={acoes.alternar}
             onDoubleClick={(e) => e.currentTarget.requestFullscreen?.()}
           />}
-          {idYT && <button type="button" className="wmp-yt-clique" onClick={acoes.alternar} aria-label={p.tocando ? "Pausar" : "Reproduzir"} tabIndex={-1} />}
+          {idYT && !p.erro && <button type="button" className="wmp-yt-clique" onClick={acoes.alternar} aria-label={p.tocando ? "Pausar" : "Reproduzir"} tabIndex={-1} />}
           {!temVideo && <p className="wmp-aviso">Nenhum vídeo selecionado</p>}
           {temVideo && p.carregando && !p.erro && <p className="wmp-aviso" role="status">Carregando…</p>}
-          {p.erro && <p className="wmp-aviso is-erro" role="alert">{p.erro}</p>}
+          {p.erro && <div className="wmp-erro"><p className="wmp-aviso is-erro" role="alert">{p.erro}</p>{idYT && <a href={atual.src} target="_blank" rel="noopener noreferrer">Assistir no YouTube<span className="sr-only"> (abre em nova aba)</span></a>}</div>}
         </div>
 
         {/* Barra de informações */}

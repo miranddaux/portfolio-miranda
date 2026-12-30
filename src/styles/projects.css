@@ -179,6 +179,8 @@
   font-weight: 700;
 }
 .project-folder-mark.is-animae { background: #8c3505; }
+.project-folder-mark.is-ultragrip { background: #0000d6; }
+.project-folder-mark.is-ciao { background: #17333d; }
 .project-folder-mark.is-navaja { background: #5f4327; }
 .project-folder-caption {
   position: relative;

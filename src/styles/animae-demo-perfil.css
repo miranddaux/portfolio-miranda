@@ -1,0 +1,63 @@
+/* Demos Perfil e Comunidade do ANIMAE (430 x 932). Medidas da tela do app, por isso fora do verificador de 8 pt. */
+.pf-status { visibility: hidden; } /* a hora e os ícones já estão na imagem do topo */
+.cm-scroll { transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1); }
+.pf-linha { display: flex; align-items: flex-start; justify-content: space-between; height: 52px; padding: 0 20px; }
+.pf-linha b { font: 600 18px/26px "Urbanist", system-ui, sans-serif; color: var(--n10); }
+.pf-stats { display: flex; gap: 12px; padding: 0 20px; }
+.pf-stat { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; height: 100px; border: 1px solid var(--n70); border-radius: 16px; }
+.pf-stat strong { font: 600 22px/30px "Urbanist", system-ui, sans-serif; color: var(--n10); font-variant-numeric: tabular-nums; }
+.pf-stat span { font: 400 12px/16px "Urbanist", system-ui, sans-serif; color: var(--n40); }
+.pf-xp { padding: 20px 20px 0; }
+.pf-xp-topo { display: flex; align-items: center; justify-content: space-between; padding-right: 20px; font: 400 16px/24px "Urbanist", system-ui, sans-serif; color: #c4c8e0; }
+.pf-xp-topo em { font: 500 12px/16px "Urbanist", system-ui, sans-serif; color: var(--primary); }
+.pf-barra { height: 8px; margin: 9px 0; border-radius: 999px; background: var(--n80); }
+.pf-barra i { display: block; height: 8px; border-radius: 999px; background: var(--primary); box-shadow: 0 4px 10px #ff5c024d; }
+.pf-xp small { display: block; font: 400 12px/20px "Urbanist", system-ui, sans-serif; color: var(--n50); }
+.pf-dias { display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 46px; padding: 14px 20px 0; }
+.pf-dias b { font: 600 18px/26px "Urbanist", system-ui, sans-serif; color: var(--n10); }
+.pf-semana { display: flex; align-items: center; gap: 20px; padding: 16px 20px 0; }
+.pf-semana i { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--n50); border-radius: 999px; transition: background 0.3s ease, border-color 0.3s ease; }
+.pf-feitos { display: flex; gap: 20px; box-sizing: border-box; height: 48px; padding: 7px 19px; border: 1px solid var(--n70); border-radius: 999px; }
+.pf-semana i.is-on { border-color: var(--primary); background: var(--primary); box-shadow: 0 0 8px #ff5c0280; }
+.pf-linha-c { box-sizing: border-box; height: 60px; padding-top: 20px; }
+.pf-conq { display: flex; gap: 18px; padding: 0 20px; }
+.pf-conq > div { flex: 1; text-align: center; opacity: 0; transform: translateY(16px) scale(0.86); }
+.pf-conq > div.is-dentro { opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pf-conq-card { position: relative; display: grid; place-items: center; box-sizing: border-box; height: 92px; border: 1px solid var(--n70); border-radius: 12px; color: var(--primary); }
+.pf-conq-nome { display: block; width: 56px; margin: 8px auto 0; font: 500 12px/16px "Urbanist", system-ui, sans-serif; color: var(--n10); }
+.pf-conq > .is-off.is-dentro { opacity: 0.42; }
+.pf-conq > .is-off .pf-conq-card { color: var(--n50); }
+.pf-cadeado { position: absolute; top: 8px; right: 8px; }
+.case-device-screen .pf-root img.pf-topo { display: block; width: 430px; height: 289px; max-width: none; object-fit: cover; }
+
+.cm-scroll { padding: 84px 20px 0; }
+.cm-scroll.is-rolou { transform: translateY(-104px); }
+.cm-root .fd-h1 { margin: 0; }
+.case-document .cm-root p.fd-h1 { margin-top: 32px; }
+.cm-tabs { margin-top: 0; }
+.cm-tabs .is-on::after { width: 92px; }
+.cm-chips { display: flex; gap: 8px; margin-top: 24px; }
+.cm-chips span { display: grid; place-items: center; box-sizing: border-box; height: 40px; padding: 0 20px; border: 1px solid var(--n70); border-radius: 999px; background: var(--n80); font: 400 14px/20px "Urbanist", system-ui, sans-serif; color: #d9dcea; white-space: nowrap; }
+.cm-chips .is-on { border-color: var(--primary); background: var(--primary); color: var(--n0); }
+.cm-card { box-sizing: border-box; margin-top: 16px; padding: 20px; border: 1px solid var(--n70); border-radius: 16px; }
+.cm-chips + .cm-card { margin-top: 54px; }
+.cm-autor { display: flex; align-items: center; gap: 12px; }
+.cm-autor span, .cm-top span { display: grid; }
+.cm-autor b { font: 600 18px/20px "Urbanist", system-ui, sans-serif; color: var(--n0); }
+.cm-autor small, .cm-top small { font: 400 12px/16px "Urbanist", system-ui, sans-serif; color: var(--n50); }
+.case-device-screen .cm-root .cm-autor img { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; }
+.case-document .cm-root p.cm-pergunta { margin: 12px 0 14px; font: 400 16px/24px "Urbanist", system-ui, sans-serif; color: var(--n0); }
+.cm-op { position: relative; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; height: 44px; margin-top: 16px; padding: 0 16px; overflow: hidden; border-radius: 10px; background: var(--n80); font: 400 14px/20px "Urbanist", system-ui, sans-serif; color: var(--n10); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cm-op.is-press { transform: scale(0.96); }
+.cm-op i { position: absolute; inset: 0; background: var(--primary); transform: scaleX(0); transform-origin: 0 50%; }
+.cm-op.is-voto i { transform: none; transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1); }
+.cm-op.is-voto { color: var(--n0); font-weight: 600; }
+.cm-op span, .cm-op b { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.cm-pe { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding: 0 10px 8px 0; font: 400 12px/24px "Urbanist", system-ui, sans-serif; color: var(--n50); }
+.cm-pe .is-pop { color: var(--primary); animation: fd-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cm-opinar { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; }
+.cm-top { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.cm-autor + .cm-top { margin-top: 24px; }
+.cm-top em { width: 20px; font: 600 18px/24px "Urbanist", system-ui, sans-serif; color: var(--n50); }
+.cm-top b { font: 500 14px/18px "Urbanist", system-ui, sans-serif; color: var(--n10); }
+.case-device-screen .cm-root .cm-top img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }

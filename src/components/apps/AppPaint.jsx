@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import IconePaint from "./paintIcones.jsx";
 
 // Paint no estilo clássico do Windows XP: menu, caixa de ferramentas (16 ferramentas), área de desenho
 // com alças de tamanho, paleta embaixo e barra de status. Todas as ferramentas e menus funcionam.
@@ -16,25 +17,6 @@ const FONTES = ["Arial", "Courier New", "Times New Roman", "Verdana", "Tahoma", 
 const TAM_FONTE = [8, 10, 12, 14, 18, 24, 36, 48];
 const AJUDA = "Para obter Ajuda, clique em Tópicos da Ajuda no menu Ajuda.";
 
-const P = ({ d, f, s, w = 1.2 }) => <path d={d} fill={f || "none"} stroke={s || "none"} strokeWidth={w} strokeLinejoin="round" strokeLinecap="round" />;
-const ICONES = {
-  livre: <><P d="M3 9c0-4 4-6 7-4s2 6-1 7-5-1-6-3z" s="#2a5db0" /><P d="M3 9l-1 5" s="#555" /></>,
-  retsel: <rect x="2.5" y="3.5" width="11" height="9" fill="none" stroke="#2a5db0" strokeWidth="1.2" strokeDasharray="2 1.5" />,
-  borracha: <><P d="M3 10l6-6 5 4-5 5H6z" f="#e86a5a" s="#7a2a20" /><P d="M7 14h8" s="#555" /></>,
-  balde: <><P d="M3 8l5-5 5 5-4 4z" f="#cfd8e8" s="#33527e" /><P d="M13 10c1 2 2 3 2 4a1.5 1.5 0 01-3 0c0-1 1-2 1-4z" f="#2a8be0" /></>,
-  gota: <><P d="M10 3l3 3-1 1-3-3z" f="#9fb4d6" s="#33527e" /><P d="M9 5l-6 6-1 3 3-1 6-6" f="#fff" s="#33527e" /></>,
-  lupa: <><P d="M7 3a4 4 0 100 8 4 4 0 000-8z" f="#eaf3ff" s="#33527e" w="1.4" /><P d="M10 10l4 4" s="#6a4a24" w="2" /></>,
-  lapis: <><P d="M3 13l1-3 7-7 2 2-7 7z" f="#f2c14e" s="#7a5a10" /><P d="M3 13l1-3 2 2z" f="#333" /></>,
-  pincel: <><P d="M13 2c1 0 1 1 0 2L9 8 7 6z" f="#7a4a20" /><P d="M7 6l2 2c0 3-3 5-6 5 1-1 1-3 1-4z" f="#2aa845" s="#145a24" /></>,
-  spray: <><P d="M3 7h5v7H3z" f="#5aa0e8" s="#24508a" /><P d="M4 7V5h3v2" f="#d8d8d8" s="#555" /><circle cx="11" cy="4" r=".7" fill="#555" /><circle cx="13" cy="6" r=".7" fill="#555" /><circle cx="12" cy="8" r=".7" fill="#555" /></>,
-  texto: <text x="8" y="13" textAnchor="middle" fontFamily="Georgia, serif" fontWeight="700" fontSize="14" fill="#1f4fa8">A</text>,
-  linha: <P d="M3 13L13 3" s="#111" w="1.4" />,
-  curva: <P d="M4 3c6 1 0 7 6 10" s="#1f4fa8" w="1.4" />,
-  retangulo: <P d="M3 4h10v8H3z" f="#bcd3f2" s="#2a5db0" />,
-  poligono: <P d="M3 12l2-8 8 2-3 7z" f="#bcd3f2" s="#2a5db0" />,
-  elipse: <ellipse cx="8" cy="8" rx="6" ry="4.5" fill="#bcd3f2" stroke="#2a5db0" strokeWidth="1.2" />,
-  retredondo: <rect x="2.5" y="4" width="11" height="8" rx="3" fill="#bcd3f2" stroke="#2a5db0" strokeWidth="1.2" />,
-};
 const FERRAMENTAS = [
   ["livre", "Seleção livre"], ["retsel", "Selecionar"],
   ["borracha", "Borracha"], ["balde", "Preencher com cor"],
@@ -654,7 +636,7 @@ export default function AppPaint() {
               {FERRAMENTAS.map(([id, nome]) => (
                 <button key={id} type="button" aria-label={nome} title={nome} aria-pressed={ferramenta === id}
                   onMouseEnter={() => setAjuda(nome)} onMouseLeave={() => setAjuda(AJUDA)} onClick={() => escolher(id)}>
-                  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">{ICONES[id]}</svg>
+                  <IconePaint id={id} />
                 </button>
               ))}
             </div>
@@ -679,9 +661,9 @@ export default function AppPaint() {
                 </div>
               )}
               {mostraLargura && (
-                <div className="ap-larguras">
+                <div className={`ap-larguras is-${ferramenta}`}>
                   {LARGURAS.map((w, i) => (
-                    <button key={w} type="button" aria-label={`Espessura ${w}`} title={`Espessura ${w}`} aria-pressed={largura === i} onClick={() => setLargura(i)}><i style={{ height: w }} /></button>
+                    <button key={w} type="button" aria-label={`Espessura ${w}`} title={`Espessura ${w}`} aria-pressed={largura === i} onClick={() => setLargura(i)}><i style={{ "--w": `${w}px` }} /></button>
                   ))}
                 </div>
               )}
@@ -730,9 +712,8 @@ export default function AppPaint() {
             <span className="ap-fg" style={{ background: fg }} />
           </div>
           <div className="ap-cores" role="group" aria-label="Cores: clique para a cor 1, botão direito para a cor 2" onContextMenu={(e) => e.preventDefault()}>
-            {[...LINHA1, ...LINHA2].map((c, i) => <button key={c + i} type="button" style={{ background: c }} aria-label={`Cor ${c}`} title="Clique: cor 1 · Botão direito: cor 2" onPointerDown={(e) => pickCor(e, c)} onKeyDown={(e) => { if (e.key === "Enter") setFg(c); }} />)}
+            {[...LINHA1, ...LINHA2].map((c, i) => <button key={c + i} type="button" style={{ background: c }} aria-label={`Cor ${c}`} title="Clique: cor 1 · Botão direito: cor 2 · Dois cliques: editar" onDoubleClick={() => editarCor("fg")} onPointerDown={(e) => pickCor(e, c)} onKeyDown={(e) => { if (e.key === "Enter") setFg(c); }} />)}
           </div>
-          <button type="button" className="ap-editar" onClick={() => editarCor("fg")} title="Editar cor 1">Editar cores…</button>
         </div>
       )}
       <input ref={corInput} type="color" className="ap-oculto" aria-hidden="true" tabIndex={-1}

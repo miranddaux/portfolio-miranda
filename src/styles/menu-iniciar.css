@@ -19,7 +19,7 @@
 .mi-texto { display: grid; min-width: 0; }
 .mi-texto strong { overflow: hidden; font-size: var(--text-16); font-weight: 400; line-height: var(--space-3); white-space: nowrap; text-overflow: ellipsis; }
 .mi-linha.is-fixo .mi-texto strong { font-weight: 700; line-height: var(--space-3); }
-.mi-texto small { font-size: var(--text-12); line-height: var(--space-2); color: #6b7f9c; }
+.mi-texto small { font-size: var(--text-12); line-height: var(--space-2); color: #52647f; }
 .mi-linha:hover:not(.is-breve), .mi-linha:focus-visible:not(.is-breve), .mi-linha.is-aberto { background: #316ac5; color: #fff; outline: 0; }
 .mi-linha:hover:not(.is-breve) small, .mi-linha:focus-visible:not(.is-breve) small { color: #dbe7ff; }
 .mi-linha.is-breve { cursor: default; }
@@ -102,3 +102,28 @@
 
 /* Marca oficial em branco, sobre um fundo azul para manter contraste. */
 .mi-logo-codex { background: var(--color-blue-600); border-radius: 4px; }
+
+/* Celular: uma coluna, alvos de toque de 48 px e rolagem só no miolo quando a tela é baixa. */
+.mi-compacto { width: 100%; max-width: 480px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+.mi-compacto .mi-cabecalho, .mi-compacto .mi-todos, .mi-compacto .mi-rodape { flex: none; }
+.mi-rolagem { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.mi-compacto .mi-linha, .mi-compacto .mi-esquerda .mi-linha, .mi-compacto .mi-direita .mi-linha { height: 48px; }
+.mi-compacto .mi-esquerda .mi-linha.is-fixo { height: 56px; }
+.mi-compacto .mi-texto small { color: #526682; }
+.mi-compacto .mi-linha:active small, .mi-compacto .mi-linha:focus-visible:not(.is-breve) small { color: #dbe7ff; }
+.mi-compacto .mi-texto strong { font-size: var(--text-16); line-height: var(--space-3); }
+.mi-compacto .mi-linha.is-fixo .mi-texto strong { font-size: var(--text-16); line-height: var(--space-3); }
+.mi-compacto .mi-direita { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; border-top: 1px solid #95bdee; }
+.mi-compacto .mi-todos { height: 48px; border-top: 1px solid #c5d7f0; background: #fff; font-size: var(--text-16); }
+.mi-compacto .mi-todos.is-voltar { flex-direction: row-reverse; justify-content: flex-end; gap: var(--space-2); }
+.mi-compacto .mi-todos.is-voltar svg { transform: scaleX(-1); }
+.mi-compacto .mi-todos:hover, .mi-compacto .mi-todos:focus-visible { background: #316ac5; }
+.mi-compacto .mi-rodape { height: 56px; }
+.mi-compacto .mi-acao { height: 48px; }
+/* No toque, o destaque azul não fica preso no item depois de encostar. */
+@media (hover: none) {
+  .mi-compacto .mi-esquerda .mi-linha:hover:not(:active):not(:focus-visible) { background: transparent; color: #1a1a1a; }
+  .mi-compacto .mi-direita .mi-linha:hover:not(:active):not(:focus-visible) { background: transparent; color: #0b2f78; }
+  .mi-compacto .mi-linha:hover:not(:active):not(:focus-visible) small { color: #526682; }
+  .mi-compacto .mi-todos:hover:not(:active):not(:focus-visible) { background: #fff; color: #1a1a1a; }
+}

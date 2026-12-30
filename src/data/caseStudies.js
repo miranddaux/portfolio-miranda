@@ -1,18 +1,24 @@
 import { CASES } from "./cases.js";
 import { ANIMAE_COPY, ANIMAE_WEB_URL } from "./animaeCase.js";
+import { CIAO_COPY, CIAO_URL, ULTRAGRIP_COPY, ULTRAGRIP_URL } from "./lojasCases.js";
 
 // Curadoria editorial: Notion, revisão de 03/11/2026. Indicadores propostos
 // ficam separados dos achados de pesquisa e dos resultados observados.
-export const FEATURED_IDS = ["animae"];
+export const FEATURED_IDS = ["ultragrip", "ciao", "animae"];
 export const PENDING_PROJECTS = [
   { id: "navaja", title: "Navaja", category: "UX Research · App" },
-  { id: "ciao", title: "CIAO", category: "Em construção" },
 ];
 
+// Loja publicada: o case usa o mesmo modelo editorial do ANIMAE e leva para o site no ar.
+const loja = (editorial, site) => ({ question: editorial.tagline, categories: ["E-COMMERCE", "SHOPIFY", "AGÊNCIA DISCO"], folder: "Loja online • Shopify • Agência DISCO", period: editorial.period, editorial, accent: "loja", links: { site, siteInTop: true, siteLabel: "Visitar a loja" } });
+
 const STORIES = {
+  ultragrip: loja(ULTRAGRIP_COPY, ULTRAGRIP_URL),
+  ciao: loja(CIAO_COPY, CIAO_URL),
   animae: {
     question: "Uma comunidade para quem vive o universo dos animes.",
     categories: ["APP / WEB APP SOCIAL", "PRODUTO PRÓPRIO"],
+    folder: "Web app • Comunidade • Anime",
     roleShort: "UX, UI, design system e código com auxílio de IA",
     team: "Projeto solo",
     period: "out/2025 — atual",
@@ -188,7 +194,7 @@ const MODULES = {
   ],
 };
 
-export const CASE_STUDIES = FEATURED_IDS.map((id) => ({ ...CASES.find((c) => c.id === id), ...STORIES[id], modules: MODULES[id] }));
+export const CASE_STUDIES = FEATURED_IDS.map((id) => ({ ...CASES.find((c) => c.id === id), ...STORIES[id], modules: MODULES[id] || [] }));
 export const getCaseStudy = (id) => CASE_STUDIES.find((c) => c.id === id);
 export const nextCaseStudy = (id) => (CASE_STUDIES.length > 1 ? CASE_STUDIES[(FEATURED_IDS.indexOf(id) + 1) % FEATURED_IDS.length] : null);
 
