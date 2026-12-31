@@ -266,6 +266,11 @@
 button.msn-contato {
   cursor: pointer;
 }
+/* Thiago Bot em destaque: superfície azul, para se separar dos outros contatos. */
+.msn .msn-contato.is-bot { background: #d3e4fb; }
+.msn .msn-contato.is-bot:is(:hover, :focus-visible) { background: #c3daf8; }
+.msn .msn-contato.is-bot .msn-st { color: #45536a; }
+.msn .msn-contato.is-bot .msn-emo { mix-blend-mode: multiply; }
 button.msn-contato:hover,
 button.msn-contato:focus-visible {
   border-color: #9fbbe6;

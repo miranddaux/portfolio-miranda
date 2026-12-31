@@ -11,7 +11,6 @@ import { semViuva } from "../lib/semViuva.js";
 import PrototypeModal, { prototypeEmbedUrl } from "./PrototypeModal.jsx";
 import { nextCaseStudy, previousCaseStudy, projectLinkAction } from "../data/caseStudies.js";
 import { useMediaQuery } from "../lib/useEhMobile.js";
-import { useRevelar } from "../hooks/useRevelar.js";
 import { applySeo, pageFor } from "../data/seo.js";
 
 // Nenhum texto termina com uma palavra sozinha: as duas últimas andam juntas.
@@ -276,7 +275,6 @@ function EditorialCase({ project, onNavigate }) {
   const numbers = c.sections.map((s, i) => (s.semNumero ? null : c.sections.slice(0, i + 1).filter((x) => !x.semNumero).length));
   const title = useRef(null);
   const root = useRef(null);
-  useRevelar(root, project.id);
   const tourScreens = project.modules.flatMap((m) => (m.images || []).map((img) => ({ ...img, label: m.title }))).filter((m, i, all) => all.findIndex((x) => x.src === m.src) === i);
   useEffect(() => {
     applySeo(pageFor(`/cases/${project.id}`));
@@ -310,7 +308,6 @@ function EditorialCase({ project, onNavigate }) {
 function LegacyCase({ project, onNavigate }) {
   const title = useRef(null);
   const root = useRef(null);
-  useRevelar(root, project.id);
   const id = (section) => `case-${project.id}-${section}`;
   const phones = project.cover.type === "phone";
   const pool = [...project.modules.flatMap((m) => [...m.images, ...(m.flow || []).flatMap((r) => r.items)]), ...(project.gallery || []), project.cover];

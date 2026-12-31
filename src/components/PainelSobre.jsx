@@ -5,6 +5,7 @@ import SocialLink from "./SocialLink.jsx";
 import ResultadosPerfil from "./ResultadosPerfil.jsx";
 import { ABAS_PERFIL as ABAS, abaVizinha, buscarNoPerfil } from "../data/perfilSearch.js";
 import { semViuva } from "../lib/semViuva.js";
+import { useMediaQuery } from "../lib/useEhMobile.js";
 import { REDES_PRINCIPAIS, REDES_SOCIAIS } from "../data/social.js";
 import { ADICIONAL, CERTIFICACOES, CONTATO, DESENVOLVIMENTO, EDUCACAO, EXPERIENCIAS, FERRAMENTAS, HABILIDADES, LINGUAS } from "../data/perfil.js";
 
@@ -333,6 +334,8 @@ export default function PainelSobre({ aoAbrir, onNavigate, abaPedida }) {
   );
 }
 
+const CONTATO_COMPACTO = "(max-width: 760px), (max-width: 1024px) and (pointer: coarse)";
+
 function ItemContato({ rede, onClick }) {
   const { nome, href, icone } = REDES_SOCIAIS[rede];
   const Tag = onClick ? "button" : "a";
@@ -347,9 +350,20 @@ function ItemContato({ rede, onClick }) {
   );
 }
 
+// Computador: a grade de cinco botões. Celular: contato direto primeiro e redes na mesma linha.
 export function ContatoConteudo({ aoEscrever }) {
+  const compacto = useMediaQuery(CONTATO_COMPACTO);
   return (
     <div className="painel-contato" id="perfil-contato" tabIndex={-1}>
+      {!compacto ? (
+      <ul className="painel-redes painel-redes--social">
+        {["linkedin", "email", "dribbble", "behance", "whatsapp"].map((rede) => (
+          <li key={rede}>
+            <SocialLink rede={rede} variante="tile" onClick={rede === "email" ? aoEscrever : undefined} />
+          </li>
+        ))}
+      </ul>
+      ) : <>
       <h4 className="painel-subtitulo">Fale direto comigo</h4>
       <ul className="contato-lista is-direto">
         <ItemContato rede="whatsapp" />
@@ -361,6 +375,7 @@ export function ContatoConteudo({ aoEscrever }) {
         <ItemContato rede="behance" />
         <ItemContato rede="dribbble" />
       </ul>
+      </>}
       <h4 className="painel-subtitulo">Adicione-me ao</h4>
       <ul className="contato-saudade">
         <li>
