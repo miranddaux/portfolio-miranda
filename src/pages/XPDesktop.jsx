@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import DesktopAlerts from "../components/DesktopAlerts";
 import BarraDeTarefas from "../components/BarraDeTarefas";
 import MenuIniciar from "../components/MenuIniciar";
 import AvisoTelaCheia from "../components/AvisoTelaCheia";
-import BarraEpocas from "../components/BarraEpocas";
+import MenuContexto, { pontoDoMenu } from "../components/MenuContexto";
+// MVP só com 2001 (31/12/2026): a BarraEpocas volta quando existirem outras épocas.
 import DialogoDesligar, { TelaReiniciando } from "../components/DialogoDesligar";
 import { somAbrir, somClique, somDesligar, somFechar, somMinimizar, ultimoSomJanela } from "../lib/sons";
 import JanelaXP from "../components/JanelaXP";
@@ -23,7 +24,7 @@ import { MsnAviso, MsnContatos, MsnConversa } from "../components/Msn";
 import JanelaEmail from "../components/JanelaEmail";
 import ProjectsExplorer, { ProjectsToolbar } from "../components/ProjectsExplorer.jsx";
 import CaseDocument from "../components/CaseDocument.jsx";
-import { projectLinkAction } from "../data/caseStudies.js";
+import { previousCaseStudy, projectLinkAction } from "../data/caseStudies.js";
 const APPS = [
   {
     id: "sobre",
@@ -52,6 +53,15 @@ const APPS = [
   { id: "doom", name: "DOOM", title: "DOOM (1993)", icon: "app", barraIcone: "/assets/xp/menu-icons/doom.png" },
   { id: "case", name: "Case", title: "Case", icon: "document", barraIcone: "/assets/xp/figma/pasta.png" },
 ];
+const ATALHOS = [
+  { id: "sobre", nome: "Sobre mim", src: "/assets/xp/area/sobre.png" },
+  { id: "curriculo", nome: "Meu currículo", src: "/assets/xp/area/curriculo.png" },
+  { id: "cases", nome: "Projetos", src: "/assets/xp/area/projetos.png" },
+  { id: "contato", nome: "Entre em contato", src: "/assets/xp/area/contato.png" },
+];
+const crtSalvo = () => {
+  try { return localStorage.getItem("miranda-crt") !== "nao"; } catch { return true; }
+};
 const APPS_JANELAS = [
   { ...APPS.find(a => a.id === "sobre"), janelaIcone: "/assets/xp/painel/painel-icone.png", largura: 1000, altura: 704, cascata: 0 },
   { ...APPS.find(a => a.id === "cases"), janelaIcone: "/assets/xp/figma/pasta.png", largura: 960, altura: 600, cascata: 1 },
@@ -82,6 +92,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
     somDesligar();
     timerReinicio.current = setTimeout(() => { setEnergia(null); onShowWelcome(); }, 3400);
   };
+  const anterior = project ? previousCaseStudy(project.id) : null;
   const caseTitulo = project && (project.aviso ? project.title : `${project.title} — Case`);
   const apps = APPS.map((a) => a.id === "case" && project ? { ...a, name: project.title, title: caseTitulo } : a);
   const appWindows = APPS_JANELAS.map((a) => a.id === "case" && project ? { ...a, name: project.title, title: caseTitulo } : a);
@@ -125,6 +136,31 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
     if (aba) setAbaPedida({ aba, n: Date.now() });
     open(id);
   };
+  // Menu do botão direito
+  const [menuCtx, setMenuCtx] = useState(null);
+  const [ordem, setOrdem] = useState("original");
+  const [crt, setCrt] = useState(crtSalvo);
+  const fecharCtx = useCallback(() => setMenuCtx(null), []);
+  const alternarCrt = () => {
+    try { localStorage.setItem("miranda-crt", crt ? "nao" : "sim"); } catch {}
+    setCrt(!crt);
+  };
+  const temJanela = Object.values(windows).includes("open");
+  const mostrarArea = () => {
+    somMinimizar();
+    setWindows((w) => Object.fromEntries(Object.entries(w).map(([id, e]) => [id, e === "open" ? "minimized" : e])));
+    setActive(null);
+  };
+  const redefinirArea = () => {
+    somFechar();
+    previousProject.current = null;
+    setOrdem("original");
+    setWindows({ sobre: "open" });
+    setActive("sobre");
+    setAbaPedida({ aba: "sobre", n: Date.now() });
+    if (project) onNavigate("/");
+  };
+  const atalhos = ordem === "original" ? ATALHOS : [...ATALHOS].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR") * (ordem === "az" ? 1 : -1));
   const hide = (id, state) => {
     if (state === "closed") somFechar();
     else if (state === "minimized") somMinimizar();
@@ -180,17 +216,12 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
     };
   }, [start]);
   return (
-    <main id="conteudo" className="xp-desktop">
+    <main id="conteudo" className="xp-desktop" onContextMenu={(e) => { const ponto = pontoDoMenu(e); if (ponto) { setStart(false); setMenuCtx(ponto); } }}>
       {project
         ? <p className="sr-only">Thiago Miranda · Product Designer pleno · Portfólio</p>
         : <h1 className="sr-only">Thiago Miranda · Product Designer pleno · Portfólio</h1>}
       <nav className="desktop-shortcuts" aria-label="Atalhos do portfólio">
-        {[
-          { id: "sobre", nome: "Sobre mim", img: "sobre", src: "/assets/xp/area/sobre.png" },
-          { id: "curriculo", nome: "Meu currículo", img: "curriculo", src: "/assets/xp/area/curriculo.png" },
-          { id: "cases", nome: "Projetos", img: "projetos", src: "/assets/xp/area/projetos.png" },
-          { id: "contato", nome: "Entre em contato", img: "contato", src: "/assets/xp/area/contato.png" },
-        ].map((a) => (
+        {atalhos.map((a) => (
           <button
             key={a.id}
             id={`shortcut-${a.id}`}
@@ -292,7 +323,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
               {app.id === "sobre" && <PainelSobre aoAbrir={open} onNavigate={onNavigate} abaPedida={abaPedida} />}
               {app.id === "cases" && <ProjectsExplorer onNavigate={onNavigate} />}
               {app.id === "case" && project && <>
-                <ProjectsToolbar title={project.title} onBack={() => onNavigate("/#cases")} />
+                <ProjectsToolbar title={project.title} backLabel={anterior ? `Voltar para ${anterior.title}` : "Ver todos os projetos"} onBack={() => onNavigate(anterior ? `/cases/${anterior.id}` : "/#cases")} />
                 <div className="case-document-scroll">{project.aviso
                   ? <section className="case-unavailable">
                       <img src="/assets/xp/figma/pasta.png" alt="" width="48" height="48" />
@@ -319,11 +350,24 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
         )}
       </div>
       <AvisoTelaCheia />
-      <BarraEpocas oculta={start || Boolean(energia)} />
-      <div className="ruido-tv" aria-hidden="true">
+      {menuCtx && (
+        <MenuContexto
+          ponto={menuCtx}
+          ordem={ordem}
+          crt={crt}
+          temJanela={temJanela}
+          aoOrdenar={setOrdem}
+          aoRedefinir={redefinirArea}
+          aoMostrar={mostrarArea}
+          aoVersao={() => open("prompt")}
+          aoCrt={alternarCrt}
+          aoFechar={fecharCtx}
+        />
+      )}
+      {crt && <div className="ruido-tv" aria-hidden="true">
         <span className="ruido-tv-grao" />
         <span className="ruido-tv-faixa" />
-      </div>
+      </div>}
       <BarraDeTarefas
         apps={apps}
         janelas={windows}
@@ -370,7 +414,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
           setWindows((w) => (w.msnchat === "open" || w.msnchat === "minimized" ? w : { ...w, msnchat: "alerta" }));
         }}
       />
-      {avisoMsn && (
+      {avisoMsn && windows.msnchat !== "open" && (
         <MsnAviso
           aoAbrir={() => {
             setAvisoMsn(false);

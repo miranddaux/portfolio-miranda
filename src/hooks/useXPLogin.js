@@ -3,14 +3,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const LOGON_SOUND = "/assets/audio/windows-xp-logon.mp3";
 export const WELCOME_DURATION = 2400;
 
-function alreadyEntered() {
-  try {
-    return sessionStorage.getItem("miranda-entered") === "true";
-  } catch {
-    return false;
-  }
-}
-
 export default function useXPLogin(shouldShowEntry, shouldGreet) {
   const [phase, setPhase] = useState(() =>
     shouldShowEntry() ? "profile" : "portfolio",
@@ -34,25 +26,23 @@ export default function useXPLogin(shouldShowEntry, shouldGreet) {
     if (phase === "profile") getAudio()?.load();
   }, [phase]);
 
-  // Entrada direta: o navegador só libera áudio depois de um gesto. O som de logon toca
-  // uma vez por sessão, no primeiro clique, toque ou tecla, sem segurar a navegação.
+  // Entrada direta: tenta tocar assim que o site abre. Se o navegador bloquear áudio sem gesto
+  // (padrão na primeira visita), toca no primeiro clique, toque ou tecla. Sempre uma vez só.
   useEffect(() => {
-    if (phaseRef.current !== "portfolio" || !shouldGreet() || alreadyEntered()) return;
-    const events = ["click", "keydown"];
+    if (phaseRef.current !== "portfolio" || !shouldGreet()) return;
+    const events = ["pointerdown", "pointerup", "click", "keydown"];
     const stop = () => events.forEach((e) => document.removeEventListener(e, greet, true));
+    let tentando = false;
     function greet() {
       const audio = getAudio();
       if (!audio) return stop();
+      if (tentando) return;
+      tentando = true;
       // Teclas como Esc não liberam áudio: nesse caso, espera o próximo gesto.
-      audio.play()?.then(() => {
-        stop();
-        try {
-          sessionStorage.setItem("miranda-entered", "true");
-        } catch {}
-      }).catch(() => {});
+      audio.play()?.then(stop).catch(() => { tentando = false; });
     }
-    getAudio()?.load();
     events.forEach((e) => document.addEventListener(e, greet, true));
+    greet();
     return stop;
   }, []);
 
@@ -69,9 +59,6 @@ export default function useXPLogin(shouldShowEntry, shouldGreet) {
     clearTimeout(timerRef.current);
     phaseRef.current = "portfolio";
     setPhase("portfolio");
-    try {
-      sessionStorage.setItem("miranda-entered", "true");
-    } catch {}
     requestAnimationFrame(() => {
       const main = document.getElementById("conteudo");
       main?.setAttribute("tabindex", "-1");
@@ -110,7 +97,6 @@ export default function useXPLogin(shouldShowEntry, shouldGreet) {
     phaseRef.current = "profile";
     setPhase("profile");
     try {
-      sessionStorage.removeItem("miranda-entered");
       sessionStorage.removeItem("miranda-desktop-alerts");
     } catch {}
     requestAnimationFrame(() =>

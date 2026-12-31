@@ -4,7 +4,7 @@ import { CASE_STUDIES, PENDING_PROJECTS, projectLinkAction } from "../data/caseS
 const FOLDER = "/assets/xp/figma/pasta.png";
 const normalize = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-export function ProjectsToolbar({ title = "Projetos", onBack, onSearch, searchOpen, searchId = "projects" }) {
+export function ProjectsToolbar({ title = "Projetos", onBack, backLabel = "Voltar às pastas", onSearch, searchOpen, searchId = "projects" }) {
   return (
     <div className="projects-chrome">
       <div className="projects-menubar" aria-hidden="true">
@@ -12,7 +12,7 @@ export function ProjectsToolbar({ title = "Projetos", onBack, onSearch, searchOp
         <img src="/assets/xp/figma/bandeira.png" alt="" width="24" height="24" />
       </div>
       <div className="projects-toolbar" role="toolbar" aria-label="Navegação dos projetos">
-        <button type="button" onClick={onBack} disabled={!onBack} aria-label="Voltar às pastas">
+        <button type="button" onClick={onBack} disabled={!onBack} aria-label={backLabel} title={onBack ? backLabel : undefined}>
           <img src="/assets/xp/painel/voltar.png" alt="" width="24" height="24" /> Voltar
         </button>
         {onSearch && <button id={`${searchId}-toggle`} type="button" onClick={onSearch} aria-expanded={searchOpen} aria-controls={searchOpen ? `${searchId}-form` : undefined}>

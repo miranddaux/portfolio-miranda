@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { CASE_STUDIES, FEATURED_IDS, getCaseStudy, projectLinkAction } from "../src/data/caseStudies.js";
+import { CASE_STUDIES, FEATURED_IDS, getCaseStudy, nextCaseStudy, previousCaseStudy, projectLinkAction } from "../src/data/caseStudies.js";
 import { ANIMAE_COPY, ANIMAE_WEB_URL } from "../src/data/animaeCase.js";
 import { CIAO_COPY, CIAO_URL, ULTRAGRIP_COPY, ULTRAGRIP_URL } from "../src/data/lojasCases.js";
 import { PAGES, pageFor, absolute } from "../src/data/seo.js";
@@ -10,7 +10,7 @@ test("o ANIMAE é o case em destaque e tem a copy oficial", () => {
   assert.deepEqual(CASE_STUDIES.map((p) => p.id), FEATURED_IDS);
   const animae = getCaseStudy("animae");
   assert.equal(animae.editorial.h1, "ANIMAE — Aplicativo social de anime");
-  assert.equal(animae.period, "out/2025 — atual");
+  assert.equal(animae.period, "out/2025 — out/2026");
 });
 
 test("H2 do case seguem a estrutura oficial", () => {
@@ -89,11 +89,20 @@ test("Ultragrip e CIAO usam a estrutura dos textos, creditam a DISCO e levam par
   }
 });
 
+test("voltar e avançar seguem a ordem dos cases, sem dar a volta", () => {
+  assert.equal(previousCaseStudy("ultragrip"), null);
+  assert.equal(previousCaseStudy("ciao").id, "ultragrip");
+  assert.equal(previousCaseStudy("animae").id, "ciao");
+  assert.equal(nextCaseStudy("ultragrip").id, "ciao");
+  assert.equal(nextCaseStudy("animae"), null);
+  assert.equal(previousCaseStudy("nao-existe"), null);
+});
+
 test("as imagens das lojas existem e têm alt e dimensões do arquivo", () => {
   for (const copy of [ULTRAGRIP_COPY, CIAO_COPY]) {
     const images = [copy.cover, ...copy.sections.flatMap((s) => s.blocks.flatMap((b) => b.images || b.larga || b.videos || []))];
     assert(images.length >= 8);
-    for (const image of images) {
+    for (const image of images.flatMap((m) => (m.mobile ? [m, m.mobile] : [m]))) {
       const bytes = readFileSync(new URL(`../public${image.src}`, import.meta.url));
       // WebP com transparência (VP8X) guarda o tamanho em outro lugar do cabeçalho.
       const estendido = bytes.toString("latin1", 12, 16) === "VP8X";

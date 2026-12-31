@@ -4,7 +4,8 @@ import FotoXP from "./FotoXP.jsx";
 import SocialLink from "./SocialLink.jsx";
 import ResultadosPerfil from "./ResultadosPerfil.jsx";
 import { ABAS_PERFIL as ABAS, abaVizinha, buscarNoPerfil } from "../data/perfilSearch.js";
-import { REDES_PRINCIPAIS } from "../data/social.js";
+import { ChevronRight } from "lucide-react";
+import { REDES_PRINCIPAIS, REDES_SOCIAIS } from "../data/social.js";
 import { ADICIONAL, CERTIFICACOES, CONTATO, DESENVOLVIMENTO, EDUCACAO, EXPERIENCIAS, FERRAMENTAS, HABILIDADES, LINGUAS } from "../data/perfil.js";
 
 const P = "/assets/xp/painel";
@@ -332,18 +333,37 @@ export default function PainelSobre({ aoAbrir, onNavigate, abaPedida }) {
   );
 }
 
+function ItemContato({ rede, legenda, onClick }) {
+  const { nome, href, icone } = REDES_SOCIAIS[rede];
+  const Tag = onClick ? "button" : "a";
+  return (
+    <li>
+      <Tag className="contato-item" {...(onClick ? { type: "button", onClick } : { href, target: "_blank", rel: "noopener noreferrer" })}>
+        <img src={icone} alt="" width="24" height="24" draggable="false" />
+        <span><strong>{nome}</strong><small>{legenda}</small></span>
+        <ChevronRight size={16} aria-hidden="true" />
+        {!onClick && <span className="sr-only"> (abre em nova aba)</span>}
+      </Tag>
+    </li>
+  );
+}
+
 export function ContatoConteudo({ aoEscrever }) {
   return (
     <div className="painel-contato" id="perfil-contato" tabIndex={-1}>
-      <ul className="painel-redes painel-redes--social">
-        {["linkedin", "email", "dribbble", "behance", "whatsapp"].map((rede) => (
-          <li key={rede}>
-            <SocialLink rede={rede} variante="tile" onClick={rede === "email" ? aoEscrever : undefined} />
-          </li>
-        ))}
+      <h4 className="painel-subtitulo">Fale direto comigo</h4>
+      <ul className="contato-lista is-direto">
+        <ItemContato rede="whatsapp" legenda="Abrir conversa" />
+        <ItemContato rede="email" legenda="Escrever agora" onClick={aoEscrever} />
+      </ul>
+      <h4 className="painel-subtitulo">Minhas redes</h4>
+      <ul className="contato-lista">
+        <ItemContato rede="linkedin" legenda="Perfil profissional" />
+        <ItemContato rede="behance" legenda="Projetos publicados" />
+        <ItemContato rede="dribbble" legenda="Telas e estudos de UI" />
       </ul>
       <h4 className="painel-subtitulo">Adicione-me ao</h4>
-      <ul className="painel-redes">
+      <ul className="contato-saudade">
         <li>
           <span className="painel-rede is-saudade" title="Brincadeira: essa rede não existe mais">
             <span className="painel-rede-orkut">orkut</span>

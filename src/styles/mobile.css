@@ -35,35 +35,6 @@
     animation: none;
   }
 
-  /* --- Atalhos: empilhados e centralizados --- */
-  .desktop-shortcuts {
-    position: absolute;
-    inset: var(--space-2) 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    width: 100%;
-    padding: 0;
-  }
-  .desktop-shortcuts .desktop-shortcut {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--space-2);
-    width: min(272px, calc(100% - var(--space-4)));
-    min-height: 56px;
-    padding: var(--space-1) var(--space-2);
-    text-align: left;
-    font-size: var(--text-16);
-    line-height: var(--space-3);
-  }
-  .desktop-shortcuts .desktop-shortcut img,
-  .desktop-shortcuts .retro-icon {
-    width: var(--space-5);
-    height: var(--space-5);
-  }
-
   /* --- Janela: barra de título mais enxuta, botões com área de toque --- */
   .janela-xp {
     font-size: var(--text-14);
@@ -181,14 +152,6 @@
   .painel-mosaico {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Contato: dois por linha, sempre com 40 px de alvo */
-  .painel-redes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .painel-redes a,
-  .painel-redes button {
-    min-height: var(--toque);
-  }
 
   /* --- Projetos: pastas em duas colunas, alvo grande --- */
   .project-folder {
@@ -216,10 +179,7 @@
   /* --- Avisos do Messenger: acima da barra, sem tampar o conteúdo --- */
   .msn-aviso {
     right: var(--space-1);
-    left: var(--space-1);
-    width: auto;
-    max-width: 360px;
-    margin-inline: auto;
+    width: min(280px, calc(100vw - var(--space-6)));
   }
 
   /* --- Jogos só de teclado viram recado --- */
@@ -413,9 +373,6 @@
   .case-tags li {
     font-size: var(--text-12);
   }
-  .desktop-shortcuts .desktop-shortcut {
-    width: calc(100% - var(--space-3));
-  }
   .case-frame.is-trio .case-device {
     width: 176px;
   }
@@ -423,8 +380,6 @@
 
 /* ---------- Toque: alvos mínimos em qualquer aparelho sem mouse ---------- */
 @media (pointer: coarse) {
-  .painel-redes a,
-  .painel-redes button,
   .painel-abas button,
   .projects-toolbar button,
   .painel-ferramentas button,
@@ -440,21 +395,20 @@
 /* Revisão 23/11: largura útil, alvos de toque e telas completas. */
 @media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
   :root { --toque: 40px; }
-  .desktop-shortcuts { align-items: flex-start; padding-inline: max(16px, env(safe-area-inset-left)); }
-  .desktop-shortcuts .desktop-shortcut { width: 100%; max-width: 384px; min-height: 80px; padding: 8px 0; gap: 16px; }
-  .desktop-shortcuts .desktop-shortcut img, .desktop-shortcuts .retro-icon { width: 64px; height: 64px; }
+  /* Atalhos: ícone grande com o nome embaixo, em coluna, ocupando a altura toda da tela. */
+  .desktop-shortcuts { position: absolute; inset: 0 auto 30px 0; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; gap: 8px; width: 160px; padding: 16px 8px; overflow-y: auto; scrollbar-width: none; }
+  .desktop-shortcuts .desktop-shortcut { flex: none; flex-direction: column; align-items: center; gap: 8px; width: 144px; padding: 8px; font-size: var(--text-16); line-height: 24px; text-align: center; }
+  .desktop-shortcuts .desktop-shortcut img { width: 72px; height: 72px; }
   .painel-limite { padding: 16px; }
   .painel-cartao { margin-inline: 0; padding-inline: 0; }
   .painel-titulo, .painel-subtitulo { margin-inline: 0; }
-  .painel-tags-sec .painel-subtitulo { flex-wrap: nowrap; gap: 8px; font-size: var(--text-14); line-height: 24px; }
+  .painel-tags-sec .painel-subtitulo { flex-wrap: nowrap; gap: 8px; }
   .painel-selo { flex-shrink: 0; }
   .painel-tags { flex-wrap: nowrap; overflow-x: auto; padding: 8px 0; gap: 8px; scrollbar-width: none; }
   .painel-tags li { flex: 0 0 auto; }
   .painel-mosaico { grid-template-columns: minmax(0,1fr); gap: 16px; padding-inline: 0; }
   .painel-mosaico .painel-item { min-height: 64px; gap: 16px; padding-inline: 0; }
   .painel-mosaico .painel-item img { width: 48px; height: 48px; }
-  .painel-redes { gap: 8px; }
-  .painel-redes a { padding: 8px; }
   .projects-embedded-heading, .projects-folders-scroll { padding: 16px; }
   .projects-folders { gap: 16px; }
   .project-folder-icon img { width: 64px; height: 64px; }
@@ -467,10 +421,15 @@
   .case-stage-body .case-decision p { font-size: var(--text-16); line-height: 24px; }
   .case-frame:is(.is-trio,.is-story,.is-stagger,.is-pair) { display: grid; grid-template-columns: minmax(0,1fr); height: auto; overflow: visible; padding: 0; gap: 16px; background: none; border: 0; }
   /* Sem altura fixa: o segundo celular do par aparece inteiro. */
-  .case-frame.is-story.is-stagger { height: auto; }
+  .case-document .case-frame.is-story.is-stagger { height: auto; padding: 0; }
   .case-frame.is-story.is-stagger .case-media:nth-child(2) { margin-top: 0; }
   .case-frame:is(.is-trio,.is-story,.is-stagger,.is-pair) .case-media { margin: 0; padding: 16px; background: var(--case-surface); border: 1px solid var(--case-line); border-radius: var(--raio-medio); }
-  .case-frame .is-phone .case-device { width: min(100%, 248px); margin: 0 auto; }
+  .case-frame .is-phone .case-device { width: min(100%, 296px); margin: 0 auto; }
+  /* Artes largas: ampliadas e recortadas em 4:5, com o ponto principal no centro */
+  .case-frame.is-wide:has(.is-foco) { padding: 0; overflow: hidden; }
+  .case-frame .case-shot.is-foco { border-radius: 0; box-shadow: none; }
+  .case-frame .case-shot.is-foco img { aspect-ratio: 4 / 5; object-fit: cover; object-position: var(--foco) 50%; }
+  .case-document > .case-frame .is-recorte.is-foco img { aspect-ratio: 1; }
   .case-frame .case-device-screen, .case-flow-shot { aspect-ratio: auto; height: auto; }
   .case-frame .case-device-screen img, .case-flow-shot img { width: 100%; height: auto; object-fit: contain; }
   .case-frame .case-device-screen { overflow: hidden; }
@@ -481,13 +440,6 @@
   .case-story, .case-story.is-reverse { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .case-story.is-reverse .case-story-text { order: 0; }
   .case-stories { gap: 48px; }
-  .msn-mensagens { padding: 16px; }
-  .msn-msg .msn-texto, .msn-msg .msn-diz, .msn-msg .msn-links button, .msn-enviar { font-size: var(--text-14); line-height: 24px; }
-  .msn-msg :is(.msn-links button,.msn-acao) { display: inline-flex; align-items: center; min-height: 40px; padding-block: 8px; }
-  .msn-atalhos { gap: 8px 16px; }
-  .msn-atalhos a { min-height: 40px; align-items: center; }
-  .msn-escrever textarea, .msn-escrever input { font-size: var(--text-16); }
-  .msn-formatar-btn, .msn-enviar { min-height: 40px; }
 }
 
 .projects-filter { display: none; }
@@ -499,7 +451,7 @@
 @media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
   .case-flow-frame { padding: 0; border: 0; background: none; }
   .case-flow-row li { width: 100%; padding: 16px; border: 1px solid var(--case-line); border-radius: var(--raio-medio); background: var(--case-surface); }
-  .case-flow-shot { width: min(100%, 248px); margin-inline: auto; }
+  .case-flow-shot { width: min(100%, 296px); margin-inline: auto; }
 }
 
 /* QA mobile: um único recuo de 16 px, sem somar o padding do painel ao conteúdo. */
@@ -508,17 +460,6 @@
   .painel-limite { padding: 16px; }
   .painel-titulo, .painel-subtitulo, .painel-contato { padding-inline: 0; }
   .painel-foto { width: 128px; height: 128px; }
-  .painel-contato .painel-redes--social {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .painel-redes--social > li { grid-column: span 2; }
-  .painel-redes--social > li:nth-child(n+4) { grid-column: span 3; }
-  .painel-redes--social .social-link { flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 8px; min-height: 40px; font-size: var(--text-14); }
-  .painel-contato > .painel-redes:not(.painel-redes--social) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .painel-contato .painel-rede { width: 100%; height: 40px; }
-  .painel-contato .painel-subtitulo { margin-top: 32px; margin-bottom: 16px; }
-  .painel-contato .painel-nota { margin-top: 16px; }
   .painel-tags, .case-tags, .case-chips { scrollbar-width: none; }
   .painel-tags::-webkit-scrollbar, .case-tags::-webkit-scrollbar, .case-chips::-webkit-scrollbar { display: none; }
   .case-frame .case-device-screen.has-demo { aspect-ratio: 430 / 932; }
@@ -532,14 +473,10 @@
   .janela-xp-btn.janela-xp-fechar::before { background: linear-gradient(#ee8666, #cf3b1c); box-shadow: inset 1px 1px 2px #ffffff80, inset -1px -1px 2px #a02b12; }
   .janela-xp-btn::after { display: none; }
   .janela-xp-btn svg { position: relative; width: 16px; height: 16px; }
-  .desktop-shortcuts { inset: 0 0 30px; justify-content: center; overflow-y: auto; }
-  .desktop-shortcuts .desktop-shortcut { flex-shrink: 0; }
-  .mi-cabecalho { min-height: 72px; }
-  .mi-avatar { width: 56px; height: 56px; }
-  .msn-msg :is(.msn-links button,.msn-acao), .msn-formatar-btn, .msn-enviar { min-height: 40px; }
 }
-@media (max-height: 420px) and (pointer: coarse) {
-  .desktop-shortcuts { justify-content: flex-start; padding-block: 8px; }
+@media (max-height: 560px) and (max-width: 1024px) and (pointer: coarse) {
+  .desktop-shortcuts { inset: 0 0 auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; width: 100%; }
+  .desktop-shortcuts .desktop-shortcut img { width: 64px; height: 64px; }
 }
 
 /* Tags informativas: a mesma tinta e superfície no perfil e nos cases. */
@@ -552,10 +489,83 @@
   cursor: text;
 }
 
-@media (max-width: 380px) {
-  .painel-contato .painel-redes--social { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .painel-redes--social > li, .painel-redes--social > li:nth-child(n+4) { grid-column: auto; }
-  .painel-redes--social > li:last-child { grid-column: 1 / -1; }
+
+/* ---------- Messenger no celular (31/12) ---------- */
+@media (max-width: 760px), (max-width: 1024px) and (pointer: coarse) {
+  .msn-quadro.so-celular { display: inline-grid; }
+  span.so-celular { display: block; }
+  .janela-xp .msn-menu, .msn-marca, .msn-abas, .msn-barra, .msn-info, .msn-divisor, .msn-status, .msn-avatares, .msn-cab > .msn-boneco, .msn-seta-menu { display: none !important; }
+
+  /* Lista de contatos: perfil curto, redes em ícones, lista grande e banner fino */
+  .msn { font-size: var(--text-14); }
+  .msn-topo { margin: 0; border: 0; border-bottom: 1px solid #b8cfe8; border-radius: 0; }
+  .msn-perfil { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 16px; padding: 16px 16px 8px; }
+  .msn-perfil .msn-quadro { --quadro: 56px !important; }
+  .msn-perfil-texto { display: contents; }
+  .msn-nome { grid-column: 2; grid-row: 1; align-self: end; font-size: var(--text-16); line-height: 24px; }
+  .msn-frase { grid-column: 2; grid-row: 2; font-size: var(--text-14); line-height: 24px; }
+  .msn-perfil > .msn-quadro { grid-row: 1 / span 2; }
+  .msn-atalhos { display: flex; grid-column: 1 / -1; justify-content: space-between; flex-wrap: nowrap; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #c7d9ee; }
+  .msn-atalhos .social-link { flex: 1; justify-content: center; min-height: 40px; padding: 0; border: 1px solid #b8cfe8; border-radius: 4px; background: #ffffffb3; }
+  .msn-atalhos .social-link__icon-frame { width: 24px; height: 24px; }
+  .msn-adicionar-texto, .msn-atalhos .social-link__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .msn-meio { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; margin: 0; border: 0; }
+  .msn-busca { grid-area: 1 / 1; padding: 8px 0 8px 16px; }
+  .msn-busca input { height: 40px; border-radius: 4px; font-size: var(--text-16); }
+  .msn-adicionar { grid-area: 1 / 2; place-content: center; width: 40px; height: 40px; margin: 8px 16px 8px 8px; padding: 0; overflow: hidden; border: 1px solid #a5b9d6; border-radius: 4px; }
+  .msn-mais { width: 24px; height: 24px; font-size: var(--text-24); }
+  .msn-lista { grid-column: 1 / -1; padding: 0 0 8px; }
+  .msn-lista ul { padding: 0; }
+  .msn-grupo { width: 100%; height: 40px; gap: 8px; padding: 0 16px; background: #eef4fb; font-size: var(--text-14); }
+  .msn-contato { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 16px; min-height: 56px; padding: 8px 16px; border: 0; border-bottom: 1px solid #e3ecf6; border-radius: 0; }
+  .msn-contato .msn-boneco { grid-row: 1 / span 2; align-self: center; }
+  .msn-contato .msn-boneco img { width: 24px; height: 24px; }
+  .msn-contato strong { overflow: hidden; font-size: var(--text-14); font-weight: 600; line-height: 24px; text-overflow: ellipsis; }
+  .msn-contato .msn-st { grid-column: 2; grid-row: 2; color: #5b6878; font-size: var(--text-12); line-height: 16px; }
+  .msn-contato.is-bot { background: #e6effc; }
+  .msn-contato .msn-conversar { display: block; grid-column: 3; grid-row: 1 / span 2; align-self: center; padding: 0 16px; border-radius: 4px; background: #1f5fc4; color: #fff; font-size: var(--text-14); line-height: 32px; }
+  .msn-rodape { padding: 8px; border-top: 1px solid #b8cfe8; background: #e3eefa; }
+  .msn-banner { aspect-ratio: auto; max-width: none; min-height: 48px; padding: 0; }
+  .msn-banner-moldura { grid-template-columns: 24px minmax(0, 1fr) 40px; padding: 0 8px; }
+  .msn-banner-texto { font-size: var(--text-14); line-height: 16px; }
+  .msn-banner-windows { width: 24px; height: 24px; }
+  .msn-banner-pessoas { width: 40px; height: 40px; }
+
+  /* Conversa: cabeçalho único, mensagens em balões e escrita em uma linha */
+  .msn-cab { align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid #b9d2ec; }
+  .msn-cab-texto { flex: 1; min-width: 0; }
+  .msn-cab strong { font-size: var(--text-16); line-height: 24px; }
+  .msn-cab-texto span { overflow: hidden; color: #465a73; font-size: var(--text-12); line-height: 16px; text-overflow: ellipsis; white-space: nowrap; }
+  .msn-cab-status.is-digitando { display: none; }
+  .msn-cab .msn-cab-acoes { display: flex; }
+  .msn-cab-acoes .msn-ferramenta { width: 40px; height: 40px; }
+  .msn-cab-acoes img { opacity: 1; }
+  .msn-corpo { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .msn-mensagens { min-height: 0; padding: 8px 16px 16px; border: 0; border-radius: 0; background: #f7fbff; }
+  .msn-msg { display: grid; justify-items: start; margin-block: 8px; }
+  .msn-msg .msn-diz { margin: 8px 0; color: #465a73; font-size: var(--text-12); line-height: 16px; }
+  .msn-msg .msn-texto { max-width: min(88%, 480px); padding: 8px 16px; border: 1px solid #c7d9ee; border-radius: 0 8px 8px 8px; background: #fff; font-size: var(--text-16); line-height: 24px; text-wrap: pretty; }
+  .msn-msg.is-voce { justify-items: end; }
+  .msn-msg.is-voce .msn-texto { border-color: #9fc0ec; border-radius: 8px 0 8px 8px; background: #dceafd; }
+  .msn-msg .msn-links { gap: 8px; margin-top: 8px !important; }
+  .msn-msg :is(.msn-links button, .msn-acao) { display: inline-flex; align-items: center; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #7fa6dc; border-radius: 4px; background: linear-gradient(#fff, #e6effc); color: #0b4aa8; font-size: var(--text-14); line-height: 24px; text-decoration: none; }
+  .msn-msg .msn-acao { margin: 8px 8px 0 0; line-height: 24px; }
+  .msn-form textarea::placeholder { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .msn-escrever { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border: 0; border-top: 1px solid #b5cde6; border-radius: 0; background: #e3eefa; }
+  .msn-formatar { position: static; padding: 0; border: 0; background: none; }
+  .msn-formatar-btn:not(:first-child, .msn-chamar), .msn-ab, .msn-seta-mini { display: none; }
+  .msn-formatar-btn { justify-content: center; width: 40px; height: 40px; padding: 0; }
+  .msn-form { display: flex; flex: 1; align-items: flex-end; gap: 8px; min-width: 0; }
+  .msn-form textarea { height: 40px; padding: 8px; border: 1px solid #a5b9d6; border-radius: 4px; background: #fff; font-size: var(--text-16); line-height: 24px; }
+  .msn-escrever-rodape { padding: 0; }
+  .msn-escrever-rodape > :not(.msn-enviar) { display: none; }
+  .msn-enviar, .msn-enviar:disabled { width: 72px; height: 40px; font-size: var(--text-14); font-weight: 600; }
+  .msn-enviar:not(:disabled) { border-color: #1f5fc4; background: #1f5fc4; color: #fff; }
+  .msn-enviar:disabled { color: #5f6b7a; }
+  .msn-emoticons { left: 8px; right: 8px; bottom: 100%; width: auto; }
+  .msn-emo-grade { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); max-height: 248px; overflow-y: auto; }
+  .msn-emo-grade button { height: 40px; }
+  .msn-aviso-topo button { width: 40px; height: 32px; margin: -8px -8px -8px auto; }
 }
 
 /* ---------- Pente fino (30/12): alvos de toque ---------- */

@@ -521,6 +521,9 @@ button.msn-contato:focus-visible {
   font-size: 12px;
 }
 
+/* Peças que só aparecem no celular (ver mobile.css) */
+.so-celular, .msn-conversar { display: none; }
+
 /* Janelinhas que abrem acima (emoticons e imagem de exibição) */
 .msn-popup {
   position: absolute;
@@ -765,9 +768,9 @@ button.msn-contato:focus-visible {
 /* ===== Rodada 15/11 (noite): moldura do Thiago, layout da conversa como a referência MitchBot ===== */
 
 /* Moldura da imagem de exibição (public/assets/xp/msn/moldura.png, 185 px com miolo de 151 px) */
+.msn-quadro:not(.so-celular) { display: inline-grid; }
 .msn-quadro {
   position: relative;
-  display: inline-grid;
   place-items: center;
   flex: none;
   width: var(--quadro);

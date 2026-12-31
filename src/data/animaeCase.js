@@ -27,7 +27,7 @@ export const ANIMAE_COPY = {
     ["Função", ["Product Designer", "UX/UI Design", "Desenvolvimento"]],
     ["Ferramentas", ["Figma", "Illustrator", "React Native", "Expo", "Supabase", "Vercel", "APIs AniList e Jikan"]],
   ],
-  period: "out/2025 — atual",
+  period: "out/2025 — out/2026",
   status: "Versão web publicada e versão Android preparada para teste fechado.",
   sections: [
     {
@@ -46,7 +46,7 @@ export const ANIMAE_COPY = {
         { type: "p", text: "O projeto começou como ANIMAE+. Eu já tinha desenhado o catálogo, o player e o **CinéRoom**, uma sala pra assistir a animes com os amigos." },
         { type: "p", text: "Quando fui entender o que custaria licenciar e manter o catálogo, percebi que não conseguiria sustentar o streaming sozinho. Abrir mão do streaming também significava cortar o CinéRoom, um dos destaques da primeira versão." },
         { type: "p", text: "**Se cada um assistisse na plataforma que já usava, o que a gente ainda poderia fazer junto?**" },
-        { type: "p", text: "Foi aí que comecei a explorar como a lista de animes de uma pessoa poderia puxar uma conversa com outra." },
+        { type: "p", text: "Foi aí que comecei a explorar como a lista de animes de um usuário poderia puxar uma conversa com outro." },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const ANIMAE_COPY = {
       blocks: [
         { type: "h3", text: "O que outros fãs diziam sobre os apps que usavam" },
         { type: "p", text: "Nas avaliações de outros apps de anime, encontrei queixas sobre telas carregadas e poucas opções de personalização. Alguns fãs também sentiam falta de uma ligação entre a lista pessoal e as conversas da comunidade." },
-        { type: "p", text: "Pensei em quem acabou de marcar o último episódio de uma série. Se o anime já está ali na tela, por que pedir que a pessoa procure por ele de novo pra escrever uma avaliação?" },
+        { type: "p", text: "Pensei em quem acabou de marcar o último episódio de uma série. Se o anime já está ali na tela, por que pedir que o usuário procure por ele de novo pra escrever uma avaliação?" },
         { type: "facts", items: [
           ["Método", "Pesquisa de mesa com avaliações e relatos públicos."],
           ["Hipótese", "Oferecer a opção de avaliar um anime na própria lista pode incentivar a primeira publicação."],
@@ -67,14 +67,14 @@ export const ANIMAE_COPY = {
       blocks: [
         { type: "decision", n: "01", h3: "Onde assistir", blocks: [
           { type: "p", text: "Mantive a página de cada anime e dei destaque a “Onde assistir”. Quando há um serviço disponível, o link leva direto pra plataforma." },
-          { type: "p", text: "Uma dúvida que ainda tenho é se, depois de assistir em outro lugar, a pessoa vai lembrar de voltar ao ANIMAE pra marcar o episódio." },
+          { type: "p", text: "Uma dúvida que ainda tenho é se, depois de assistir em outro lugar, o usuário vai lembrar de voltar ao ANIMAE pra marcar o episódio." },
         ] },
         { type: "decision", n: "02", h3: "Explorar antes de criar uma conta", blocks: [
           { type: "p", text: "Deixei a home, a busca e as páginas dos animes abertas a visitantes. A conta só é necessária pra ações como salvar um título na lista ou participar do feed." },
           { type: "p", text: "Com isso, abri mão de personalizar o catálogo na primeira visita." },
         ] },
         { type: "decision", n: "03", h3: "O mesmo episódio só vale XP uma vez", blocks: [
-          { type: "p", text: "Ao registrar um episódio, a pessoa ganha XP e tem a opção de desfazer a marcação." },
+          { type: "p", text: "Ao registrar um episódio, o usuário ganha XP e tem a opção de desfazer a marcação." },
           { type: "p", text: "O servidor guarda até onde cada perfil já pontuou em cada anime. Se eu desmarcar o episódio 14 e marcar de novo, o progresso muda e os pontos só entram uma vez." },
         ] },
         { type: "decision", n: "04", h3: "O que fazer no app antes de seguir alguém?", blocks: [
@@ -117,9 +117,7 @@ export const ANIMAE_COPY = {
           { type: "p", text: "No Quiz do Draco, cada partida tem dez perguntas, 15 segundos por pergunta e três vidas. Cada acerto vale 2 XP. O Draco reage tanto aos acertos quanto aos erros." },
         ] },
         { type: "flow", h3: "Onboarding e cadastro", label: "Fluxo de entrada", images: [IMG.onb, IMG.login, IMG.generos, IMG.streaming], blocks: [
-          { type: "p", text: "Dividi o cadastro em etapas. Além dos dados da conta, a pessoa escolhe os gêneros de que gosta e as plataformas em que assiste a animes." },
-          { type: "p", text: "Mas e se, depois de escolher tudo isso, a pessoa descobrir que o e-mail já está em uso?" },
-          { type: "p", text: "Nesse caso, o app volta ao campo de e-mail e mantém as outras respostas. Depois da correção, o botão já diz “Criar conta”. Dá pra finalizar ali mesmo." },
+          { type: "p", text: "Dividi o cadastro em etapas. Além dos dados da conta, o usuário escolhe os gêneros de que gosta e as plataformas em que assiste a animes." },
         ] },
       ],
     },
@@ -128,8 +126,8 @@ export const ANIMAE_COPY = {
       blocks: [
         { type: "h3", text: "O que quero testar com outros fãs" },
         { type: "p", text: "Publiquei a versão web e preparei uma versão Android para teste fechado." },
-        { type: "p", text: "Quero começar os testes de usabilidade com uma tarefa simples. A pessoa acabou de assistir ao último episódio de uma série e quer registrar isso no ANIMAE." },
-        { type: "p", text: "Ela encontra a opção de avaliar sem que eu mostre onde fica? E, quando encontra, tem vontade de publicar alguma coisa?" },
+        { type: "p", text: "Quero começar os testes de usabilidade com uma tarefa simples. O usuário acabou de assistir ao último episódio de uma série e quer registrar isso no ANIMAE." },
+        { type: "p", text: "Ele encontra a opção de avaliar sem que eu mostre onde fica? E, quando encontra, tem vontade de publicar alguma coisa?" },
         { type: "h3", text: "Métricas que pretendo acompanhar" },
         { type: "kpis", items: [
           ["Ativação", "Percentual de novos usuários que adicionam um anime à lista nas primeiras 24 horas após o cadastro."],
@@ -144,7 +142,6 @@ export const ANIMAE_COPY = {
         { type: "h3", text: "O que ficou do CinéRoom" },
         { type: "p", text: "Quando desenhei o CinéRoom, imaginei todo mundo dando play no mesmo episódio, na mesma hora." },
         { type: "p", text: "Hoje, um amigo pode terminar uma série na terça e escrever o que achou. Se eu só terminar no sábado, ainda posso abrir a avaliação dele e puxar assunto sobre o final." },
-        { type: "p", text: "**Era essa conversa que eu queria ter desde o começo.**" },
       ],
     },
   ],

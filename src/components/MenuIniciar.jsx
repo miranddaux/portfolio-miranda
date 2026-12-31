@@ -87,15 +87,15 @@ const Rodape = ({ aoFazerLogoff, aoSair }) => (
   </div>
 );
 
-// Celular: uma coluna com o essencial, redes em 2×2 e os demais programas em um segundo nível.
+// Celular: painel pequeno em duas colunas, como no XP. Redes e demais programas ficam em um segundo nível.
 function MenuCompacto({ menuRef, usuario, redes, aoAbrir, aoFazerLogoff, aoSair }) {
-  const [todos, setTodos] = useState(false);
+  const [nivel, setNivel] = useState("inicio"); // "inicio" | "programas" | "redes"
   const item = (id, icone, rotulo, sub) => <Linha icone={img(`${MI}/${icone}.png`)} rotulo={rotulo} sub={sub} aoClicar={() => aoAbrir(id)} />;
   return (
     <nav className="menu-iniciar mi mi-compacto" ref={menuRef} id="menu-iniciar" aria-label="Menu Iniciar">
       <Cabecalho usuario={usuario} />
-      <div className="mi-rolagem" key={todos ? "todos" : "inicio"}>
-        {todos ? (
+      <div className="mi-rolagem" key={nivel}>
+        {nivel === "programas" ? (
           <div className="mi-coluna mi-esquerda" role="menu" aria-label="Todos os programas">
             {item("player", "player", "Reprodutor de mídia")}
             {item("minas", "campo-minado", "Campo Minado")}
@@ -106,23 +106,37 @@ function MenuCompacto({ menuRef, usuario, redes, aoAbrir, aoFazerLogoff, aoSair 
             {item("doom", "doom", "DOOM", "Só no computador")}
             <Linha icone={img(`${MI}/headspace.png`)} rotulo="Headspace" sub="Só no computador" breve />
           </div>
+        ) : nivel === "redes" ? (
+          <div className="mi-coluna mi-esquerda" role="menu" aria-label="Redes e contato">
+            {redes.map((r) => <Linha key={r.nome} icone={imgRede(r)} rotulo={r.nome} href={r.href} />)}
+            <Linha icone={img(REDES_SOCIAIS.email.icone)} rotulo="E-mail" href={REDES_SOCIAIS.email.href} />
+          </div>
         ) : (
-          <>
+          <div className="mi-colunas">
             <div className="mi-coluna mi-esquerda" role="menu" aria-label="Programas">
               {item("cases", "projetos", "Meus Projetos", "Veja meu trabalho")}
-              {item("contato", "contato", "Fale comigo", "Envie-me uma mensagem")}
+              {item("contato", "contato", "Fale comigo", "Mande um recado")}
               {item("sobre", "sobre", "Sobre mim")}
               {item("curriculo", "curriculo", "Meu Currículo")}
               {item("msn", "msn", "Messenger")}
             </div>
-            <div className="mi-coluna mi-direita" role="menu" aria-label="Redes">
-              {redes.map((r) => <Linha key={r.nome} icone={imgRede(r)} rotulo={r.nome} href={r.href} />)}
+            <div className="mi-coluna mi-direita" role="menu" aria-label="Redes e aplicativos">
+              <button type="button" role="menuitem" className="mi-linha mi-recente" onClick={() => setNivel("redes")}>
+                <span className="mi-icone">{imgRede(redes[0])}</span>
+                <span className="mi-texto"><strong>Minhas redes</strong></span>
+                <i aria-hidden="true">▸</i>
+              </button>
+              <Divisor />
+              {item("player", "player", "Reprodutor de mídia")}
+              {item("minas", "campo-minado", "Campo Minado")}
+              {item("paint", "paint", "Paint")}
+              {item("prompt", "prompt", "Prompt de Comando")}
             </div>
-          </>
+          </div>
         )}
       </div>
-      <button type="button" className={`mi-todos ${todos ? "is-voltar" : ""}`} onClick={() => setTodos(!todos)}>
-        <span>{todos ? "Voltar" : "Todos os programas"}</span>
+      <button type="button" className={`mi-todos ${nivel !== "inicio" ? "is-voltar" : ""}`} onClick={() => setNivel(nivel === "inicio" ? "programas" : "inicio")}>
+        <span>{nivel !== "inicio" ? "Voltar" : "Todos os programas"}</span>
         <SetaVerde />
       </button>
       <Rodape aoFazerLogoff={aoFazerLogoff} aoSair={aoSair} />

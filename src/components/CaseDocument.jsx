@@ -8,9 +8,13 @@ import AnimaeComunidadeDemo from "./AnimaeComunidadeDemo.jsx";
 import EsportesDemo from "./EsportesDemo.jsx";
 import AtletasDemo from "./AtletasDemo.jsx";
 import PrototypeModal, { prototypeEmbedUrl } from "./PrototypeModal.jsx";
-import { nextCaseStudy, projectLinkAction } from "../data/caseStudies.js";
+import { nextCaseStudy, previousCaseStudy, projectLinkAction } from "../data/caseStudies.js";
 import { useMediaQuery } from "../lib/useEhMobile.js";
+import { useRevelar } from "../hooks/useRevelar.js";
 import { applySeo, pageFor } from "../data/seo.js";
+
+// Nenhum texto termina com uma palavra sozinha: as duas últimas andam juntas.
+const semViuva = (texto) => texto.replace(/ (\S{1,16})$/, (_, fim) => "\u00a0" + fim.replaceAll("-", "\u2011"));
 
 // Botões do topo: protótipo e case completo. Mesmo .xp-button (azul com ▸) em todo o case.
 export function CaseLinks({ links, projectTitle = "projeto", prototypePending = false, screens = [] }) {
@@ -90,7 +94,7 @@ export function Shot({ media, phone }) {
   const Vitrine = VITRINES[media.demo];
   if (Vitrine && animar) return <figure className="case-media is-wide"><Vitrine alt={media.alt} /></figure>;
   return <figure className={`case-media ${phone ? "is-phone" : "is-wide"}`}>
-    <div className={phone ? "case-device" : `case-shot${media.recorte ? " is-recorte" : ""}`}>
+    <div className={phone ? "case-device" : `case-shot${media.recorte ? " is-recorte" : ""}${media.foco ? " is-foco" : ""}`} style={media.foco ? { "--foco": media.foco } : undefined}>
       <span className={phone ? "case-device-screen" : "case-image"}><img src={media.src} alt={media.alt} width={media.width} height={media.height} loading="eager" decoding="async" /></span>
     </div>
   </figure>;
@@ -114,7 +118,12 @@ function VideosLoja({ items, label }) {
 
 // Containers de imagem: wide (1), pair (2), trio (3) e mosaic (1 grande + linhas de até 3).
 export function Frame({ layout, items, phone, label }) {
+  const compacto = useMediaQuery("(max-width: 760px)");
   if (!items.length) return null;
+  // No celular, a tela larga de computador dá lugar à mesma página vista no celular.
+  if (compacto && items.every((m) => m.mobile)) return <div className="case-frame is-pair" role="group" aria-label={label}>
+    {items.map(({ mobile }) => <Shot key={mobile.src} media={mobile} phone />)}
+  </div>;
   if (layout === "mosaic") {
     const [lead, ...rest] = items;
     const rows = [];
@@ -185,7 +194,7 @@ function Stage({ number, label, title, id, children }) {
 
 
 function Rich({ text }) {
-  return text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+  return semViuva(text).split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 }
 
 function Blocks({ blocks }) {
@@ -193,17 +202,17 @@ function Blocks({ blocks }) {
     switch (b.type) {
       case "h3": return <h3 key={i}>{b.text}</h3>;
       case "p": return <p key={i}><Rich text={b.text} /></p>;
-      case "ul": return <ul key={i} className="case-copy-list">{b.items.map((t) => <li key={t}>{t}</li>)}</ul>;
+      case "ul": return <ul key={i} className="case-copy-list">{b.items.map((t) => <li key={t}>{semViuva(t)}</li>)}</ul>;
       case "trio": return <div key={i}>
         <Frame layout="trio" items={b.images} phone label={b.label} />
       </div>;
       case "larga": return <Frame key={i} layout="wide" items={b.images} phone={false} label={b.images[0].alt} />;
-      case "listas": return <div key={i} className="case-lists">{b.items.map(([titulo, itens]) => <section key={titulo}><h3>{titulo}</h3><ul className="case-copy-list">{itens.map((t) => <li key={t}>{t}</li>)}</ul></section>)}</div>;
+      case "listas": return <div key={i} className="case-lists">{b.items.map(([titulo, itens]) => <section key={titulo}><h3>{titulo}</h3><ul className="case-copy-list">{itens.map((t) => <li key={t}>{semViuva(t)}</li>)}</ul></section>)}</div>;
       case "journey": return <div key={i} className="case-journeys"><div className="case-journey"><ol>{b.items.map((t, n) => <li key={t}><span className="case-journey-step" aria-hidden="true">{String(n + 1).padStart(2, "0")}</span><span>{t}</span></li>)}</ol></div></div>;
       case "ol": return <ol key={i} className="case-copy-list is-ordered">{b.items.map((t) => <li key={t}>{t}</li>)}</ol>;
       case "numeros": return <ul key={i} className="case-numeros" aria-label="Números do projeto">{b.items.map(([k, v]) => <li key={k}><strong>{k}</strong><span>{v}</span></li>)}</ul>;
-      case "facts": return <dl key={i} className="case-research-facts">{b.items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
-      case "kpis": return <ul key={i} className="case-kpis" aria-label="Métricas propostas, ainda sem resultados publicados">{b.items.map(([k, v]) => <li key={k}><span className="case-kpi-status">A medir</span><strong>{k}</strong><span>{v}</span></li>)}</ul>;
+      case "facts": return <dl key={i} className="case-research-facts">{b.items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{semViuva(v)}</dd></div>)}</dl>;
+      case "kpis": return <ul key={i} className="case-kpis" aria-label="Métricas propostas, ainda sem resultados publicados">{b.items.map(([k, v]) => <li key={k}><span className="case-kpi-status">A medir</span><strong>{k}</strong><span>{semViuva(v)}</span></li>)}</ul>;
       default: return null;
     }
   });
@@ -250,12 +259,24 @@ function EditorialSection({ number, section, caseId }) {
   </section>;
 }
 
+// Rodapé: um passo para cada lado. "Ver todos os projetos" só aparece onde não há mais vizinho.
+function CaseRodape({ id, onNavigate }) {
+  const ir = (href) => ({ href, onClick: (e) => projectLinkAction(e, onNavigate, href) });
+  const anterior = previousCaseStudy(id);
+  const proximo = nextCaseStudy(id);
+  return <footer className="case-document-footer">
+    <a className="xp-button xp-button--back" {...ir(anterior ? `/cases/${anterior.id}` : "/#cases")}><ChevronLeft size={16} aria-hidden="true" />{anterior ? `Anterior: ${anterior.title}` : "Ver todos os projetos"}</a>
+    {proximo ? <a className="xp-button" {...ir(`/cases/${proximo.id}`)}>Próximo: {proximo.title}</a>
+      : anterior && <a className="xp-button" {...ir("/#cases")}>Ver todos os projetos</a>}
+  </footer>;
+}
+
 function EditorialCase({ project, onNavigate }) {
   const c = project.editorial;
   const numbers = c.sections.map((s, i) => (s.semNumero ? null : c.sections.slice(0, i + 1).filter((x) => !x.semNumero).length));
   const title = useRef(null);
   const root = useRef(null);
-  const next = nextCaseStudy(project.id);
+  useRevelar(root, project.id);
   const tourScreens = project.modules.flatMap((m) => (m.images || []).map((img) => ({ ...img, label: m.title }))).filter((m, i, all) => all.findIndex((x) => x.src === m.src) === i);
   useEffect(() => {
     applySeo(pageFor(`/cases/${project.id}`));
@@ -266,8 +287,8 @@ function EditorialCase({ project, onNavigate }) {
     <header className="case-document-header">
       <ul className="case-tags" aria-label="Categorias do projeto">{c.tags.map((t) => <li key={t}>{t}</li>)}</ul>
       <h1 ref={title} tabIndex={-1}>{c.h1}</h1>
-      <p className="case-document-question">{c.tagline}</p>
-      <p className="case-document-intro">{c.intro}</p>
+      <p className="case-document-question">{semViuva(c.tagline)}</p>
+      <p className="case-document-intro">{semViuva(c.intro)}</p>
       <CaseLinks links={project.links} projectTitle={project.title} screens={tourScreens} />
     </header>
 
@@ -282,17 +303,14 @@ function EditorialCase({ project, onNavigate }) {
 
     {c.sections.map((section, i) => <EditorialSection key={section.id} number={numbers[i]} section={section} caseId={project.id} />)}
 
-    <footer className="case-document-footer">
-      <a className="xp-button xp-button--back" href="/#cases" onClick={(e) => projectLinkAction(e, onNavigate, "/#cases")}><ChevronLeft size={16} aria-hidden="true" />Meus projetos</a>
-      {next && <a className="xp-button" href={`/cases/${next.id}`} onClick={(e) => projectLinkAction(e, onNavigate, `/cases/${next.id}`)}>Próximo: {next.title}</a>}
-    </footer>
+    <CaseRodape id={project.id} onNavigate={onNavigate} />
   </article>;
 }
 
 function LegacyCase({ project, onNavigate }) {
   const title = useRef(null);
   const root = useRef(null);
-  const next = nextCaseStudy(project.id);
+  useRevelar(root, project.id);
   const id = (section) => `case-${project.id}-${section}`;
   const phones = project.cover.type === "phone";
   const pool = [...project.modules.flatMap((m) => [...m.images, ...(m.flow || []).flatMap((r) => r.items)]), ...(project.gallery || []), project.cover];
@@ -379,10 +397,7 @@ function LegacyCase({ project, onNavigate }) {
       </li>)}</ul>
     </Stage>
 
-    <footer className="case-document-footer">
-      <a className="xp-button xp-button--back" href="/#cases" onClick={(e) => projectLinkAction(e, onNavigate, "/#cases")}><ChevronLeft size={16} aria-hidden="true" />Meus projetos</a>
-      {next && <a className="xp-button" href={`/cases/${next.id}`} onClick={(e) => projectLinkAction(e, onNavigate, `/cases/${next.id}`)}>Próximo: {next.title}</a>}
-    </footer>
+    <CaseRodape id={project.id} onNavigate={onNavigate} />
   </article>;
 }
 
