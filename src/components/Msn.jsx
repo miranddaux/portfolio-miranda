@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BOAS_VINDAS, SUGESTOES, responder } from "../data/bot.js";
 import { EMOTICONS, partesComEmoticons } from "../data/emoticons.js";
@@ -6,6 +6,7 @@ import { CONTATO } from "../data/perfil.js";
 import SocialLink from "./SocialLink.jsx";
 import MsnBanner from "./MsnBanner.jsx";
 import { REDES_PRINCIPAIS } from "../data/social.js";
+import { semViuva } from "../lib/semViuva.js";
 import { prepararSomMensagem, somChamar, somEnviar, somMensagem } from "../lib/sons";
 
 export const NOME_BOT = "Thiago Bot";
@@ -53,7 +54,7 @@ function TextoContato({ texto }) {
     if (i % 2 === 0) return parte;
     const mail = parte.includes('@');
     const href = mail ? `mailto:${CONTATO.email}` : parte.toLowerCase().includes('linkedin') ? CONTATO.linkedin : CONTATO.whatsapp;
-    return <a key={i} href={href} target={mail ? undefined : '_blank'} rel={mail ? undefined : 'noopener noreferrer'}>{parte}</a>;
+    return <a key={i} href={href} target={mail ? undefined : '_blank'} rel={mail ? undefined : 'noopener noreferrer'}>{parte.split(/(?<=@|[a-z]\/)/i).map((p, n) => <Fragment key={n}>{n > 0 && <wbr />}{p}</Fragment>)}</a>;
   });
 }
 
@@ -190,7 +191,7 @@ export function MsnContatos({ aoConversar }) {
 
       <div className="msn-meio">
         <a className="msn-adicionar" href={CONTATO.linkedin} target="_blank" rel="noreferrer" title="Adicionar o Thiago no LinkedIn">
-          <span aria-hidden="true" className="msn-mais">+</span> <span className="msn-adicionar-texto">Adicionar um contato</span>
+          <span aria-hidden="true" className="msn-mais" /> <span className="msn-adicionar-texto">Adicionar um contato</span>
         </a>
         <div className="msn-busca">
           <label className="sr-only" htmlFor="msn-busca">Procurar um contato</label>
@@ -210,7 +211,6 @@ export function MsnContatos({ aoConversar }) {
                       <>
                         <Boneco online={c.online} ocupado={c.ocupado} ausente={c.ausente} />
                         <strong>{c.nome}</strong>
-                        {c.bot && <span className="msn-conversar" aria-hidden="true">Conversar</span>}
                         {(c.ocupado || c.ausente || c.status) && (
                           <span className="msn-st">
                             {(c.ocupado || c.ausente) && ` (${c.ocupado ? "Ocupado" : "Ausente"})`}
@@ -415,7 +415,7 @@ export function MsnConversa({ aoAbrir, aoNavegar, ativa, aoChamar, aoFechar }) {
                 <div key={i} className={`msn-msg ${m.de === "bot" ? "is-bot" : "is-voce"}`}>
                   {(i === 0 || msgs[i - 1].de !== m.de) && <p className="msn-diz">{m.de === "bot" ? `${NOME_BOT} diz:` : "Você diz:"}</p>}
                   <p className="msn-texto">
-                    <ComEmoticons texto={m.texto} />
+                    <ComEmoticons texto={semViuva(m.texto)} />
                   </p>
                   {m.sugestoes && (
                     <p className="msn-links">

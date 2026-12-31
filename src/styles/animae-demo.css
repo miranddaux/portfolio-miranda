@@ -204,7 +204,7 @@
 .ah-header { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: flex-end; justify-content: space-between; box-sizing: border-box; height: 112px; padding: 0 20px 12px; border-radius: 0 0 20px 20px; background: var(--n100); }
 .ah-logo { display: block; width: 144px; height: 41px; }
 .ah-icons { display: inline-flex; gap: 16px; align-items: center; height: 44px; color: var(--n0); }
-.ah-scroll { position: absolute; top: 0; left: 0; right: 0; padding-top: 112px; padding-bottom: 126px; transition: transform 2.4s cubic-bezier(0.65, 0, 0.35, 1); }
+.ah-scroll { isolation: isolate; position: absolute; top: 0; left: 0; right: 0; padding-top: 112px; padding-bottom: 126px; transition: transform 2.4s cubic-bezier(0.65, 0, 0.35, 1); }
 .ah-scroll.is-rolou { transform: translateY(-560px); }
 .ah-hero { position: relative; height: 533px; border-radius: 0 0 40px 40px; background: var(--n100); overflow: hidden; }
 .ah-slides { position: relative; height: 421px; }
@@ -285,7 +285,7 @@
 @media (prefers-reduced-motion: reduce) { .ah-scroll, .ah-slide, .ah-add, .ah-add-a, .ah-add-b, .ah-dots span, .ah-check path { transition: none; } .ah-add.is-on { animation: none; } .ah-ring.is-live { animation: none; } }
 
 /* ---- Feed > Amigos: layout do Figma "Feed · Redesenho" ---- */
-.fd-scroll { position: absolute; top: 0; left: 0; right: 0; padding: 84px 20px 126px; transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1); }
+.fd-scroll { isolation: isolate; position: absolute; top: 0; left: 0; right: 0; padding: 84px 20px 126px; transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1); }
 .fd-scroll.is-rolou { transform: translateY(-520px); }
 .fd-topo { display: flex; flex-direction: column; gap: 32px; }
 .fd-h1 { margin: 0; font: 700 28px/42px "Inter", system-ui, sans-serif; color: var(--n10); }

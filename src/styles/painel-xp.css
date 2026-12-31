@@ -1043,7 +1043,12 @@ body:has(.balao, .msn-aviso) .aviso-tela-cheia {
     grid-template-columns: 1fr;
     gap: 0;
   }
+  /* Em janela estreita o período ocupa a própria linha, sem quebrar no meio. */
+  .painel-exp-sep { display: none; }
+  .painel-exp-periodo { display: block; }
 }
+.painel-titulo, .painel-subtitulo, .painel-exp-item h4, .painel-linhas strong, .painel-linhas div > span { text-wrap: balance; }
+.painel-exp-item p, .painel-texto p, .painel-nota { text-wrap: pretty; }
 
 /* Janela "Meu currículo" */
 .cv-janela {
@@ -1095,23 +1100,27 @@ a.painel-botao {
 }
 .cv-linguas {
   display: flex;
-  gap: 4px;
-  padding-right: 16px;
+  padding: 0 8px;
 }
 .cv-linguas button {
+  min-width: 40px;
+  height: 32px;
   padding: 0 8px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  background: none;
+  border: 1px solid #7f9db9;
+  background: linear-gradient(#fff, #ece9d8);
   color: #1a1a1a;
   font: inherit;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 24px;
   cursor: pointer;
 }
+.cv-linguas button:first-child { border-radius: 4px 0 0 4px; }
+.cv-linguas button:last-child { margin-left: -1px; border-radius: 0 4px 4px 0; }
+.cv-linguas button:focus-visible { outline: 2px solid #002697; outline-offset: 2px; }
 .cv-linguas button[aria-pressed="true"] {
-  border-color: #7f9db9;
-  background: #fff;
+  border-color: #002697;
+  background: #1f5fc4;
+  color: #fff;
   font-weight: 700;
 }
 @container janela (max-width: 600px) {

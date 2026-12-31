@@ -19,7 +19,7 @@ import DoomGameWindow from "../components/DoomGameWindow.jsx";
 import AvisoSoDesktop from "../components/apps/AvisoSoDesktop.jsx";
 import { useEhMobile, useMediaQuery } from "../lib/useEhMobile.js";
 import PainelSobre from "../components/PainelSobre";
-import JanelaCurriculo, { CURRICULOS } from "../components/JanelaCurriculo";
+import JanelaCurriculo from "../components/JanelaCurriculo";
 import { MsnAviso, MsnContatos, MsnConversa } from "../components/Msn";
 import JanelaEmail from "../components/JanelaEmail";
 import ProjectsExplorer, { ProjectsToolbar } from "../components/ProjectsExplorer.jsx";
@@ -288,20 +288,10 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
                     : app.id === "case" ? project?.aviso ? "" : "Case de Product Design · Thiago Miranda" : undefined
               }
               statusDireita={
-                app.id === "curriculo" ? (
-                  <span className="cv-linguas" role="group" aria-label="Idioma do currículo">
-                    {Object.entries(CURRICULOS).map(([k, c]) => (
-                      <button key={k} type="button" aria-pressed={linguaCv === k} onClick={() => setLinguaCv(k)}>
-                        {c.rotulo}
-                      </button>
-                    ))}
-                  </span>
-                ) : (
                 <span className="janela-xp-status-dir">
                   <img src={app.janelaIcone} alt="" width="16" height="16" />
                   {app.name}
                 </span>
-                )
               }
             >
               {app.id === "msn" && <MsnContatos aoConversar={() => open("msnchat")} />}
@@ -318,7 +308,7 @@ export default function XPDesktop({ setMode, onShowWelcome, project, onNavigate 
                 />
               )}
               {app.id === "curriculo" && (
-                <JanelaCurriculo lingua={linguaCv} aoContato={() => abrir("contato")} />
+                <JanelaCurriculo lingua={linguaCv} aoTrocarLingua={setLinguaCv} aoContato={() => abrir("contato")} />
               )}
               {app.id === "sobre" && <PainelSobre aoAbrir={open} onNavigate={onNavigate} abaPedida={abaPedida} />}
               {app.id === "cases" && <ProjectsExplorer onNavigate={onNavigate} />}

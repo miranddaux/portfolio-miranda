@@ -232,6 +232,7 @@
 /* Todos os blocos de texto têm a mesma largura e nunca terminam com uma palavra sozinha */
 .case-note, .case-journeys, .case-research-facts, .case-kpis, .case-decisions { width: 100%; max-width: none; }
 .case-document p, .case-document dd, .case-document li { text-wrap: pretty; }
+.case-document .case-document-question { text-wrap: balance; }
 .case-document h1, .case-document h2, .case-document h3, .case-document h4 { text-wrap: balance; }
 .case-story-text { max-width: 416px; }
 

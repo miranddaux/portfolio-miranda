@@ -7,6 +7,7 @@ import AnimaePerfilDemo from "./AnimaePerfilDemo.jsx";
 import AnimaeComunidadeDemo from "./AnimaeComunidadeDemo.jsx";
 import EsportesDemo from "./EsportesDemo.jsx";
 import AtletasDemo from "./AtletasDemo.jsx";
+import { semViuva } from "../lib/semViuva.js";
 import PrototypeModal, { prototypeEmbedUrl } from "./PrototypeModal.jsx";
 import { nextCaseStudy, previousCaseStudy, projectLinkAction } from "../data/caseStudies.js";
 import { useMediaQuery } from "../lib/useEhMobile.js";
@@ -14,7 +15,6 @@ import { useRevelar } from "../hooks/useRevelar.js";
 import { applySeo, pageFor } from "../data/seo.js";
 
 // Nenhum texto termina com uma palavra sozinha: as duas últimas andam juntas.
-const semViuva = (texto) => texto.replace(/ (\S{1,16})$/, (_, fim) => "\u00a0" + fim.replaceAll("-", "\u2011"));
 
 // Botões do topo: protótipo e case completo. Mesmo .xp-button (azul com ▸) em todo o case.
 export function CaseLinks({ links, projectTitle = "projeto", prototypePending = false, screens = [] }) {

@@ -44,7 +44,7 @@ function Disquete() {
 }
 
 // Conteúdo da janela "Meu currículo": visualizador de página com zoom e arrastar.
-export default function JanelaCurriculo({ lingua, aoContato }) {
+export default function JanelaCurriculo({ lingua, aoTrocarLingua, aoContato }) {
   const [zoom, setZoom] = useState(false);
   const area = useRef(null);
   const arrasto = useRef(null);
@@ -106,6 +106,12 @@ export default function JanelaCurriculo({ lingua, aoContato }) {
             <Disquete />
             <span>Salvar</span>
           </a>
+          <span className="painel-sep alto" aria-hidden="true" />
+          <span className="cv-linguas" role="group" aria-label="Idioma do currículo">
+            {Object.entries(CURRICULOS).map(([k, c]) => (
+              <button key={k} type="button" aria-pressed={lingua === k} aria-label={c.rotulo} title={c.rotulo} onClick={() => aoTrocarLingua(k)}>{k.toUpperCase()}</button>
+            ))}
+          </span>
           <span className="painel-sep alto" aria-hidden="true" />
           <button type="button" className="painel-botao" disabled title="Indisponível">
             <img src="/assets/xp/painel/impressoras.png" alt="" width="24" height="24" draggable="false" />
