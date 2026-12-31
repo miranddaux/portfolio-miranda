@@ -82,7 +82,11 @@
 .contato-saudade { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .contato-saudade .painel-rede { width: 112px; height: var(--space-5); }
 @media (max-width: 760px) {
-  .contato-lista.is-redes .contato-item { flex-direction: column; min-height: var(--space-9); padding-inline: var(--space-1); }
+  .contato-lista.is-redes .contato-item { padding-inline: 0; }
+}
+/* Telas muito estreitas: ícone menor para os três nomes caberem na mesma linha. */
+@media (max-width: 359px) {
+  .contato-lista.is-redes img { width: var(--space-2); height: var(--space-2); }
 }
 /* Reage à largura da janela, inclusive quando o visitante a redimensiona. */
 .msn-atalhos {
