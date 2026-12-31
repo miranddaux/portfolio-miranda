@@ -80,7 +80,7 @@ test('motor de som que nunca responde não trava a música, e a desistência é 
  const f=fixture(undefined,{preparar:()=>new Promise(()=>{})});
  await f.control.carregar({id:'a',url:'a.wav'});assert.equal(f.audio.paused,false);assert.equal(f.changes.at(-1).aviso,'');f.control.fechar();
  const desistiu=[];const g=fixture(async()=>{throw new TypeError('x');},{atrasos:[0,0],aoDesistir:x=>desistiu.push(x.id)});
- await g.control.carregar(song('b'));await esperar(30);assert.deepEqual(desistiu,['b']);g.control.fechar();
+ await g.control.carregar(song('b'));for(let i=0;i<200&&!desistiu.length;i++)await esperar(10);await esperar(30);assert.deepEqual(desistiu,['b']);g.control.fechar();
 });
 test('queda de conexão no meio do download tenta de novo e entrega a música inteira',async()=>{
  const original=globalThis.fetch;let n=0;

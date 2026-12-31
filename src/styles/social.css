@@ -68,24 +68,25 @@
 .painel-social-lista .social-link {
   width: 100%;
 }
-/* Aba Contato: falar direto primeiro (dois botões), redes depois (lista). */
+/* Aba Contato: título forte, falar direto primeiro (dois botões), redes depois (três lado a lado). */
+.painel-titulo.is-contato { padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-blue-300); font-size: var(--text-24); line-height: var(--space-4); }
 .painel-contato .painel-subtitulo { margin: var(--space-3) 0 var(--space-1); }
 .painel-contato .painel-subtitulo:first-child { margin-top: 0; }
 .contato-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); max-width: 720px; margin: 0; padding: 0; list-style: none; }
 .contato-lista.is-direto { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.painel-contato .contato-item { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--space-7); padding: var(--space-1) var(--space-2); border: 1px solid var(--color-blue-200); border-radius: 8px; background: linear-gradient(var(--color-neutral-50), var(--color-blue-100)); box-shadow: inset 0 1px 0 var(--color-neutral-50); color: var(--color-blue-900); font-family: var(--font-ui); text-align: left; text-decoration: none; cursor: pointer; }
+.painel-contato .contato-item { display: flex; align-items: center; justify-content: center; gap: var(--space-1); width: 100%; min-height: var(--space-6); padding: var(--space-1) var(--space-2); border: 1px solid var(--color-blue-200); border-radius: 8px; background: linear-gradient(var(--color-neutral-50), var(--color-blue-100)); box-shadow: inset 0 1px 0 var(--color-neutral-50); color: var(--color-blue-900); font-family: var(--font-ui); text-align: center; text-decoration: none; cursor: pointer; }
 .contato-item img { flex: none; width: var(--space-3); height: var(--space-3); object-fit: contain; }
-.contato-item > span { display: grid; flex: 1; min-width: 0; }
 .contato-item strong { font-size: var(--text-14); line-height: var(--space-3); }
-.contato-item small { color: var(--color-neutral-600); font-size: var(--text-12); line-height: var(--space-2); }
-.contato-item > svg { flex: none; color: var(--color-blue-700); }
 .contato-item:is(:hover, :focus-visible) { border-color: var(--color-blue-400); background: var(--color-neutral-50); }
 .contato-item:focus-visible { outline: 2px solid var(--color-blue-900); outline-offset: 2px; }
 .contato-saudade { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .contato-saudade .painel-rede { width: 112px; height: var(--space-5); }
 @media (max-width: 760px) {
-  .contato-lista { grid-template-columns: minmax(0, 1fr); }
-  .contato-lista.is-direto .contato-item { gap: var(--space-1); padding-inline: var(--space-1); }
+  .contato-lista.is-redes .contato-item { padding-inline: 0; }
+}
+/* Telas muito estreitas: ícone menor para os três nomes caberem na mesma linha. */
+@media (max-width: 359px) {
+  .contato-lista.is-redes img { width: var(--space-2); height: var(--space-2); }
 }
 /* Reage à largura da janela, inclusive quando o visitante a redimensiona. */
 .msn-atalhos {

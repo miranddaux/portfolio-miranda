@@ -84,9 +84,11 @@
   }
   /* Avançar e Acima saem: no celular a navegação é Voltar, Buscar e Projetos */
   .painel-ferramentas > button:nth-of-type(2),
-  .painel-ferramentas > button:nth-of-type(3) {
+  .painel-ferramentas > button:nth-of-type(3),
+  .cv-janela .painel-sep {
     display: none;
   }
+  .cv-janela .painel-ferramentas { padding-block: 8px; }
 
   /* --- Abas do perfil: rolagem horizontal com pista visível --- */
   .painel-abas {
@@ -511,25 +513,25 @@
   .msn-adicionar-texto, .msn-atalhos .social-link__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .msn-meio { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; margin: 0; border: 0; }
   .msn-busca { grid-area: 1 / 1; padding: 8px 0 8px 16px; }
-  .msn-busca input { height: 40px; border-radius: 4px; font-size: var(--text-16); }
+  .msn-busca input { display: block; height: 40px; padding: 0 16px; border-radius: 4px; appearance: none; font-size: var(--text-16); line-height: 24px; }
   .msn-adicionar { grid-area: 1 / 2; place-content: center; width: 40px; height: 40px; margin: 8px 16px 8px 8px; padding: 0; overflow: hidden; border: 1px solid #a5b9d6; border-radius: 4px; }
-  .msn-mais { width: 24px; height: 24px; font-size: var(--text-24); }
+  .msn-mais { width: 24px; height: 24px; }
+  .msn-mais::before { width: 16px; height: 16px; }
   .msn-lista { grid-column: 1 / -1; padding: 0 0 8px; }
   .msn-lista ul { padding: 0; }
   .msn-grupo { width: 100%; height: 40px; gap: 8px; padding: 0 16px; background: #eef4fb; font-size: var(--text-14); }
-  .msn-contato { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 16px; min-height: 56px; padding: 8px 16px; border: 0; border-bottom: 1px solid #e3ecf6; border-radius: 0; }
+  .msn-contato { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 16px; min-height: 56px; padding: 8px 16px; border: 0; border-bottom: 1px solid #e3ecf6; border-radius: 0; }
   .msn-contato .msn-boneco { grid-row: 1 / span 2; align-self: center; }
   .msn-contato .msn-boneco img { width: 24px; height: 24px; }
   .msn-contato strong { overflow: hidden; font-size: var(--text-14); font-weight: 600; line-height: 24px; text-overflow: ellipsis; }
   .msn-contato .msn-st { grid-column: 2; grid-row: 2; color: #5b6878; font-size: var(--text-12); line-height: 16px; }
-  .msn-contato.is-bot { background: #e6effc; }
-  .msn-contato .msn-conversar { display: block; grid-column: 3; grid-row: 1 / span 2; align-self: center; padding: 0 16px; border-radius: 4px; background: #1f5fc4; color: #fff; font-size: var(--text-14); line-height: 32px; }
+  .msn-contato.is-bot { background: #edf4fd; }
   .msn-rodape { padding: 8px; border-top: 1px solid #b8cfe8; background: #e3eefa; }
   .msn-banner { aspect-ratio: auto; max-width: none; min-height: 48px; padding: 0; }
-  .msn-banner-moldura { grid-template-columns: 24px minmax(0, 1fr) 40px; padding: 0 8px; }
+  .msn-banner-moldura { grid-template-columns: 24px minmax(0, 1fr) 24px; padding: 0 8px; }
   .msn-banner-texto { font-size: var(--text-14); line-height: 16px; }
   .msn-banner-windows { width: 24px; height: 24px; }
-  .msn-banner-pessoas { width: 40px; height: 40px; }
+  .msn-banner-pessoas { width: 24px; height: 24px; }
 
   /* Conversa: cabeçalho único, mensagens em balões e escrita em uma linha */
   .msn-cab { align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid #b9d2ec; }
@@ -547,9 +549,11 @@
   .msn-msg .msn-texto { max-width: min(88%, 480px); padding: 8px 16px; border: 1px solid #c7d9ee; border-radius: 0 8px 8px 8px; background: #fff; font-size: var(--text-16); line-height: 24px; text-wrap: pretty; }
   .msn-msg.is-voce { justify-items: end; }
   .msn-msg.is-voce .msn-texto { border-color: #9fc0ec; border-radius: 8px 0 8px 8px; background: #dceafd; }
-  .msn-msg .msn-links { gap: 8px; margin-top: 8px !important; }
+  .msn-msg .msn-links { gap: 8px; margin-top: 16px !important; }
   .msn-msg :is(.msn-links button, .msn-acao) { display: inline-flex; align-items: center; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid #7fa6dc; border-radius: 4px; background: linear-gradient(#fff, #e6effc); color: #0b4aa8; font-size: var(--text-14); line-height: 24px; text-decoration: none; }
-  .msn-msg .msn-acao { margin: 8px 8px 0 0; line-height: 24px; }
+  .msn-msg .msn-texto ~ .msn-acao { margin-top: 16px; }
+  .msn-msg .msn-acao ~ .msn-acao.msn-acao { margin-top: 8px; }
+  .msn-msg .msn-acao.msn-acao:last-child { margin-bottom: 8px; }
   .msn-form textarea::placeholder { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .msn-escrever { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border: 0; border-top: 1px solid #b5cde6; border-radius: 0; background: #e3eefa; }
   .msn-formatar { position: static; padding: 0; border: 0; background: none; }

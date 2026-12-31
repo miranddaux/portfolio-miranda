@@ -9,7 +9,8 @@ export function useRevelar(raiz, chave) {
     // Sem suporte ou com movimento reduzido, tudo já nasce visível.
     if (!el || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     // O que já está na tela ao abrir aparece na hora, sem animação.
-    const alvos = [...el.querySelectorAll(ALVOS)].filter((alvo) => alvo.getBoundingClientRect().top > innerHeight);
+    // Telas animadas ficam de fora: já têm movimento próprio.
+    const alvos = [...el.querySelectorAll(ALVOS)].filter((alvo) => alvo.getBoundingClientRect().top > innerHeight && !alvo.querySelector(".has-demo, .atletas, .esportes"));
     const mostrar = (alvo) => { alvo.dataset.revelar = "visivel"; io.unobserve(alvo); };
     const io = new IntersectionObserver((entradas) => entradas.forEach((e) => {
       // Rolagem muito rápida: o que já ficou para trás também aparece.

@@ -4,7 +4,7 @@ import FotoXP from "./FotoXP.jsx";
 import SocialLink from "./SocialLink.jsx";
 import ResultadosPerfil from "./ResultadosPerfil.jsx";
 import { ABAS_PERFIL as ABAS, abaVizinha, buscarNoPerfil } from "../data/perfilSearch.js";
-import { ChevronRight } from "lucide-react";
+import { semViuva } from "../lib/semViuva.js";
 import { REDES_PRINCIPAIS, REDES_SOCIAIS } from "../data/social.js";
 import { ADICIONAL, CERTIFICACOES, CONTATO, DESENVOLVIMENTO, EDUCACAO, EXPERIENCIAS, FERRAMENTAS, HABILIDADES, LINGUAS } from "../data/perfil.js";
 
@@ -34,9 +34,9 @@ function ListaExp({ itens, prefixo }) {
         <article key={x.cargo + x.empresa} className="painel-exp-item" id={`perfil-${prefixo}-${i}`} tabIndex={-1}>
           <h4>{x.cargo}</h4>
           <p className="painel-exp-meta">
-            {x.empresa} · {x.periodo}
+            {x.empresa}<span className="painel-exp-sep"> · </span><span className="painel-exp-periodo">{x.periodo}</span>
           </p>
-          <p>{x.texto}</p>
+          <p>{semViuva(x.texto)}</p>
         </article>
       ))}
     </div>
@@ -263,7 +263,7 @@ export default function PainelSobre({ aoAbrir, onNavigate, abaPedida }) {
           <div className={`painel-rolagem ${aba === "projetos" && !buscando ? "is-projects" : ""}`} ref={rolagemRef}>
             <div className="painel-limite" id="painel-conteudo" role="tabpanel" aria-labelledby={buscando ? "perfil-resultados-titulo" : `aba-${aba}`}>
               {buscando ? <ResultadosPerfil consulta={consulta} resultados={resultados} aoSelecionar={selecionarResultado} /> : <>
-              {aba !== "projetos" && <h3 className="painel-titulo">{atual.endereco}</h3>}
+              {aba !== "projetos" && <h3 className={`painel-titulo ${aba === "contato" && !buscando ? "is-contato" : ""}`}>{atual.endereco}</h3>}
 
               {aba === "sobre" && (
                 <div className="painel-cartao painel-perfil" id="perfil-sobre" tabIndex={-1}>
@@ -333,15 +333,14 @@ export default function PainelSobre({ aoAbrir, onNavigate, abaPedida }) {
   );
 }
 
-function ItemContato({ rede, legenda, onClick }) {
+function ItemContato({ rede, onClick }) {
   const { nome, href, icone } = REDES_SOCIAIS[rede];
   const Tag = onClick ? "button" : "a";
   return (
     <li>
       <Tag className="contato-item" {...(onClick ? { type: "button", onClick } : { href, target: "_blank", rel: "noopener noreferrer" })}>
         <img src={icone} alt="" width="24" height="24" draggable="false" />
-        <span><strong>{nome}</strong><small>{legenda}</small></span>
-        <ChevronRight size={16} aria-hidden="true" />
+        <strong>{nome}</strong>
         {!onClick && <span className="sr-only"> (abre em nova aba)</span>}
       </Tag>
     </li>
@@ -353,14 +352,14 @@ export function ContatoConteudo({ aoEscrever }) {
     <div className="painel-contato" id="perfil-contato" tabIndex={-1}>
       <h4 className="painel-subtitulo">Fale direto comigo</h4>
       <ul className="contato-lista is-direto">
-        <ItemContato rede="whatsapp" legenda="Abrir conversa" />
-        <ItemContato rede="email" legenda="Escrever agora" onClick={aoEscrever} />
+        <ItemContato rede="whatsapp" />
+        <ItemContato rede="email" onClick={aoEscrever} />
       </ul>
       <h4 className="painel-subtitulo">Minhas redes</h4>
-      <ul className="contato-lista">
-        <ItemContato rede="linkedin" legenda="Perfil profissional" />
-        <ItemContato rede="behance" legenda="Projetos publicados" />
-        <ItemContato rede="dribbble" legenda="Telas e estudos de UI" />
+      <ul className="contato-lista is-redes">
+        <ItemContato rede="linkedin" />
+        <ItemContato rede="behance" />
+        <ItemContato rede="dribbble" />
       </ul>
       <h4 className="painel-subtitulo">Adicione-me ao</h4>
       <ul className="contato-saudade">
