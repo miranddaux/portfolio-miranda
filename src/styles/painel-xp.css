@@ -759,7 +759,7 @@ body:has(.balao, .msn-aviso) .aviso-tela-cheia {
   border-bottom: 0;
 }
 
-/* Foto com carregamento de cima para baixo (estilo Windows XP) */
+/* Foto: revelação suave de cima para baixo, só depois de carregada */
 .foto-xp {
   position: relative;
   display: block;
@@ -772,46 +772,20 @@ body:has(.balao, .msn-aviso) .aviso-tela-cheia {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: foto-xp-descer 1.8s steps(12, end) var(--foto-atraso, 0ms) both;
 }
-.foto-xp::after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #fff 50%, transparent);
-  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.7);
-  content: "";
+.foto-xp:not(.is-vista, .is-pronta) img {
   opacity: 0;
-  pointer-events: none;
-  animation: foto-xp-linha 1.8s steps(12, end) var(--foto-atraso, 0ms) both;
 }
-@keyframes foto-xp-descer {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
+.foto-xp.is-pronta img {
+  animation: foto-xp-surge 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--foto-atraso, 0ms) both;
 }
-@keyframes foto-xp-linha {
-  from {
-    top: 0;
-    opacity: 1;
-  }
-  to {
-    top: calc(100% - 2px);
-    opacity: 1;
-  }
+@keyframes foto-xp-surge {
+  from { opacity: 0; clip-path: inset(0 0 60% 0); }
+  to { opacity: 1; clip-path: inset(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .foto-xp img,
-  .foto-xp::after {
+  .foto-xp.is-pronta img {
     animation: none;
-  }
-  .foto-xp::after {
-    display: none;
   }
 }
 
@@ -827,12 +801,10 @@ body:has(.balao, .msn-aviso) .aviso-tela-cheia {
 /* Subtítulos e tags (Ferramentas, Línguas, Adicione-me ao) */
 .painel-subtitulo {
   margin: 24px 12px 8px;
-  color: #0f3a9c;
-  font-size: 14px;
+  color: #1037a6;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 20px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  line-height: 24px;
 }
 .painel-tags {
   display: flex;
@@ -1252,14 +1224,6 @@ button.painel-rede {
   line-height: 16px;
 }
 
-/* Foto já carregada nesta visita: sem repetir o efeito */
-.foto-xp.is-vista img,
-.foto-xp.is-vista::after {
-  animation: none;
-}
-.foto-xp.is-vista::after {
-  display: none;
-}
 
 
 .painel-tags-sec .painel-subtitulo { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }

@@ -16,7 +16,7 @@ export const CASES = [
     status: "Produto próprio em desenvolvimento",
     decisions: [
       "Mudar o modelo de streaming para comunidade ao perceber o custo e a complexidade de licenciar um catálogo.",
-      "Organizar o produto em acompanhamento, descoberta e conexões entre pessoas.",
+      "Organizar o produto em acompanhamento, descoberta e conexões entre usuários.",
       "Criar um sistema visual consistente entre as telas de Figma e a implementação.",
     ],
     learning:

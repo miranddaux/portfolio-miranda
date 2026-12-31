@@ -22,6 +22,7 @@ import "./styles/animae-demo.css";
 import "./styles/apps-retro.css";
 import "./styles/paint.css";
 import "./styles/epocas.css";
+import "./styles/menu-contexto.css";
 import "./styles/mobile.css";
 // O YouTube recusa vídeos em páginas abertas por IP. Uma aba antiga em 127.0.0.1 passa para localhost.
 if (window.location.hostname === "127.0.0.1") window.location.hostname = "localhost";

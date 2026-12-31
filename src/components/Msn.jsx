@@ -182,8 +182,7 @@ export function MsnContatos({ aoConversar }) {
               <ComEmoticons texto="Precisa de um designer? Me chama (H)" tamanho={16} />
             </p>
             <nav className="msn-atalhos" aria-label="Redes sociais de Thiago Miranda">
-              {REDES_PRINCIPAIS.map((rede) => <SocialLink key={rede} rede={rede} />)}
-              <a className="msn-email" href={`mailto:${CONTATO.email}`}>E-mail</a>
+              {[...REDES_PRINCIPAIS, "email"].map((rede) => <SocialLink key={rede} rede={rede} />)}
             </nav>
           </div>
         </div>
@@ -191,7 +190,7 @@ export function MsnContatos({ aoConversar }) {
 
       <div className="msn-meio">
         <a className="msn-adicionar" href={CONTATO.linkedin} target="_blank" rel="noreferrer" title="Adicionar o Thiago no LinkedIn">
-          <span aria-hidden="true" className="msn-mais">+</span> Adicionar um contato
+          <span aria-hidden="true" className="msn-mais">+</span> <span className="msn-adicionar-texto">Adicionar um contato</span>
         </a>
         <div className="msn-busca">
           <label className="sr-only" htmlFor="msn-busca">Procurar um contato</label>
@@ -211,6 +210,7 @@ export function MsnContatos({ aoConversar }) {
                       <>
                         <Boneco online={c.online} ocupado={c.ocupado} ausente={c.ausente} />
                         <strong>{c.nome}</strong>
+                        {c.bot && <span className="msn-conversar" aria-hidden="true">Conversar</span>}
                         {(c.ocupado || c.ausente || c.status) && (
                           <span className="msn-st">
                             {(c.ocupado || c.ausente) && ` (${c.ocupado ? "Ocupado" : "Ausente"})`}
@@ -378,10 +378,16 @@ export function MsnConversa({ aoAbrir, aoNavegar, ativa, aoChamar, aoFechar }) {
       </div>
       <div className="msn-cab">
         <Boneco tamanho={20} />
-        <div>
+        <Moldura src={FOTO_BOT} tamanho={40} className="so-celular" />
+        <div className="msn-cab-texto">
           <strong>{NOME_BOT}</strong>
-          <span>Thiago está disponível para projetos</span>
+          <span className={digitando ? "msn-cab-status is-digitando" : "msn-cab-status"}>Thiago está disponível para projetos</span>
+          {digitando && <span className="so-celular">digitando...</span>}
         </div>
+        <span className="msn-cab-acoes so-celular">
+          <BotaoIcone img="arquivos" rotulo="Ver o currículo" onClick={arquivos} />
+          <BotaoIcone img="video" rotulo="Chamada de vídeo" onClick={chamada} />
+        </span>
       </div>
       <div className="msn-barra">
         <BotaoIcone img="convidar" rotulo="Convidar alguém para a conversa" onClick={convidar} />
@@ -491,7 +497,7 @@ export function MsnConversa({ aoAbrir, aoNavegar, ativa, aoChamar, aoFechar }) {
                 id="msn-texto"
                 ref={campo}
                 value={texto}
-                placeholder="Digite sua mensagem aqui..."
+                placeholder="Sua mensagem..."
                 onChange={(e) => setTexto(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {

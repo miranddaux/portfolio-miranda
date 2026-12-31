@@ -21,7 +21,7 @@ const STORIES = {
     folder: "Web app • Comunidade • Anime",
     roleShort: "UX, UI, design system e código com auxílio de IA",
     team: "Projeto solo",
-    period: "out/2025 — atual",
+    period: "out/2025 — out/2026",
     editorial: ANIMAE_COPY,
     tools: ["Figma", "Illustrator", "Expo", "React Native", "Supabase", "Vercel", "AniList", "Jikan"],
     status: "Produto próprio · web disponível",
@@ -196,7 +196,10 @@ const MODULES = {
 
 export const CASE_STUDIES = FEATURED_IDS.map((id) => ({ ...CASES.find((c) => c.id === id), ...STORIES[id], modules: MODULES[id] || [] }));
 export const getCaseStudy = (id) => CASE_STUDIES.find((c) => c.id === id);
-export const nextCaseStudy = (id) => (CASE_STUDIES.length > 1 ? CASE_STUDIES[(FEATURED_IDS.indexOf(id) + 1) % FEATURED_IDS.length] : null);
+// Vizinhos na ordem da lista. Sem vizinho (primeiro ou último), o case mostra "Ver todos os projetos".
+const caseVizinho = (id, passo) => (FEATURED_IDS.includes(id) ? CASE_STUDIES[FEATURED_IDS.indexOf(id) + passo] || null : null);
+export const nextCaseStudy = (id) => caseVizinho(id, 1);
+export const previousCaseStudy = (id) => caseVizinho(id, -1);
 
 export function projectLinkAction(event, navigate, href) {
   if (!navigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

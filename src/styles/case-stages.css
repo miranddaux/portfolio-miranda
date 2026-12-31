@@ -116,7 +116,7 @@
 @media (max-width: 640px) { .case-hero-shot { height: 400px; padding-inline: var(--space-2); } }
 
 /* ===== Revisão 17/11 (tarde): mais largura, overview em uma linha, histórias com imagem ===== */
-.case-document { max-width: 1280px; padding: var(--space-5); --case-measure: 832px; }
+.case-document { max-width: 1280px; padding: var(--space-5); --case-measure: 680px; }
 .editorial-case-shell { max-width: 1152px; }
 .case-document-header .case-document-actions { margin-top: var(--space-3); }
 .case-stage-kicker { align-items: center; }
@@ -386,9 +386,13 @@
 .case-story-wide .case-story-text { max-width: var(--case-measure); }
 .case-story-wide .case-story-text .case-copy-list { font-size: var(--text-16); }
 
-/* Texto corrido: 8 px entre parágrafos, igual em todos os cases. O espaço maior da etapa fica só entre blocos. */
-.case-stage-body > :is(p, h3) + p { margin-top: calc(var(--space-1) - var(--case-gap-stage)); }
+/* Texto corrido: 16 px entre parágrafos, igual em todos os cases. O espaço maior da etapa fica só entre blocos. */
+.case-stage-body > :is(p, h3) + p { margin-top: calc(var(--space-2) - var(--case-gap-stage)); }
+.case-story-text, .case-flow-text { gap: var(--space-2); }
 .theme-loja .case-story-text p { margin: 0; }
+/* Surge ao entrar na tela (useRevelar) */
+[data-revelar="espera"] { opacity: 0; translate: 0 24px; }
+[data-revelar="visivel"] { opacity: 1; translate: none; transition: opacity 0.6s ease-out, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .theme-loja .case-story-wide { gap: var(--space-4); }
 /* Números conferidos do projeto */
 .case-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: 0; margin: 0; list-style: none; }

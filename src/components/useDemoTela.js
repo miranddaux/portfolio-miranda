@@ -2,13 +2,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMediaQuery } from "../lib/useEhMobile.js";
 
 // Base das demos do ANIMAE: escala a tela de 430 px para a largura do container,
-// inicia os loops ao abrir o case e respeita a preferência de movimento reduzido.
+// inicia os loops quando a tela aparece na rolagem e respeita a preferência de movimento reduzido.
 export const DESIGN = { width: 430, height: 932 };
 
 export function useDemoTela(varEscala = "--ad-scale") {
   const root = useRef(null);
   const screen = useRef(null);
   const [paginaVisivel, setPaginaVisivel] = useState(() => document.visibilityState !== "hidden");
+  const [naTela, setNaTela] = useState(false);
   const reduzirMovimento = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useLayoutEffect(() => {
@@ -30,6 +31,16 @@ export function useDemoTela(varEscala = "--ad-scale") {
     return () => document.removeEventListener("visibilitychange", atualizar);
   }, []);
 
-  const animar = paginaVisivel && !reduzirMovimento;
+  // Começa do início assim que a tela entra na rolagem (ou o mouse chega nela) e para quando sai.
+  useEffect(() => {
+    const el = root.current;
+    const entrar = () => setNaTela(true);
+    const io = new IntersectionObserver(([e]) => setNaTela(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    el.addEventListener("pointerenter", entrar);
+    return () => { io.disconnect(); el.removeEventListener("pointerenter", entrar); };
+  }, []);
+
+  const animar = naTela && paginaVisivel && !reduzirMovimento;
   return { root, screen, animar };
 }
