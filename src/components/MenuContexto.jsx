@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { alternarTelaCheia } from "../hooks/useTelaCheia";
 
 // Menu do botão direito, no estilo do Windows XP.
@@ -55,8 +56,9 @@ export default function MenuContexto({ ponto, ordem, crt, temJanela, aoOrdenar, 
     if (ir !== undefined) { e.preventDefault(); lista[(ir + lista.length) % lista.length]?.focus(); return; }
     if (e.key === "Escape" || e.key === "Tab") { e.preventDefault(); aoFechar(); return; }
     if (e.key === "ArrowRight" && document.activeElement?.getAttribute("aria-haspopup")) {
-      e.preventDefault(); setSub(true);
-      requestAnimationFrame(() => raiz.current?.querySelector(".mc-sub button")?.focus());
+      e.preventDefault();
+      flushSync(() => setSub(true)); // a lista já existe quando a próxima tecla chega
+      raiz.current?.querySelector(".mc-sub button")?.focus();
     }
     if (e.key === "ArrowLeft" && document.activeElement?.closest(".mc-sub")) {
       e.preventDefault(); setSub(false); raiz.current.querySelector("[aria-haspopup]")?.focus();

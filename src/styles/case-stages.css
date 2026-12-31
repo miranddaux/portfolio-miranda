@@ -391,9 +391,6 @@
 .case-stage-body > :is(p, h3) + p { margin-top: calc(var(--space-2) - var(--case-gap-stage)); }
 .case-story-text, .case-flow-text { gap: var(--space-2); }
 .theme-loja .case-story-text p { margin: 0; }
-/* Surge ao entrar na tela (useRevelar) */
-[data-revelar="espera"] { opacity: 0; translate: 0 24px; }
-[data-revelar="visivel"] { opacity: 1; translate: none; transition: opacity 0.6s ease-out, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .theme-loja .case-story-wide { gap: var(--space-4); }
 /* Números conferidos do projeto */
 .case-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: 0; margin: 0; list-style: none; }

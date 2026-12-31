@@ -777,10 +777,10 @@ body:has(.balao, .msn-aviso) .aviso-tela-cheia {
   opacity: 0;
 }
 .foto-xp.is-pronta img {
-  animation: foto-xp-surge 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--foto-atraso, 0ms) both;
+  animation: foto-xp-surge 1.8s cubic-bezier(0.45, 0, 0.25, 1) var(--foto-atraso, 0ms) both;
 }
 @keyframes foto-xp-surge {
-  from { opacity: 0; clip-path: inset(0 0 60% 0); }
+  from { opacity: 0.4; clip-path: inset(0 0 100% 0); }
   to { opacity: 1; clip-path: inset(0); }
 }
 @media (prefers-reduced-motion: reduce) {
